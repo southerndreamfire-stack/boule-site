@@ -231,7 +231,7 @@
         circuitFlow.setAttribute('opacity', ok ? '1' : '0.3');
         circuitFlow.classList.toggle('is-flowing', ok);
       }
-      if (circuitBulb) circuitBulb.setAttribute('fill', ok ? '#F4C76B' : '#F8F7F2');
+      if (circuitBulb) circuitBulb.setAttribute('fill', ok ? '#F4C76B' : '#F4F7F5');
       if (circuitRays) circuitRays.setAttribute('opacity', ok ? '1' : '0');
       document.querySelectorAll('[data-i-val]').forEach(b => {
         const hit = b === btn;

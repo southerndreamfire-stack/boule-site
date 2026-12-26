@@ -42,6 +42,7 @@
         <a href="#audience">Who it's for</a>
         <a href="#companions">Companions</a>
         <a href="#modes">Modes</a>
+        <a href="/partners/">Schools &amp; Tutors</a>
       </nav>
 
       <div class="nav-right">
@@ -625,19 +626,24 @@
               </div>
 
               <div class="pdash-foot">
-                <div class="pdash-ticker" id="pdash-ticker" aria-live="polite">
-                  <span class="pdash-ticker-dot"></span>
-                  <span id="pdash-ticker-text">Mia cleared Biology LO 4 Checkpoint · 92%</span>
+                <div class="pdash-foot-top">
+                  <div class="pdash-ticker" id="pdash-ticker" aria-live="polite">
+                    <span class="pdash-ticker-dot"></span>
+                    <span id="pdash-ticker-text">Mia cleared Biology LO 4 Checkpoint · 92%</span>
+                  </div>
+                  <button type="button" class="pdash-boss" id="pdash-boss" aria-pressed="false">
+                    <span class="pdash-boss-label">Boss Battle readiness</span>
+                    <strong id="pdash-boss-val">72%</strong>
+                    <span class="pdash-boss-state" id="pdash-boss-state">Building</span>
+                  </button>
                 </div>
-                <button type="button" class="pdash-boss" id="pdash-boss" aria-pressed="false">
-                  <span class="pdash-boss-label">Boss Battle readiness</span>
-                  <strong id="pdash-boss-val">72%</strong>
-                  <span class="pdash-boss-state" id="pdash-boss-state">Building</span>
-                </button>
-                <div class="pdash-controls" role="group" aria-label="Parent controls">
-                  <button type="button" class="pdash-ctrl is-on" data-pctrl="hours" aria-pressed="true">Study hours</button>
-                  <button type="button" class="pdash-ctrl is-on" data-pctrl="logs" aria-pressed="true">Private logs</button>
-                  <button type="button" class="pdash-ctrl is-on" data-pctrl="focus" aria-pressed="true">Focus Mode lock</button>
+                <div class="pdash-foot-controls">
+                  <span class="pdash-ctrl-label">Parent controls</span>
+                  <div class="pdash-controls" role="group" aria-label="Parent controls">
+                    <button type="button" class="pdash-ctrl is-on" data-pctrl="hours" aria-pressed="true">Study hours</button>
+                    <button type="button" class="pdash-ctrl is-on" data-pctrl="logs" aria-pressed="true">Private logs</button>
+                    <button type="button" class="pdash-ctrl is-on" data-pctrl="focus" aria-pressed="true">Focus Mode lock</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -870,8 +876,9 @@
         </svg>
         <span class="brand-wordmark footer-wordmark">boule</span>
       </a>
-      <div class="footer-meta">
-        © 2026 Boule.ai · Official curricula · Learning first.
+      <div class="footer-links">
+        <a href="/partners/" class="footer-link">Schools &amp; Tutors</a>
+        <div class="footer-meta">© 2026 Boule.ai · Official curricula · Learning first.</div>
       </div>
     </div>
   </footer>

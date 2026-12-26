@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boule for Schools &amp; Tutors — Manage cohorts across official curricula</title>
+  <meta name="description" content="Set up classes and student groups under one Boule partner account, track official learning objectives and timed Boss Battles, and share calm progress with parents." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boule.ai/partners/" />
+  <meta property="og:title" content="Boule for Schools &amp; Tutors" />
+  <meta property="og:description" content="One partner account for tutoring centres and schools to manage students, track official learning objectives, and share calm progress with parents." />
+  <meta property="og:image" content="https://boule.ai/assets/img/og-boule.jpg" />
+
+  <!-- Brand Fonts: Manrope + Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/partners.css" />
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-lockup" aria-label="Boule home">
+        <svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
+          <path d="M8 6V27C8 33.6274 13.3726 39 20 39C26.6274 39 32 33.6274 32 27C32 20.3726 26.6274 15 20 15C17.4 15 15.05 15.82 13.15 17.22" stroke="#123E35" stroke-width="5.6" stroke-linecap="round"/>
+          <circle cx="29.5" cy="7.5" r="3.6" fill="#123E35"/>
+        </svg>
+        <span class="brand-wordmark">boule</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Students &amp; Parents</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#curricula">Curricula</a>
+        <a href="#who">Centres &amp; Schools</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-flags-desktop">
+          <div class="country-flag-selector" role="radiogroup" aria-label="Select country">
+            <button type="button" class="flag-pill is-active" data-country="au" role="radio" aria-checked="true" aria-label="Australia" title="Australia"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0h30v15H0z" fill="#012169"/><path d="M0 0l30 15M30 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15M30 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#C8102E" stroke-width="2.6"/><polygon fill="#fff" points="15,18.2 16.1,21.4 19.5,21.4 16.8,23.4 17.8,26.6 15,24.6 12.2,26.6 13.2,23.4 10.5,21.4 13.9,21.4"/><polygon fill="#fff" points="45,4.2 45.7,6.3 47.9,6.3 46.1,7.6 46.8,9.7 45,8.4 43.2,9.7 43.9,7.6 42.1,6.3 44.3,6.3"/><polygon fill="#fff" points="51.5,11.2 52.2,13.3 54.4,13.3 52.6,14.6 53.3,16.7 51.5,15.4 49.7,16.7 50.4,14.6 48.6,13.3 50.8,13.3"/><polygon fill="#fff" points="45,20.4 45.7,22.5 47.9,22.5 46.1,23.8 46.8,25.9 45,24.6 43.2,25.9 43.9,23.8 42.1,22.5 44.3,22.5"/><polygon fill="#fff" points="38.2,12.6 38.8,14.4 40.7,14.4 39.2,15.5 39.8,17.3 38.2,16.2 36.6,17.3 37.2,15.5 35.7,14.4 37.6,14.4"/><polygon fill="#fff" points="48.6,15.6 49,16.8 50.3,16.8 49.3,17.5 49.7,18.7 48.6,18 47.5,18.7 47.9,17.5 46.9,16.8 48.2,16.8"/></svg><span>AU</span></button>
+            <button type="button" class="flag-pill" data-country="uk" role="radio" aria-checked="false" aria-label="United Kingdom" title="United Kingdom"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>UK</span></button>
+            <button type="button" class="flag-pill" data-country="in" role="radio" aria-checked="false" aria-label="India" title="India"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.34" fill="#FF9933"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><circle cx="30" cy="20" r="5.4" fill="none" stroke="#000080" stroke-width="1.3"/><circle cx="30" cy="20" r="1.1" fill="#000080"/><g stroke="#000080" stroke-width="0.55"><path d="M30 14.6v10.8M24.6 20h10.8M26.2 16.2l7.6 7.6M33.8 16.2l-7.6 7.6"/></g></svg><span>IN</span></button>
+            <button type="button" class="flag-pill" data-country="pk" role="radio" aria-checked="false" aria-label="Pakistan" title="Pakistan"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#01411C"/><rect width="15" height="40" fill="#fff"/><circle cx="36.5" cy="20" r="9.2" fill="#fff"/><circle cx="39.6" cy="18.2" r="7.6" fill="#01411C"/><polygon fill="#fff" points="45.2,12.2 46.1,14.8 48.9,14.8 46.6,16.4 47.5,19 45.2,17.4 42.9,19 43.8,16.4 41.5,14.8 44.3,14.8"/></svg><span>PK</span></button>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <a href="#partner-signup" class="btn btn-primary btn-nav-cta">Request partner access</a>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Flag Strip -->
+    <div class="mobile-flag-bar">
+      <div class="container">
+        <div class="country-flag-selector" role="radiogroup" aria-label="Select country">
+          <button type="button" class="flag-pill is-active" data-country="au" role="radio" aria-checked="true" aria-label="Australia"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0h30v15H0z" fill="#012169"/><path d="M0 0l30 15M30 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15M30 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#C8102E" stroke-width="2.6"/></svg><span>AU</span></button>
+          <button type="button" class="flag-pill" data-country="uk" role="radio" aria-checked="false" aria-label="United Kingdom"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>UK</span></button>
+          <button type="button" class="flag-pill" data-country="in" role="radio" aria-checked="false" aria-label="India"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.34" fill="#FF9933"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><circle cx="30" cy="20" r="5.4" fill="none" stroke="#000080" stroke-width="1.3"/></svg><span>IN</span></button>
+          <button type="button" class="flag-pill" data-country="pk" role="radio" aria-checked="false" aria-label="Pakistan"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#01411C"/><rect width="15" height="40" fill="#fff"/><circle cx="36.5" cy="20" r="9.2" fill="#fff"/><circle cx="39.6" cy="18.2" r="7.6" fill="#01411C"/></svg><span>PK</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="container mobile-drawer-inner">
+        <a href="/">Students &amp; Parents</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#curricula">Curricula</a>
+        <a href="#who">Centres &amp; Schools</a>
+        <a href="#partner-signup" class="btn btn-primary">Request partner access</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO + LIVE COHORT DASHBOARD ==================== -->
+    <section class="partners-hero" id="dashboard">
+      <div class="container">
+        <div class="partners-hero-top">
+          <div class="partners-hero-copy">
+            <h1 class="partners-hero-title">Boule for <span class="accent">Schools &amp; Tutors.</span></h1>
+            <p class="partners-hero-sub">
+              One partner account to set up classes, track official learning objectives, and share calm progress with parents.
+            </p>
+          </div>
+          <div class="partners-hero-actions">
+            <a href="#partner-signup" class="btn btn-primary">Request partner access</a>
+            <a href="/" class="partners-back-link">Student &amp; parent view →</a>
+          </div>
+        </div>
+
+        <!-- Animated Cohort Dashboard -->
+        <div class="cdash" id="partner-dashboard" aria-label="Live partner cohort dashboard preview">
+          <div class="cdash-head">
+            <div class="cdash-workspace">
+              <strong>Partner workspace</strong>
+              <span id="cdash-org-meta">Northside Maths &amp; Science · NSW · 14 students</span>
+            </div>
+            <div class="cdash-cohorts" id="cdash-cohorts" role="tablist" aria-label="Active cohorts"></div>
+          </div>
+
+          <div class="cdash-kpis">
+            <div class="cdash-kpi">
+              <span class="cdash-kpi-label" id="cdash-kpi-active-label">Active students</span>
+              <strong class="cdash-kpi-val" id="cdash-kpi-active">14</strong>
+            </div>
+            <div class="cdash-kpi">
+              <span class="cdash-kpi-label">Average LO mastery</span>
+              <strong class="cdash-kpi-val" id="cdash-kpi-avg">82%</strong>
+            </div>
+            <div class="cdash-kpi">
+              <span class="cdash-kpi-label">Boss Battle ready</span>
+              <div>
+                <strong class="cdash-kpi-val" id="cdash-kpi-ready">9</strong>
+                <span class="cdash-kpi-sub" id="cdash-kpi-ready-sub">of 14</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cdash-body">
+            <!-- Left: Live Roster -->
+            <div class="cdash-card">
+              <div class="cdash-card-head">
+                <strong id="cdash-roster-head">Student roster</strong>
+                <span id="cdash-roster-meta">Year 10 Maths · NSW</span>
+              </div>
+              <div class="cdash-table-wrap">
+                <table class="cdash-table">
+                  <thead>
+                    <tr>
+                      <th id="cdash-col-learner">Student</th>
+                      <th>Current objective</th>
+                      <th>Mastery</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cdash-roster-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: LO1-LO8 Cohort Completion -->
+            <div class="cdash-card">
+              <div class="cdash-card-head">
+                <strong>Cohort LO checkpoints</strong>
+                <span id="cdash-lo-meta">14 students</span>
+              </div>
+              <div class="cdash-lo-bars" id="cdash-lo-bars">
+                <div class="cdash-lo-row"><span>LO1</span><div class="cdash-lo-track"><div class="cdash-lo-fill is-top" style="width:100%"></div></div><strong>100%</strong></div>
+                <div class="cdash-lo-row"><span>LO2</span><div class="cdash-lo-track"><div class="cdash-lo-fill is-top" style="width:100%"></div></div><strong>100%</strong></div>
+                <div class="cdash-lo-row"><span>LO3</span><div class="cdash-lo-track"><div class="cdash-lo-fill is-top" style="width:93%"></div></div><strong>93%</strong></div>
+                <div class="cdash-lo-row"><span>LO4</span><div class="cdash-lo-track"><div class="cdash-lo-fill is-top" style="width:86%"></div></div><strong>86%</strong></div>
+                <div class="cdash-lo-row"><span>LO5</span><div class="cdash-lo-track"><div class="cdash-lo-fill" style="width:79%"></div></div><strong>79%</strong></div>
+                <div class="cdash-lo-row"><span>LO6</span><div class="cdash-lo-track"><div class="cdash-lo-fill" style="width:64%"></div></div><strong>64%</strong></div>
+                <div class="cdash-lo-row"><span>LO7</span><div class="cdash-lo-track"><div class="cdash-lo-fill" style="width:43%"></div></div><strong>43%</strong></div>
+                <div class="cdash-lo-row"><span>LO8</span><div class="cdash-lo-track"><div class="cdash-lo-fill" style="width:21%"></div></div><strong>21%</strong></div>
+              </div>
+              <div class="cdash-note">
+                <span class="cdash-note-dot"></span>
+                <span id="cdash-note-text">9 of 14 cleared LO 5 Quadratic Equations this week</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cdash-foot">
+            <div class="cdash-actions" role="group" aria-label="Cohort actions">
+              <button type="button" class="cdash-action-btn" data-caction="assign">Assign next LO</button>
+              <button type="button" class="cdash-action-btn" data-caction="mock">Unlock Timed Mock</button>
+              <button type="button" class="cdash-action-btn" data-caction="export">Export parent summary</button>
+            </div>
+            <div class="cdash-feedback" id="cdash-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COUNTRY-FILTERED OFFICIAL CURRICULA MARQUEE ==================== -->
+    <section class="marquee-section" id="curricula" aria-label="Based on Official Curricula">
+      <div class="container">
+        <div class="marquee-head">
+          <span class="marquee-title">Based on Official Curricula</span>
+          <span class="marquee-sub" id="partners-marquee-sub">Official Australian curriculum authorities &amp; state boards</span>
+        </div>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="partners-marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONCISE HIGHLIGHTS (SINGLE-LINE BULLETS ONLY) ==================== -->
+    <section class="partners-who" id="who">
+      <div class="container">
+        <h2 class="partners-section-title">Built for tutoring centres and schools.</h2>
+        <div class="partners-who-grid">
+          <div class="partners-card">
+            <h3>For Tutoring Centres</h3>
+            <ul class="partners-bullets">
+              <li>Set up every student group under one partner account</li>
+              <li>Track LO checkpoints and timed Boss Battle readiness live</li>
+              <li>Share calm weekly progress summaries with parents</li>
+            </ul>
+          </div>
+          <div class="partners-card">
+            <h3>For Schools</h3>
+            <ul class="partners-bullets">
+              <li>Map every class to your official state or national syllabus</li>
+              <li>Spot learners who need a check-in before exams</li>
+              <li>Switch seamlessly between Story Mode and Focus Mode</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PARTNER EARLY-ACCESS SIGN-UP ==================== -->
+    <section class="partners-signup" id="partner-signup">
+      <div class="container partners-signup-grid">
+        <div class="partners-signup-copy">
+          <h2>Request partner early access.</h2>
+          <p>
+            Join our early partner rollout for tutoring centres and schools across Australia, the UK, India, and Pakistan.
+          </p>
+        </div>
+
+        <form class="partners-form-card" id="partner-access-form" novalidate>
+          <div class="partners-field">
+            <label>Organisation type</label>
+            <div class="partners-type-pills" role="group" aria-label="Organisation type">
+              <button type="button" class="partners-type-pill is-active" data-org-type="Tutoring centre" aria-pressed="true">Tutoring centre</button>
+              <button type="button" class="partners-type-pill" data-org-type="School" aria-pressed="false">School</button>
+            </div>
+          </div>
+
+          <div class="partners-form-row">
+            <div class="partners-field">
+              <label for="partner-org">Organisation name</label>
+              <input id="partner-org" name="org_name" type="text" required placeholder="Northside Maths Centre" class="field-input" />
+            </div>
+            <div class="partners-field">
+              <label for="partner-email">Contact email</label>
+              <input id="partner-email" name="email" type="email" required autocomplete="email" placeholder="director@centre.edu.au" class="field-input" />
+            </div>
+          </div>
+
+          <div class="partners-form-row">
+            <div class="partners-field">
+              <label for="partner-country">Country</label>
+              <select id="partner-country" name="country" class="field-select">
+                <option value="Australia">Australia</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="India">India</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="Other">Other region</option>
+              </select>
+            </div>
+            <div class="partners-field">
+              <label for="partner-size">Estimated students</label>
+              <select id="partner-size" name="size" class="field-select">
+                <option value="1-25">1–25 students</option>
+                <option value="26-100">26–100 students</option>
+                <option value="100+">100+ students</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="partners-form-submit">
+            <p class="partners-form-note">We will only email you when partner onboarding opens.</p>
+            <button type="submit" class="btn btn-primary">Request partner access</button>
+          </div>
+          <div class="waitlist-status" id="partner-form-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="/" class="brand-lockup" aria-label="Boule home">
+        <svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
+          <path d="M8 6V27C8 33.6274 13.3726 39 20 39C26.6274 39 32 33.6274 32 27C32 20.3726 26.6274 15 20 15C17.4 15 15.05 15.82 13.15 17.22" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round"/>
+          <circle cx="29.5" cy="7.5" r="3.6" fill="#D9F5BB"/>
+        </svg>
+        <span class="brand-wordmark footer-wordmark">boule</span>
+      </a>
+      <div class="footer-links">
+        <a href="/" class="footer-link">Students &amp; Parents</a>
+        <div class="footer-meta">© 2026 Boule.ai · Official curricula · Learning first.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/partners.js" defer></script>
+</body>
+</html>
