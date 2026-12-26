@@ -44,6 +44,13 @@
         <a href="#styles">Worlds</a>
       </nav>
 
+
+      <div class="country-flag-selector" id="country-flag-selector" role="radiogroup" aria-label="Select country">
+        <button type="button" class="flag-pill is-active" data-country="au" role="radio" aria-checked="true" aria-label="Australia" title="Australia"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0h30v15H0z" fill="#012169"/><path d="M0 0l30 15M30 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15M30 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#C8102E" stroke-width="2.6"/><polygon fill="#fff" points="15,18.2 16.1,21.4 19.5,21.4 16.8,23.4 17.8,26.6 15,24.6 12.2,26.6 13.2,23.4 10.5,21.4 13.9,21.4"/><polygon fill="#fff" points="45,4.2 45.7,6.3 47.9,6.3 46.1,7.6 46.8,9.7 45,8.4 43.2,9.7 43.9,7.6 42.1,6.3 44.3,6.3"/><polygon fill="#fff" points="51.5,11.2 52.2,13.3 54.4,13.3 52.6,14.6 53.3,16.7 51.5,15.4 49.7,16.7 50.4,14.6 48.6,13.3 50.8,13.3"/><polygon fill="#fff" points="45,20.4 45.7,22.5 47.9,22.5 46.1,23.8 46.8,25.9 45,24.6 43.2,25.9 43.9,23.8 42.1,22.5 44.3,22.5"/><polygon fill="#fff" points="38.2,12.6 38.8,14.4 40.7,14.4 39.2,15.5 39.8,17.3 38.2,16.2 36.6,17.3 37.2,15.5 35.7,14.4 37.6,14.4"/><polygon fill="#fff" points="48.6,15.6 49,16.8 50.3,16.8 49.3,17.5 49.7,18.7 48.6,18 47.5,18.7 47.9,17.5 46.9,16.8 48.2,16.8"/></svg><span>AU</span></button>
+        <button type="button" class="flag-pill" data-country="uk" role="radio" aria-checked="false" aria-label="United Kingdom" title="United Kingdom"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>UK</span></button>
+        <button type="button" class="flag-pill" data-country="in" role="radio" aria-checked="false" aria-label="India" title="India"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.34" fill="#FF9933"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><circle cx="30" cy="20" r="5.4" fill="none" stroke="#000080" stroke-width="1.3"/><circle cx="30" cy="20" r="1.1" fill="#000080"/><g stroke="#000080" stroke-width="0.55"><path d="M30 14.6v10.8M24.6 20h10.8M26.2 16.2l7.6 7.6M33.8 16.2l-7.6 7.6"/></g></svg><span>IN</span></button>
+        <button type="button" class="flag-pill" data-country="pk" role="radio" aria-checked="false" aria-label="Pakistan" title="Pakistan"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#01411C"/><rect width="15" height="40" fill="#fff"/><circle cx="36.5" cy="20" r="9.2" fill="#fff"/><circle cx="39.6" cy="18.2" r="7.6" fill="#01411C"/><polygon fill="#fff" points="45.2,12.2 46.1,14.8 48.9,14.8 46.6,16.4 47.5,19 45.2,17.4 42.9,19 43.8,16.4 41.5,14.8 44.3,14.8"/></svg><span>PK</span></button>
+      </div>
       <div class="nav-actions">
         <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
@@ -426,6 +433,16 @@
               <span class="country-tab-meta">8 regions · 616 courses</span>
             </button>
           </div>
+
+
+        <div class="country-summary" id="country-summary" aria-live="polite">
+          <div class="country-summary-flag" id="country-summary-flag" aria-hidden="true"></div>
+          <div class="country-summary-copy">
+            <strong id="country-summary-name">Australia</strong>
+            <span id="country-summary-stats">8 states &amp; territories · 1,279 official courses</span>
+          </div>
+          <div class="country-summary-boards" id="country-summary-boards"></div>
+        </div>
 
           <!-- Step 2 & 3: Territory/State + Year/Grade + Search -->
           <div class="explorer-controls picker-controls-3">

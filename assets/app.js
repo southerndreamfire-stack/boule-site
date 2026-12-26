@@ -271,15 +271,91 @@
   const audTabLearner = document.getElementById('aud-tab-learner');
 
   const COUNTRY_LABELS = { au: 'Australia', uk: 'United Kingdom', in: 'India', pk: 'Pakistan' };
-  const DEFAULT_REGION = { au: 'New South Wales', uk: 'England', in: 'National', pk: 'Federal/ICT' };
+  const LABEL_TO_CODE = { 'Australia': 'au', 'United Kingdom': 'uk', 'India': 'in', 'Pakistan': 'pk' };
+  const DEFAULT_REGION = { au: 'NSW', uk: 'England', in: 'National', pk: 'Federal/ICT' };
+  const COUNTRY_SUMMARY = {
+    au: {
+      stats: '8 states & territories · 1,279 official courses',
+      boards: ['ACARA', 'NESA', 'VCAA', 'QCAA', 'SCSA', 'SACE', 'TASC', 'ACT BSSS']
+    },
+    uk: {
+      stats: '4 nations · 1,144 official courses',
+      boards: ['DfE', 'AQA', 'Pearson', 'OCR', 'WJEC', 'SQA', 'CCEA']
+    },
+    in: {
+      stats: '36 states/UTs & national boards · 820 official courses',
+      boards: ['NCERT', 'CBSE', 'CISCE']
+    },
+    pk: {
+      stats: '7 provinces/territories & federal · 616 official courses',
+      boards: ['FBISE', 'NCC', 'Cambridge']
+    }
+  };
+
+  function flagMarkup(code) {
+    const btn = document.querySelector('.flag-pill[data-country="' + code + '"] .flag-svg');
+    return btn ? btn.outerHTML : '';
+  }
 
   function syncCountryAcrossPage(code) {
-    // Update Pupils vs Students tab dynamically (UK => Pupils, AU/IN/PK => Students)
     if (audTabLearner) {
       audTabLearner.textContent = code === 'uk' ? 'Pupils' : 'Students';
     }
-    // Update Teacher Heatmap syllabus codes for selected country
     renderTeacherHeatmap(code);
+
+    document.querySelectorAll('.flag-pill').forEach(btn => {
+      const active = btn.getAttribute('data-country') === code;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+    document.querySelectorAll('.country-tab').forEach(tab => {
+      const active = tab.getAttribute('data-country') === code;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    const summary = COUNTRY_SUMMARY[code];
+    const nameEl = document.getElementById('country-summary-name');
+    const statsEl = document.getElementById('country-summary-stats');
+    const boardsEl = document.getElementById('country-summary-boards');
+    const flagEl = document.getElementById('country-summary-flag');
+    if (nameEl) nameEl.textContent = COUNTRY_LABELS[code] || code;
+    if (statsEl && summary) statsEl.textContent = summary.stats;
+    if (flagEl) flagEl.innerHTML = flagMarkup(code);
+    if (boardsEl && summary) {
+      boardsEl.innerHTML = '';
+      summary.boards.forEach(b => {
+        const chip = document.createElement('span');
+        chip.className = 'country-board-chip';
+        chip.textContent = b;
+        boardsEl.appendChild(chip);
+      });
+    }
+
+    const badge = document.querySelector('.hero-badge span:last-child');
+    if (badge) badge.textContent = COUNTRY_LABELS[code] + ' · official curriculum';
+
+    const label = COUNTRY_LABELS[code];
+    document.querySelectorAll('select[name="country"]').forEach(sel => {
+      if ([...sel.options].some(o => o.value === label)) sel.value = label;
+    });
+
+    try { localStorage.setItem('boule_country', code); } catch {}
+  }
+
+  async function applyCountry(code) {
+    if (!COUNTRY_LABELS[code]) return;
+    selectedCountry = code;
+    if (searchInput) searchInput.value = '';
+    if (selectionBar) selectionBar.hidden = true;
+    selectedCourseObj = null;
+    syncCountryAcrossPage(code);
+    try {
+      const data = await loadCountry(code);
+      populateRegions(data);
+    } catch {
+      if (boardsResults) boardsResults.innerHTML = '<div class="board-card">Official verified curricula across Australia, UK, India, and Pakistan.</div>';
+    }
   }
 
   async function loadCountry(code) {
@@ -426,21 +502,15 @@
   }
 
   document.querySelectorAll('.country-tab').forEach(tab => {
-    tab.addEventListener('click', async () => {
-      selectedCountry = tab.getAttribute('data-country') || 'au';
-      document.querySelectorAll('.country-tab').forEach(t => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      if (searchInput) searchInput.value = '';
-      syncCountryAcrossPage(selectedCountry);
-      try {
-        const data = await loadCountry(selectedCountry);
-        populateRegions(data);
-      } catch {
-        if (boardsResults) boardsResults.innerHTML = '<div class="board-card">Official verified curricula across Australia, UK, India, and Pakistan.</div>';
-      }
+    tab.addEventListener('click', () => applyCountry(tab.getAttribute('data-country') || 'au'));
+  });
+  document.querySelectorAll('.flag-pill').forEach(btn => {
+    btn.addEventListener('click', () => applyCountry(btn.getAttribute('data-country') || 'au'));
+  });
+  document.querySelectorAll('select[name="country"]').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const code = LABEL_TO_CODE[sel.value];
+      if (code) applyCountry(code);
     });
   });
 
@@ -575,11 +645,13 @@
     if (cap && gap) cap.textContent = gap.code + ' · ' + gap.topic + ' — ' + gap.pct + '% class mastery (recommended 5-min recap)';
   }
 
-  // Initial load for Australia
-  syncCountryAcrossPage('au');
-  loadCountry('au').then(populateRegions).catch(() => {
-    if (boardsResults) boardsResults.innerHTML = '<div class="board-card">Verified official curricula across Australia, UK, India, and Pakistan.</div>';
-  });
+  // Initial load, restoring a previously chosen country when present
+  let initialCountry = 'au';
+  try {
+    const saved = localStorage.getItem('boule_country');
+    if (saved && COUNTRY_LABELS[saved]) initialCountry = saved;
+  } catch {}
+  applyCountry(initialCountry);
 
   /* ==================== 5. COMPANION POSES ==================== */
   const POSE_QUOTES = {

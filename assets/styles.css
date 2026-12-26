@@ -2124,3 +2124,107 @@ h1, h2, h3, h4 {
   .marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto; }
   .sun-beam, .sun-orb, .bubble, .target-ring, .circuit-flow { animation: none !important; }
 }
+
+
+/* ==================== TOP FLAG COUNTRY SELECTOR ==================== */
+.country-flag-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(18, 62, 53, 0.12);
+  box-shadow: 0 1px 0 rgba(18, 62, 53, 0.04);
+  flex-shrink: 0;
+}
+.flag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #465E5A;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 4px 8px 4px 5px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 34px;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.flag-pill:hover { background: rgba(18, 62, 53, 0.06); color: #123E35; }
+.flag-pill.is-active {
+  background: #123E35;
+  color: #D9F5BB;
+  border-color: #123E35;
+}
+.flag-svg {
+  width: 22px;
+  height: 15px;
+  border-radius: 3px;
+  display: block;
+  box-shadow: 0 0 0 1px rgba(23, 47, 44, 0.16);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.flag-pill.is-active .flag-svg { box-shadow: 0 0 0 1.5px #D9F5BB; }
+
+.country-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  align-items: center;
+  margin: 16px 0 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #F4FAF0;
+  border: 1px solid rgba(32, 100, 79, 0.16);
+}
+.country-summary-flag .flag-svg {
+  width: 42px;
+  height: 28px;
+  border-radius: 5px;
+}
+.country-summary-copy { display: flex; flex-direction: column; gap: 2px; }
+.country-summary-copy strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  color: #123E35;
+}
+.country-summary-copy span { font-size: 13.5px; color: #3E5853; font-weight: 600; }
+.country-summary-boards {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.country-board-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: #123E35;
+  background: #fff;
+  border: 1px solid rgba(18, 62, 53, 0.12);
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+
+@media (max-width: 1100px) {
+  .nav-links { gap: 2px; }
+  .nav-links a { padding: 8px 10px; font-size: 14px; }
+  .flag-pill span { display: none; }
+  .flag-pill { padding: 5px; }
+}
+
+@media (max-width: 680px) {
+  .nav-inner { gap: 8px; min-height: 64px; }
+  .brand-wordmark { font-size: 20px; }
+  .nav-actions .btn { display: none; }
+  .country-flag-selector { padding: 3px; gap: 2px; }
+  .flag-pill { min-height: 32px; padding: 4px; }
+  .flag-svg { width: 20px; height: 14px; }
+  .nav-links { top: 64px; }
+  .country-summary { grid-template-columns: auto 1fr; }
+}
