@@ -3985,7 +3985,12 @@ body { background: #FFFFFF; }
   border-radius: 24px;
 }
 .hero-world-viewport .hero-world-slide.is-active {
-  animation: heroWorldBreathe 18s ease-in-out infinite alternate;
+  animation: none;
+}
+.hero-world-viewport video.hero-world-slide {
+  display: block;
+  background: #123E35;
+  pointer-events: none;
 }
 @keyframes heroWorldBreathe {
   from { transform: scale(1); }

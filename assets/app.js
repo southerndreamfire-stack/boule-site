@@ -1415,6 +1415,10 @@
     ];
 
     const slides = heroSlideshow.querySelectorAll('.hero-world-slide');
+    const reduceMotionVideos = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotionVideos) {
+      slides.forEach(v => { if (v.tagName === 'VIDEO') { v.removeAttribute('autoplay'); v.pause(); } });
+    }
     const tabs = heroSlideshow.querySelectorAll('.hero-world-dots .hero-world-dot');
     const nameEl = document.getElementById('hero-world-name');
     const metaEl = document.getElementById('hero-world-meta');
@@ -1430,7 +1434,16 @@
       current = (index + WORLDS.length) % WORLDS.length;
       const w = WORLDS[current];
       slides.forEach(img => {
-        img.classList.toggle('is-active', img.getAttribute('data-world-key') === w.key);
+        const on = img.getAttribute('data-world-key') === w.key;
+        img.classList.toggle('is-active', on);
+        if (img.tagName === 'VIDEO') {
+          if (on && !reduceMotionVideos) {
+            const play = img.play();
+            if (play && play.catch) play.catch(() => {});
+          } else {
+            img.pause();
+          }
+        }
       });
       tabs.forEach((tab, i) => {
         const active = i === current;
@@ -1458,6 +1471,7 @@
       if (statusEl) statusEl.textContent = w.tab;
     }
 
+    showWorld(0);
     tabs.forEach((tab, i) => tab.addEventListener('click', () => showWorld(i)));
     if (prevBtn) prevBtn.addEventListener('click', () => showWorld(current - 1));
     if (nextBtn) nextBtn.addEventListener('click', () => showWorld(current + 1));
