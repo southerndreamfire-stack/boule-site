@@ -1,0 +1,110 @@
+# Boule — Complete Curriculum & Product Reference (llms-full.txt)
+
+Tagline: Learning is a game.
+Website: https://boule.ai
+Coverage: 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan.
+
+## How Boule Works
+1. Official Syllabus Mapping: Every course is structured directly from verified official authority specifications (Learning Objectives, units, outcomes, and exam frameworks).
+2. Sequential Quests & LO Checkpoints: Students master one official Learning Objective at a time with interactive worked questions and clear mark-scheme feedback.
+3. Final Exam Boss Battle: Completing all unit checkpoints unlocks a timed exam-style assessment across the full course specification.
+4. Personal 16-bit AI Companion: Companions (Fern, Luna, Ember) explain mistakes step by step, encourage consistent study habits, and grow alongside the student.
+5. Story Mode & Focus Mode: Students can toggle between an adventure-led quest interface and a calm, distraction-free revision mode on the exact same official syllabus.
+6. Schools, Tutors & Parents: Dedicated partner and parent dashboards track real syllabus progress without ads or dark patterns.
+
+## Key Surfaces
+- https://boule.ai/ (Main landing page & interactive syllabus picker)
+- https://boule.ai/partners/ (Schools & Tutors partner platform)
+- https://boule.ai/curriculum/ (Global curriculum directory)
+- https://boule.ai/sitemap.xml (Master XML sitemap index covering all 3,944 URLs)
+
+## Verified Countries, Authorities & Stages
+
+### Australia (1,279 verified courses)
+Hub: https://boule.ai/curriculum/au/
+  - NESA (NSW) (272 courses): https://boule.ai/curriculum/au/nesa/ — Stages: Foundation–Year 10, Years 7–10, Years 11–12
+  - TASC (TAS) (180 courses): https://boule.ai/curriculum/au/tasc/ — Stages: Years 11–12
+  - VCAA (VIC) (173 courses): https://boule.ai/curriculum/au/vcaa/ — Stages: Foundation–Year 10, Years 11–12, VCE (Years 11–12), VCE VM & VPC
+  - SCSA (WA) (135 courses): https://boule.ai/curriculum/au/scsa/ — Stages: Foundation–Year 10, WACE (Years 11–12)
+  - BSSS (ACT) (116 courses): https://boule.ai/curriculum/au/bsss/ — Stages: Years 11–12
+  - SACE (SA) (115 courses): https://boule.ai/curriculum/au/sace/ — Stages: Years 11–12
+  - NTCET (NT) (115 courses): https://boule.ai/curriculum/au/ntcet/ — Stages: Years 11–12
+  - QCAA (QLD) (100 courses): https://boule.ai/curriculum/au/qcaa/ — Stages: Foundation–Year 10, Years 11–12
+  - ACARA (69 courses): https://boule.ai/curriculum/au/acara/ — Stages: Foundation–Year 10, Years 11–12
+  - SA Dept of Education (1 courses): https://boule.ai/curriculum/au/sa-dfe/ — Stages: Foundation–Year 10
+  - TAS DECYP (1 courses): https://boule.ai/curriculum/au/tas-decyp/ — Stages: Foundation–Year 10
+  - ACT Education (1 courses): https://boule.ai/curriculum/au/act-ed/ — Stages: Foundation–Year 10
+  - NT Education (1 courses): https://boule.ai/curriculum/au/nt-det/ — Stages: Foundation–Year 10
+
+### United Kingdom (1,145 verified courses)
+Hub: https://boule.ai/curriculum/uk/
+  - SQA / Scotland (264 courses): https://boule.ai/curriculum/uk/sqa/ — Stages: National 3, National 4, National 5, Higher, Advanced Higher, National 2
+  - Cambridge International (190 courses): https://boule.ai/curriculum/uk/cambridge/ — Stages: Primary (KS1–KS2), IGCSE, O Level, A-Level, Cambridge Lower Secondary
+  - WJEC (126 courses): https://boule.ai/curriculum/uk/wjec/ — Stages: GCSE, A-Level
+  - CCEA (114 courses): https://boule.ai/curriculum/uk/ccea/ — Stages: Entry Level, GCSE, A-Level, OLA, Northern Ireland Curriculum -…, Pre-school (not compulsory)
+  - AQA (108 courses): https://boule.ai/curriculum/uk/aqa/ — Stages: GCSE, AS Level, A-Level
+  - Ofqual (81 courses): https://boule.ai/curriculum/uk/ofqual/ — Stages: GCSE, A-Level
+  - Edexcel (79 courses): https://boule.ai/curriculum/uk/edexcel/ — Stages: GCSE, A-Level, KS5 (Advanced Extension Award)
+  - OCR (69 courses): https://boule.ai/curriculum/uk/ocr/ — Stages: GCSE, A-Level
+  - Eduqas (53 courses): https://boule.ai/curriculum/uk/eduqas/ — Stages: GCSE, A-Level
+  - Education Scotland (31 courses): https://boule.ai/curriculum/uk/education-scotland/ — Stages: Broad general education…, Broad general education, CfE…
+  - DfE England (22 courses): https://boule.ai/curriculum/uk/dfe/ — Stages: EYFS, Primary (KS1–KS2), KS3 (Years 7–9), GCSE
+  - Curriculum for Wales (7 courses): https://boule.ai/curriculum/uk/wales/ — Stages: Curriculum for Wales (ages 3-16), Curriculum for Wales 14-16
+  - Qualifications Wales (1 courses): https://boule.ai/curriculum/uk/qualifications-wales/ — Stages: GCSE
+
+### India (820 verified courses)
+Hub: https://boule.ai/curriculum/in/
+  - CBSE (333 courses): https://boule.ai/curriculum/in/cbse/ — Stages: Foundational (Classes 1–2), Preparatory (Classes 3–5), Middle (Classes 6–8), Classes 9–10, Classes 11–12
+  - NIOS (83 courses): https://boule.ai/curriculum/in/nios/ — Stages: Classes 9–10, Classes 11–12
+  - CISCE (ICSE/ISC) (54 courses): https://boule.ai/curriculum/in/cisce/ — Stages: Classes 9–10, Classes 11–12
+  - Haryana (BSEH) (37 courses): https://boule.ai/curriculum/in/haryana-bseh/ — Stages: Classes 9–10, Classes 11–12
+  - Kerala (36 courses): https://boule.ai/curriculum/in/kerala/ — Stages: Classes 9–10, Classes 11–12
+  - Karnataka (KSEAB) (35 courses): https://boule.ai/curriculum/in/karnataka/ — Stages: Classes 9–10, Classes 11–12
+  - West Bengal (30 courses): https://boule.ai/curriculum/in/west-bengal/ — Stages: Classes 9–10, Classes 11–12
+  - Maharashtra (22 courses): https://boule.ai/curriculum/in/maharashtra/ — Stages: Classes 9–10, Classes 11–12
+  - Tamil Nadu (22 courses): https://boule.ai/curriculum/in/tamil-nadu/ — Stages: Classes 9–10, Classes 11–12
+  - NCERT (21 courses): https://boule.ai/curriculum/in/ncert/ — Stages: Foundational (Classes 1–2), Preparatory (Classes 3–5), Middle (Classes 6–8), Classes 9–10, Classes 11–12
+  - UP Board (UPMSP) (21 courses): https://boule.ai/curriculum/in/up-upmsp/ — Stages: Classes 9–10, Classes 11–12
+  - Gujarat (GSEB) (20 courses): https://boule.ai/curriculum/in/gujarat-gseb/ — Stages: Classes 9–10, Classes 11–12
+  - Punjab (PSEB) (16 courses): https://boule.ai/curriculum/in/punjab-pseb/ — Stages: Classes 9–10, Classes 11–12
+  - Goa (GBSHSE) (13 courses): https://boule.ai/curriculum/in/goa/ — Stages: Classes 9–10, Classes 11–12
+  - Odisha (7 courses): https://boule.ai/curriculum/in/odisha/ — Stages: Classes 9–10, Classes 11–12
+  - Telangana (5 courses): https://boule.ai/curriculum/in/telangana/ — Stages: Classes 9–10, Classes 11–12
+  - Andhra Pradesh (5 courses): https://boule.ai/curriculum/in/andhra-pradesh/ — Stages: Classes 9–10, Classes 11–12
+  - MoE / NCF (4 courses): https://boule.ai/curriculum/in/moe-ncf/ — Stages: Foundational (Classes 1–2), Preparatory (Classes 3–5), Middle (Classes 6–8), Classes 9–10
+  - Rajasthan (RBSE) (4 courses): https://boule.ai/curriculum/in/rajasthan/ — Stages: Classes 9–10, Classes 11–12
+  - Madhya Pradesh (4 courses): https://boule.ai/curriculum/in/madhya-pradesh/ — Stages: Classes 9–10, Classes 11–12
+  - Bihar (BSEB) (4 courses): https://boule.ai/curriculum/in/bihar/ — Stages: Classes 9–10, Classes 11–12
+  - Assam (4 courses): https://boule.ai/curriculum/in/assam/ — Stages: Classes 9–10, Classes 11–12
+  - Jharkhand (JAC) (4 courses): https://boule.ai/curriculum/in/jharkhand/ — Stages: Classes 9–10, Classes 11–12
+  - Chhattisgarh (4 courses): https://boule.ai/curriculum/in/chhattisgarh/ — Stages: Classes 9–10, Classes 11–12
+  - Uttarakhand (4 courses): https://boule.ai/curriculum/in/uttarakhand/ — Stages: Classes 9–10, Classes 11–12
+  - Himachal Pradesh (4 courses): https://boule.ai/curriculum/in/himachal/ — Stages: Classes 9–10, Classes 11–12
+  - Tripura Board of Secondary E (4 courses): https://boule.ai/curriculum/in/tripura-board-of-secondary-e/ — Stages: Classes 9–10, Classes 11–12
+  - Meghalaya Board of School Ed (4 courses): https://boule.ai/curriculum/in/meghalaya-board-of-school-ed/ — Stages: Classes 9–10, Classes 11–12
+  - Nagaland Board of School Edu (4 courses): https://boule.ai/curriculum/in/nagaland-board-of-school-edu/ — Stages: Classes 9–10, Classes 11–12
+  - Mizoram Board of School Educ (4 courses): https://boule.ai/curriculum/in/mizoram-board-of-school-educ/ — Stages: Classes 9–10, Classes 11–12
+  - J&K (JKBOSE) (4 courses): https://boule.ai/curriculum/in/jk-jkbose/ — Stages: Classes 9–10, Classes 11–12
+  - Council of Higher Secondary  (3 courses): https://boule.ai/curriculum/in/council-of-higher-secondary/ — Stages: Classes 11–12
+  - Board of Secondary Education (1 courses): https://boule.ai/curriculum/in/board-of-secondary-education/ — Stages: Classes 9–10
+
+### Pakistan (616 verified courses)
+Hub: https://boule.ai/curriculum/pk/
+  - FBISE (Federal) (122 courses): https://boule.ai/curriculum/pk/fbise/ — Stages: SSC (Grades 9–10), HSSC (Grades 11–12)
+  - Sindh (DCAR / BISE) (112 courses): https://boule.ai/curriculum/pk/sindh/ — Stages: Early Years (ECE), Primary (Grades 1–5), SSC (Grades 9–10), HSSC (Grades 11–12)
+  - Cambridge International (102 courses): https://boule.ai/curriculum/pk/cambridge/ — Stages: Early Years (ECE), Primary (Grades 1–5), IGCSE, O Level, AS & A Level
+  - Balochistan (BTBB) (70 courses): https://boule.ai/curriculum/pk/balochistan/ — Stages: Early Years (ECE), Primary (Grades 1–5), Middle (Grades 6–8), SSC (Grades 9–10), HSSC (Grades 11–12)
+  - AKU-EB (61 courses): https://boule.ai/curriculum/pk/aku-eb/ — Stages: Primary (Grades 1–5), Middle (Grades 6–8), SSC (Grades 9–10), HSSC (Grades 11–12)
+  - NCC (National) (54 courses): https://boule.ai/curriculum/pk/ncc/ — Stages: Early Years (ECE), Primary (Grades 1–5), Middle (Grades 6–8), HSSC (Grades 11–12)
+  - Punjab (PECTAA / BISE) (42 courses): https://boule.ai/curriculum/pk/punjab/ — Stages: Early Years (ECE), Primary (Grades 1–5), Middle (Grades 6–8), SSC (Grades 9–10), HSSC (Grades 11–12)
+  - KP Boards (26 courses): https://boule.ai/curriculum/pk/kp/ — Stages: Early Years (ECE), Primary (Grades 1–5), Middle (Grades 6–8), HSSC (Grades 11–12)
+  - AJK BISE (16 courses): https://boule.ai/curriculum/pk/ajk/ — Stages: HSSC (Grades 11–12)
+  - Gilgit-Baltistan (2 courses): https://boule.ai/curriculum/pk/gilgit-baltistan/ — Stages: Middle (Grades 6–8), HSSC (Grades 11–12)
+  - Ziauddin (ZUEB) (2 courses): https://boule.ai/curriculum/pk/zueb/ — Stages: SSC (Grades 9–10), HSSC (Grades 11–12)
+  - FDE (Islamabad) (1 courses): https://boule.ai/curriculum/pk/fde/ — Stages: Middle (Grades 6–8)
+  - BISE DG Khan (1 courses): https://boule.ai/curriculum/pk/bise-dg-khan/ — Stages: HSSC (Grades 11–12)
+  - BISE Shaheed Benazirabad (1 courses): https://boule.ai/curriculum/pk/bise-shaheed-benazirabad/ — Stages: HSSC (Grades 11–12)
+  - Directorate of Curriculum an (1 courses): https://boule.ai/curriculum/pk/directorate-of-curriculum-an/ — Stages: HSSC (Grades 11–12)
+  - BISE D.I. Khan (1 courses): https://boule.ai/curriculum/pk/bise-d-i-khan/ — Stages: HSSC (Grades 11–12)
+  - BISE Khuzdar (1 courses): https://boule.ai/curriculum/pk/bise-khuzdar/ — Stages: HSSC (Grades 11–12)
+  - BISE Turbat (1 courses): https://boule.ai/curriculum/pk/bise-turbat/ — Stages: HSSC (Grades 11–12)

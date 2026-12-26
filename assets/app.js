@@ -653,6 +653,21 @@
     renderBoards(data);
   }
 
+  
+  // Wire #curriculum picker selection bar -> dedicated /curriculum/.../ course page
+  let __courseUrlMapPromise = null;
+  function lookupCoursePageUrl(countryCode, boardName, courseName) {
+    if (!__courseUrlMapPromise) {
+      __courseUrlMapPromise = fetch("/assets/course-url-map.json").then(r => r.ok ? r.json() : null).catch(() => null);
+    }
+    return __courseUrlMapPromise.then(map => {
+      if (!map || !map[countryCode]) return "/curriculum/" + countryCode + "/";
+      const cm = map[countryCode];
+      const auth = shortAuthority(boardName || "").toLowerCase();
+      const cn = (courseName || "").trim().toLowerCase();
+      return cm[auth + "|" + cn] || cm[cn] || "/curriculum/" + countryCode + "/";
+    });
+  }
   function selectCourse(boardName, courseName) {
     selectedCourseObj = {
       country: COUNTRY_LABELS[selectedCountry] || selectedCountry,
@@ -664,6 +679,11 @@
     const summary = selectedCourseObj.country + ' · ' + selectedCourseObj.region + ' · ' + selectedCourseObj.year + ' · ' + courseName;
     if (selectionText) selectionText.textContent = summary;
     if (selectionBar) selectionBar.hidden = false;
+    const openBtn = document.getElementById("picker-open-course-btn");
+    if (openBtn) {
+      openBtn.href = "/curriculum/" + selectedCountry + "/";
+      lookupCoursePageUrl(selectedCountry, boardName, courseName).then(u => { openBtn.href = u; });
+    }
     const footerCountry = document.getElementById('footer-country');
     const footerCtx = document.getElementById('footer-curriculum-context');
     const prefillPill = document.getElementById('waitlist-prefill-pill');

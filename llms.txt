@@ -1,0 +1,23 @@
+# Boule — Learning is a game.
+
+> Boule (https://boule.ai) is a curriculum-aligned AI learning adventure built on 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan. Every course follows sequential official Learning Objectives, LO Checkpoint quizzes, and a timed Final Exam Boss Battle, guided by a personal 16-bit AI companion in Story Mode or Focus Mode.
+
+## Core Pages
+- [Home](https://boule.ai/): Product overview, Student & Parent workspaces, AI Companion studio, and interactive syllabus finder.
+- [Schools & Tutors](https://boule.ai/partners/): Cohort management, syllabus mastery tracking, and calm parent updates for schools and tutoring centres.
+- [All Curricula](https://boule.ai/curriculum/): Directory of all 3,860 verified official courses across 4 countries.
+
+## Countries & Official Authorities
+- [Australia](https://boule.ai/curriculum/au/): 1,279 official courses across 13 authorities (NESA (NSW), TASC (TAS), VCAA (VIC), SCSA (WA), BSSS (ACT), SACE (SA), NTCET (NT), QCAA (QLD), and more).
+- [United Kingdom](https://boule.ai/curriculum/uk/): 1,145 official courses across 13 authorities (SQA / Scotland, Cambridge International, WJEC, CCEA, AQA, Ofqual, Edexcel, OCR, and more).
+- [India](https://boule.ai/curriculum/in/): 820 official courses across 33 authorities (CBSE, NIOS, CISCE (ICSE/ISC), Haryana (BSEH), Kerala, Karnataka (KSEAB), West Bengal, Maharashtra, and more).
+- [Pakistan](https://boule.ai/curriculum/pk/): 616 official courses across 18 authorities (FBISE (Federal), Sindh (DCAR / BISE), Cambridge International, Balochistan (BTBB), AKU-EB, NCC (National), Punjab (PECTAA / BISE), KP Boards, and more).
+
+## URL Pattern
+- Country hubs: https://boule.ai/curriculum/{country}/ (au, uk, in, pk)
+- Authority hubs: https://boule.ai/curriculum/{country}/{authority}/
+- Individual course pages: https://boule.ai/curriculum/{country}/{authority}/{year}/{course}/
+
+## Full Directory & Sitemaps
+- [Full LLM Reference](https://boule.ai/llms-full.txt)
+- [XML Sitemap Index](https://boule.ai/sitemap.xml)
