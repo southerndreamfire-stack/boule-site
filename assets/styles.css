@@ -3874,3 +3874,97 @@ body { background: #FFFFFF; }
   }
   .world-hud-boss { font-size: 11px; }
 }
+
+/* ==================== HERO 4-WORLD CLICK-THROUGH SLIDESHOW ==================== */
+.hero-world-slideshow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  outline: none;
+}
+.hero-world-slideshow:focus-visible .hero-world-viewport {
+  box-shadow: 0 0 0 3px #D9F5BB, 0 18px 44px rgba(18, 62, 53, 0.12);
+}
+.hero-world-viewport .hero-world-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.hero-world-viewport .hero-world-slide.is-active {
+  opacity: 1;
+}
+.hero-world-viewport .world-hud-mode {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #123E35;
+  color: #F6F1DE;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.hero-world-viewport .world-hud-badge,
+.hero-world-viewport .world-hud-quests,
+.hero-world-viewport .world-hud-bottom {
+  background: #123E35;
+}
+.hero-world-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.hero-world-arrow {
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 62, 53, 0.18);
+  background: #123E35;
+  color: #D9F5BB;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-world-arrow:hover {
+  background: #20644F;
+}
+.hero-world-arrow:focus-visible,
+.hero-world-tabs .world-pill:focus-visible {
+  outline: 3px solid #D9F5BB;
+  outline-offset: 2px;
+}
+.hero-world-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.hero-world-tabs .world-pill {
+  font-size: 12.5px;
+  padding: 8px 11px;
+  white-space: nowrap;
+}
+.hero-world-viewport .world-hud-bottom {
+  gap: 14px;
+}
+.hero-world-viewport .world-hud-quest-line {
+  flex: 1 1 auto;
+}
+.hero-world-viewport .world-hud-boss {
+  margin-left: auto;
+}
+@media (max-width: 720px) {
+  .hero-world-arrow { width: 38px; height: 38px; font-size: 18px; }
+  .hero-world-tabs .world-pill { font-size: 12px; padding: 7px 10px; }
+  .hero-world-viewport .world-hud-mode { font-size: 11px; padding: 5px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-world-viewport .hero-world-slide { transition: none; }
+}

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/styles.css?v=11" />
+  <link rel="stylesheet" href="/assets/styles.css?v=12" />
   <link rel="stylesheet" href="/assets/curriculum-nav.css?v=3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai/","logo":"https://boule.ai/favicon.svg","slogan":"Learning is a game.","description":"Curriculum-aligned AI learning adventure built on 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan."},{"@type":"WebSite","@id":"https://boule.ai/#website","url":"https://boule.ai/","name":"Boule.ai","publisher":{"@id":"https://boule.ai/#organization"}},{"@type":"SoftwareApplication","name":"Boule","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://boule.ai/","description":"Learning is a game. Official curricula, sequential Learning Objective quests, LO Checkpoints, timed Final Exam Boss Battles, and a personal 16-bit AI tutor companion."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries and official curricula does Boule cover?","acceptedAnswer":{"@type":"Answer","text":"Boule covers 3,860 verified official courses across Australia (ACARA, NESA, VCAA, QCAA, SCSA, SACE, TASC, BSSS), the United Kingdom (AQA, Pearson Edexcel, OCR, WJEC, Eduqas, SQA, CCEA, Cambridge International, DfE), India (CBSE, CISCE, NCERT, NIOS, State Boards), and Pakistan (FBISE, Cambridge International, AKU-EB, NCC, provincial boards)."}},{"@type":"Question","name":"How do Story Mode and Focus Mode work?","acceptedAnswer":{"@type":"Answer","text":"Students can switch anytime between Story Mode (a cozy 16-bit quest adventure with their AI companion) and Focus Mode (a calm, distraction-free revision layout) covering the exact same official syllabus."}}]}]}</script>
 </head>
@@ -113,224 +113,46 @@
         </div>
 
         <!-- Animated Interactive Visual Question Stage over 2D World Backdrop -->
+        <!-- 4-World Playable-Scale Story Mode Click-Through Slideshow -->
         <div class="hero-stage-wrap">
-          <div class="world-stage hero-quest-stage" id="world-stage" data-mode="story" data-subject="biology">
-            <div class="stage-topbar">
-              <div class="subject-switcher" role="tablist" aria-label="Interactive subject preview">
-                <button type="button" class="subject-tab is-active" data-subject="biology" role="tab" aria-selected="true">Biology</button>
-                <button type="button" class="subject-tab" data-subject="maths" role="tab" aria-selected="false">Maths</button>
-                <button type="button" class="subject-tab" data-subject="physics" role="tab" aria-selected="false">Physics</button>
-              </div>
-              <div class="style-switcher" role="tablist" aria-label="Learning mode">
-                <button type="button" class="style-tab is-active" data-hero-mode="story" role="tab" aria-selected="true">Story Mode</button>
-                <button type="button" class="style-tab" data-hero-mode="focus" role="tab" aria-selected="false">Focus Mode</button>
-              </div>
-            </div>
+          <div class="hero-world-slideshow" id="hero-world-slideshow" role="region" aria-roledescription="carousel" aria-label="Story Mode worlds" tabindex="0">
+            <div class="world-viewport hero-world-viewport" id="hero-world-viewport">
+              <img class="hero-world-slide is-active" data-world-key="biology" src="/assets/worlds/world-biology.webp" alt="Living Forest Sanctuary at playable 2D RPG scale: a girl avatar walks a sunlit cobblestone path past a wooden bridge and botanical glasshouse, with Fern following behind her." width="1280" height="720" decoding="async" fetchpriority="high" />
+              <img class="hero-world-slide" data-world-key="physics" src="/assets/worlds/world-physics.webp" alt="Rocket Foundry and Skyworks at playable 2D RPG scale: a boy avatar with goggles walks a cobblestone coastal plaza past a brick physics workshop toward a rocket launchpad, with Ember the fox trotting behind him." width="1280" height="720" decoding="async" />
+              <img class="hero-world-slide" data-world-key="arabic" src="/assets/worlds/world-arabic.webp" alt="Starlit Desert Oasis and Lantern Bazaar at playable 2D RPG scale: a girl avatar walks a warm sandstone road beside a turquoise oasis and glowing lantern bazaar toward a domed observatory palace, with Luna the owl flying behind her." width="1280" height="720" decoding="async" />
+              <img class="hero-world-slide" data-world-key="chinese" src="/assets/worlds/world-chinese.webp" alt="Misty Wudang Mountain Temples at playable 2D RPG scale: a boy avatar walks carved stone mountain steps past a vermilion pavilion and koi-pond bridge, with Fern following behind him." width="1280" height="720" decoding="async" />
 
-            <div class="stage-viewport quest-stage-viewport" id="stage-viewport">
-              <!-- Story Mode 16-Bit World Backdrop -->
-              <picture class="story-backdrop">
-                <source srcset="/assets/img/hero-16bit-cozy.webp" type="image/webp" />
-                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Boule Story Mode 16-bit pixel RPG overworld" class="stage-map-layer stage-map-story pixel-art" width="1280" height="720" />
-              </picture>
-              <!-- Focus Mode Clean Distraction-Free Backdrop -->
-              <div class="stage-focus-backdrop" aria-hidden="true">
-                <div class="focus-session-bar">
-                  <span class="focus-session-dot"></span>
-                  <span>Focus Mode · Distraction-free · 3 of 5 objectives</span>
+              <div class="world-hud-top">
+                <div class="world-hud-badge">
+                  <span class="world-hud-name" id="hero-world-name">Living Forest Sanctuary</span>
+                  <span class="world-hud-meta" id="hero-world-meta">GCSE Biology · UK AQA</span>
                 </div>
-              </div>
-              <div class="stage-scrim" aria-hidden="true"></div>
-              <canvas id="hero-world-canvas" class="stage-particles" aria-hidden="true"></canvas>
-
-              <!-- Floating Crisp Interactive Question Card (Medly-grade tactile craft in Boule v1 palette) -->
-              <div class="hq-card" id="hq-card">
-                <div class="hq-card-head">
-                  <span class="hq-pill" id="hq-subject-pill">Biology · Cell Structure</span>
-                  <div class="hq-mastery">
-                    <span class="hq-mastery-label" id="hq-mastery-label">Mastery 62%</span>
-                    <div class="hq-mastery-bar"><div class="hq-mastery-fill" id="hq-mastery-fill" style="width:62%"></div></div>
-                  </div>
-                </div>
-
-                <!-- PANEL 1: BIOLOGY — Animated Plant Cell / Photosynthesis -->
-                <div class="hq-panel is-active" id="hq-panel-biology" data-panel="biology">
-                  <p class="hq-prompt">Tap the organelle where <strong>photosynthesis</strong> turns sunlight into glucose.</p>
-                  <div class="hq-visual-box">
-                    <svg viewBox="0 0 420 190" class="hq-svg bio-svg" id="bio-cell-svg" role="img" aria-label="Interactive animated plant cell diagram">
-                      <defs>
-                        <linearGradient id="cellWallGrad" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#20644F"/>
-                          <stop offset="100%" stop-color="#123E35"/>
-                        </linearGradient>
-                        <linearGradient id="cytoGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#EEF9E0"/>
-                          <stop offset="100%" stop-color="#D9F5BB"/>
-                        </linearGradient>
-                        <linearGradient id="sunRay" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#F4C76B" stop-opacity="0.85"/>
-                          <stop offset="100%" stop-color="#F4C76B" stop-opacity="0"/>
-                        </linearGradient>
-                      </defs>
-
-                      <!-- Pulsing Sunlight Rays -->
-                      <g class="sun-rays">
-                        <polygon points="10,4 58,4 148,88 112,102" fill="url(#sunRay)" class="sun-beam"/>
-                        <circle cx="28" cy="24" r="14" fill="#F4C76B" class="sun-orb"/>
-                      </g>
-
-                      <!-- Drifting O2 / CO2 Bubbles -->
-                      <g class="bio-bubbles">
-                        <circle cx="372" cy="52" r="5" fill="#70E088" opacity="0.7" class="bubble b1"/>
-                        <circle cx="388" cy="82" r="3.5" fill="#20644F" opacity="0.45" class="bubble b2"/>
-                        <circle cx="364" cy="118" r="4" fill="#70E088" opacity="0.6" class="bubble b3"/>
-                        <text x="378" y="42" font-size="10" font-weight="700" fill="#20644F" class="bubble b1">O₂</text>
-                      </g>
-
-                      <!-- Cell Wall & Membrane -->
-                      <rect x="64" y="18" width="292" height="154" rx="34" fill="url(#cellWallGrad)"/>
-                      <rect x="74" y="28" width="272" height="134" rx="26" fill="url(#cytoGrad)" stroke="#70E088" stroke-width="2"/>
-
-                      <!-- Central Vacuole (Clickable) -->
-                      <g class="organelle-hotspot" data-org="vacuole" tabindex="0" role="button" aria-label="Central Vacuole">
-                        <path d="M188,68 C222,56 268,66 270,96 C272,126 234,142 198,136 C168,131 162,78 188,68 Z" fill="#BCE8F5" stroke="#3B8EA5" stroke-width="2.2" class="org-shape org-breathe"/>
-                        <circle cx="222" cy="98" r="5" fill="#FFFFFF" opacity="0.75"/>
-                      </g>
-
-                      <!-- Nucleus (Clickable) -->
-                      <g class="organelle-hotspot" data-org="nucleus" tabindex="0" role="button" aria-label="Nucleus">
-                        <circle cx="298" cy="64" r="24" fill="#5A639C" stroke="#2D325A" stroke-width="2.2" class="org-shape"/>
-                        <circle cx="298" cy="64" r="9" fill="#2D325A" opacity="0.8"/>
-                        <circle cx="294" cy="59" r="3" fill="#FFFFFF" opacity="0.5"/>
-                      </g>
-
-                      <!-- Chloroplast (Clickable — Correct Answer!) -->
-                      <g class="organelle-hotspot is-target" data-org="chloroplast" tabindex="0" role="button" aria-label="Chloroplast">
-                        <ellipse cx="132" cy="84" rx="34" ry="20" fill="#20644F" stroke="#123E35" stroke-width="2.4" class="org-shape org-pulse"/>
-                        <line x1="112" y1="78" x2="152" y2="78" stroke="#D9F5BB" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="108" y1="85" x2="156" y2="85" stroke="#D9F5BB" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="114" y1="92" x2="150" y2="92" stroke="#D9F5BB" stroke-width="3" stroke-linecap="round"/>
-                        <circle cx="132" cy="84" r="38" fill="none" stroke="#F4C76B" stroke-width="2" stroke-dasharray="4 4" class="target-ring"/>
-                      </g>
-
-                      <!-- Mitochondrion (Clickable) -->
-                      <g class="organelle-hotspot" data-org="mitochondrion" tabindex="0" role="button" aria-label="Mitochondrion">
-                        <ellipse cx="132" cy="134" rx="26" ry="13" fill="#E87A5D" stroke="#9E3F27" stroke-width="2" class="org-shape"/>
-                        <path d="M114,134 Q120,127 126,134 T138,134 T150,134" fill="none" stroke="#FFF4EB" stroke-width="2" stroke-linecap="round"/>
-                      </g>
-
-                      <!-- Glucose Sparkle Burst (shown on correct answer) -->
-                      <g id="bio-sparkle" class="bio-sparkle" opacity="0">
-                        <circle cx="132" cy="84" r="46" fill="none" stroke="#70E088" stroke-width="3"/>
-                        <text x="132" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#123E35">C₆H₁₂O₆ + O₂ ✨</text>
-                      </g>
-                    </svg>
-                  </div>
-                  <div class="hq-choices" role="group" aria-label="Organelle choices">
-                    <button type="button" class="hq-choice" data-org-choice="chloroplast">Chloroplast</button>
-                    <button type="button" class="hq-choice" data-org-choice="nucleus">Nucleus</button>
-                    <button type="button" class="hq-choice" data-org-choice="mitochondrion">Mitochondrion</button>
-                    <button type="button" class="hq-choice" data-org-choice="vacuole">Vacuole</button>
-                  </div>
-                  <div class="hq-feedback" id="bio-feedback" aria-live="polite">Tap an organelle on the diagram or choose below.</div>
-                </div>
-
-                <!-- PANEL 2: MATHS — Animated Balance Scale for 2x + 3 = 11 -->
-                <div class="hq-panel" id="hq-panel-maths" data-panel="maths">
-                  <p class="hq-prompt">Balance the equation: find <strong>x</strong> so <strong>2x + 3 = 11</strong>.</p>
-                  <div class="hq-visual-box">
-                    <svg viewBox="0 0 420 190" class="hq-svg maths-svg" id="maths-scale-svg" role="img" aria-label="Interactive animated algebraic balance scale">
-                      <!-- Fulcrum Base -->
-                      <polygon points="186,174 234,174 210,130" fill="#123E35"/>
-                      <rect x="164" y="172" width="92" height="8" rx="4" fill="#20644F"/>
-                      <circle cx="210" cy="130" r="7" fill="#F4C76B" stroke="#123E35" stroke-width="2.5"/>
-
-                      <!-- Animated Tilting Beam Group -->
-                      <g id="scale-beam-group" style="transform-origin: 210px 130px; transition: transform 0.55s cubic-bezier(0.22, 1.35, 0.36, 1); transform: rotate(-10deg);">
-                        <rect x="66" y="125" width="288" height="10" rx="5" fill="#20644F"/>
-                        <!-- Left Pan (2x + 3) -->
-                        <line x1="108" y1="125" x2="108" y2="96" stroke="#123E35" stroke-width="2.5"/>
-                        <rect x="54" y="90" width="108" height="10" rx="5" fill="#123E35"/>
-                        <rect x="64" y="54" width="38" height="34" rx="8" fill="#D9F5BB" stroke="#20644F" stroke-width="2"/>
-                        <text x="83" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#123E35" id="scale-x1">x</text>
-                        <rect x="106" y="54" width="38" height="34" rx="8" fill="#D9F5BB" stroke="#20644F" stroke-width="2"/>
-                        <text x="125" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#123E35" id="scale-x2">x</text>
-                        <rect x="86" y="28" width="44" height="24" rx="7" fill="#F4C76B" stroke="#123E35" stroke-width="1.8"/>
-                        <text x="108" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#123E35">+3</text>
-
-                        <!-- Right Pan (11) -->
-                        <line x1="312" y1="125" x2="312" y2="96" stroke="#123E35" stroke-width="2.5"/>
-                        <rect x="258" y="90" width="108" height="10" rx="5" fill="#123E35"/>
-                        <rect x="278" y="44" width="68" height="44" rx="10" fill="#123E35"/>
-                        <text x="312" y="72" text-anchor="middle" font-size="20" font-weight="800" fill="#D9F5BB">11</text>
-                      </g>
-
-                      <!-- Live LHS vs RHS Readout -->
-                      <text x="108" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#20644F" id="scale-lhs-text">Left: 2(2)+3 = 7</text>
-                      <text x="312" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#123E35">Right: 11</text>
-                    </svg>
-                  </div>
-                  <div class="hq-choices" role="group" aria-label="Choose value for x">
-                    <button type="button" class="hq-choice is-selected" data-x-val="2">x = 2</button>
-                    <button type="button" class="hq-choice" data-x-val="3">x = 3</button>
-                    <button type="button" class="hq-choice" data-x-val="4">x = 4</button>
-                    <button type="button" class="hq-choice" data-x-val="5">x = 5</button>
-                  </div>
-                  <div class="hq-feedback" id="maths-feedback" aria-live="polite">Pick a value for x to level the scale.</div>
-                </div>
-
-                <!-- PANEL 3: PHYSICS — Animated Simple Circuit -->
-                <div class="hq-panel" id="hq-panel-physics" data-panel="physics">
-                  <p class="hq-prompt">Battery = <strong>12 V</strong>, bulb resistance = <strong>4 Ω</strong>. Pick the current <strong>I</strong> to light the circuit.</p>
-                  <div class="hq-visual-box">
-                    <svg viewBox="0 0 420 190" class="hq-svg physics-svg" id="physics-circuit-svg" role="img" aria-label="Interactive animated simple circuit diagram">
-                      <!-- Circuit Loop Wire -->
-                      <rect x="64" y="34" width="292" height="122" rx="18" fill="none" stroke="#123E35" stroke-width="5"/>
-                      <!-- Animated Electron Flow Path (activates on solve) -->
-                      <rect x="64" y="34" width="292" height="122" rx="18" fill="none" stroke="#70E088" stroke-width="4" stroke-dasharray="10 14" class="circuit-flow" id="circuit-flow" opacity="0.25"/>
-
-                      <!-- Battery Left -->
-                      <rect x="44" y="72" width="40" height="46" rx="8" fill="#FFFFFF" stroke="#123E35" stroke-width="2.5"/>
-                      <text x="64" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#123E35">12V</text>
-
-                      <!-- Resistor / Bulb Top -->
-                      <g id="circuit-rays" class="circuit-rays" opacity="0">
-                        <line x1="210" y1="2" x2="210" y2="8" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="178" y1="16" x2="184" y2="20" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="242" y1="16" x2="236" y2="20" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="174" y1="42" x2="180" y2="40" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="246" y1="42" x2="240" y2="40" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
-                      </g>
-                      <circle cx="210" cy="34" r="24" fill="#FFFFFF" stroke="#123E35" stroke-width="2.5" id="circuit-bulb"/>
-                      <path d="M201,38 Q210,22 219,38" fill="none" stroke="#20644F" stroke-width="2.5" stroke-linecap="round"/>
-                      <text x="210" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#123E35">R = 4 Ω</text>
-
-                      <!-- Ammeter Right -->
-                      <circle cx="356" cy="95" r="22" fill="#123E35"/>
-                      <text x="356" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#D9F5BB" id="circuit-ammeter">? A</text>
-
-                      <!-- Formula Hint -->
-                      <text x="210" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#20644F">V = I × R</text>
-                    </svg>
-                  </div>
-                  <div class="hq-choices" role="group" aria-label="Choose current value">
-                    <button type="button" class="hq-choice" data-i-val="2">2 A</button>
-                    <button type="button" class="hq-choice" data-i-val="3">3 A</button>
-                    <button type="button" class="hq-choice" data-i-val="4">4 A</button>
-                    <button type="button" class="hq-choice" data-i-val="8">8 A</button>
-                  </div>
-                  <div class="hq-feedback" id="physics-feedback" aria-live="polite">Use Ohm's Law (I = V ÷ R) to close the circuit.</div>
+                <div class="world-hud-right">
+                  <span class="world-hud-quests" id="hero-world-quests">Quests 2/6</span>
+                  <span class="world-hud-mode" aria-label="Story Mode">Story Mode</span>
                 </div>
               </div>
 
-              <!-- Animated Companion Mascot + Micro-Speech -->
-              <div class="stage-companion-dock" id="stage-companion-dock">
-                <span class="ai-buddy-tag">AI Companion</span>
-                <div class="stage-speech-bubble" id="stage-speech-text">“Tap the green organelle catching sunlight!”</div>
+              <div class="world-hud-bottom">
+                <div class="world-hud-quest-line">
+                  <span class="world-hud-key">E</span>
+                  <span id="hero-world-active"><strong>Quest 3/6 · Cell Specialisation</strong> — Enter Botanical Glasshouse</span>
+                </div>
+                <span class="world-hud-boss" id="hero-world-boss">Final Boss · Great Tree Sanctuary</span>
               </div>
             </div>
-          </div>
+
+            <div class="hero-world-controls">
+              <button type="button" class="hero-world-arrow" id="hero-world-prev" aria-label="Previous world">&#8592;</button>
+              <div class="hero-world-tabs" role="tablist" aria-label="Choose a Story Mode world">
+                <button type="button" class="world-pill is-active" data-world-key="biology" role="tab" aria-selected="true">Biology · Living Forest</button>
+                <button type="button" class="world-pill" data-world-key="physics" role="tab" aria-selected="false">Physics · Rocket Foundry</button>
+                <button type="button" class="world-pill" data-world-key="arabic" role="tab" aria-selected="false">Arabic · Desert Oasis</button>
+                <button type="button" class="world-pill" data-world-key="chinese" role="tab" aria-selected="false">Chinese · Wudang Mountains</button>
+              </div>
+              <button type="button" class="hero-world-arrow" id="hero-world-next" aria-label="Next world">&#8594;</button>
             </div>
+            <p class="sr-only" id="hero-world-status" aria-live="polite">Biology · Living Forest</p>
           </div>
         </div>
       </div>
@@ -408,58 +230,6 @@
           <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/fbise.png" alt="" loading="lazy" /></div>
           <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/cambridge.svg" alt="" loading="lazy" /></div>
           <div class="marquee-item" aria-hidden="true"><span class="board-wordmark">NCC Pakistan</span><span class="board-tag">PK</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== STORY MODE THEMED WORLDS SHOWCASE ==================== -->
-    <section class="section" id="story-worlds">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Every subject is a walkable world.</h2>
-          <p class="section-sub">Your avatar and companion explore themed worlds where each learning objective is a quest leading to the final exam boss.</p>
-        </div>
-
-        <div class="world-showcase reveal" id="world-showcase">
-          <div class="world-switcher-pills" role="tablist" aria-label="Explore themed Story Mode worlds">
-            <button type="button" class="world-pill is-active" data-world-key="biology" role="tab" aria-selected="true">Biology · Living Forest</button>
-            <button type="button" class="world-pill" data-world-key="physics" role="tab" aria-selected="false">Physics · Rocket Foundry</button>
-            <button type="button" class="world-pill" data-world-key="arabic" role="tab" aria-selected="false">Arabic · Desert Oasis</button>
-            <button type="button" class="world-pill" data-world-key="chinese" role="tab" aria-selected="false">Chinese · Wudang Mountains</button>
-          </div>
-
-          <div class="world-viewport" id="world-viewport">
-            <img
-              id="world-viewport-img"
-              src="/assets/worlds/world-biology.webp"
-              alt="Living Forest Sanctuary at playable 2D RPG scale: a girl avatar and Fern companion walking along a sunlit cobblestone path past a wooden bridge and botanical glasshouse toward the Great Tree sanctuary."
-              width="1280"
-              height="720"
-              decoding="async"
-            />
-
-            <div class="world-hud-top">
-              <div class="world-hud-badge">
-                <span class="world-hud-name" id="world-hud-name">Living Forest Sanctuary</span>
-                <span class="world-hud-meta" id="world-hud-meta">GCSE Biology · UK AQA</span>
-              </div>
-              <div class="world-hud-right">
-                <span class="world-hud-quests" id="world-hud-quests">Quests 2/6</span>
-                <span class="world-hud-mode" aria-label="Mode indicator">
-                  <span class="is-on">Story</span>
-                  <span>Focus</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="world-hud-bottom">
-              <div class="world-hud-quest-line">
-                <span class="world-hud-key">E</span>
-                <span id="world-hud-active"><strong>Active Quest · Cell specialisation (4.1.1.3)</strong> — Enter Botanical Glasshouse</span>
-              </div>
-              <span class="world-hud-boss" id="world-hud-boss">Final Boss · Great Tree Sanctuary</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -679,7 +449,7 @@
     </div>
   </footer>
 
-  <script src="/assets/app.js?v=11" defer></script>
+  <script src="/assets/app.js?v=12" defer></script>
   <script src="/assets/curriculum-nav.js?v=3" defer></script>
 </body>
 </html>

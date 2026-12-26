@@ -1360,92 +1360,96 @@
     });
   });
 
-  /* ==================== STORY MODE 4-WORLD SHOWCASE ==================== */
-  const worldShowcase = document.getElementById('world-showcase');
-  if (worldShowcase) {
-    const WORLDS = {
-      biology: {
-        img: '/assets/worlds/world-biology.webp',
-        alt: 'Living Forest Sanctuary at playable 2D RPG scale: a girl avatar and Fern companion walking along a sunlit cobblestone path past a wooden bridge and botanical glasshouse toward the Great Tree sanctuary.',
+  /* ==================== HERO 4-WORLD CLICK-THROUGH SLIDESHOW ==================== */
+  const heroSlideshow = document.getElementById('hero-world-slideshow');
+  if (heroSlideshow) {
+    const WORLDS = [
+      {
+        key: 'biology',
+        tab: 'Biology · Living Forest',
         name: 'Living Forest Sanctuary',
         meta: 'GCSE Biology · UK AQA',
         quests: 'Quests 2/6',
-        activeTitle: 'Active Quest · Cell specialisation (4.1.1.3)',
+        activeTitle: 'Quest 3/6 · Cell Specialisation',
         activePlace: 'Enter Botanical Glasshouse',
         boss: 'Final Boss · Great Tree Sanctuary'
       },
-      physics: {
-        img: '/assets/worlds/world-physics.webp',
-        alt: 'Rocket Foundry and Skyworks at playable 2D RPG scale: a boy avatar with goggles and Ember companion walking along a stone coastal plaza past a brick-and-copper physics workshop toward a rocket launchpad.',
+      {
+        key: 'physics',
+        tab: 'Physics · Rocket Foundry',
         name: 'Rocket Foundry & Skyworks',
         meta: 'Year 10 Science · Australia ACARA',
         quests: 'Quests 3/5',
-        activeTitle: 'Active Quest · Forces & motion (AC9S10U05)',
+        activeTitle: 'Quest 4/5 · Forces & Motion',
         activePlace: 'Inspect Copper Foundry Workshop',
         boss: 'Final Boss · Coastal Rocket Launchpad'
       },
-      arabic: {
-        img: '/assets/worlds/world-arabic.webp',
-        alt: 'Starlit Desert Oasis and Lantern Bazaar at playable 2D RPG scale: a girl avatar and Luna owl companion walking along a warm sandstone courtyard beside a turquoise oasis and glowing lantern bazaar toward a domed observatory palace.',
+      {
+        key: 'arabic',
+        tab: 'Arabic · Desert Oasis',
         name: 'Starlit Desert Oasis & Lantern Bazaar',
         meta: 'GCSE Arabic · UK Pearson',
         quests: 'Quests 2/4',
-        activeTitle: 'Active Quest · Daily life (Theme 1)',
+        activeTitle: 'Quest 3/4 · Daily Life',
         activePlace: 'Enter Sandstone Bazaar Archway',
         boss: 'Final Boss · Starlit Observatory Palace'
       },
-      chinese: {
-        img: '/assets/worlds/world-chinese.webp',
-        alt: 'Misty Wudang Mountain Temples at playable 2D RPG scale: a boy avatar and Fern companion walking down carved stone mountain steps past a vermilion calligraphy pavilion and koi-pond bridge beneath a cloud-ringed jade summit temple.',
+      {
+        key: 'chinese',
+        tab: 'Chinese · Wudang Mountains',
         name: 'Misty Wudang Mountain Temples',
         meta: 'GCSE Chinese (Mandarin) · UK AQA',
         quests: 'Quests 2/5',
-        activeTitle: 'Active Quest · Free-time activities (3.1.1.3)',
+        activeTitle: 'Quest 3/5 · Free-Time Activities',
         activePlace: 'Enter Vermilion Calligraphy Pavilion',
         boss: 'Final Boss · Cloud-Summit Jade Temple'
       }
-    };
+    ];
 
-    const imgEl = document.getElementById('world-viewport-img');
-    const nameEl = document.getElementById('world-hud-name');
-    const metaEl = document.getElementById('world-hud-meta');
-    const questsEl = document.getElementById('world-hud-quests');
-    const activeEl = document.getElementById('world-hud-active');
-    const bossEl = document.getElementById('world-hud-boss');
-    const pills = worldShowcase.querySelectorAll('.world-pill');
+    const slides = heroSlideshow.querySelectorAll('.hero-world-slide');
+    const tabs = heroSlideshow.querySelectorAll('.hero-world-tabs .world-pill');
+    const nameEl = document.getElementById('hero-world-name');
+    const metaEl = document.getElementById('hero-world-meta');
+    const questsEl = document.getElementById('hero-world-quests');
+    const activeEl = document.getElementById('hero-world-active');
+    const bossEl = document.getElementById('hero-world-boss');
+    const statusEl = document.getElementById('hero-world-status');
+    const prevBtn = document.getElementById('hero-world-prev');
+    const nextBtn = document.getElementById('hero-world-next');
+    let current = 0;
 
-    // Preload other world images smoothly after initial paint
-    Object.keys(WORLDS).forEach(k => {
-      if (k !== 'biology') {
-        const pre = new Image();
-        pre.src = WORLDS[k].img;
-      }
-    });
-
-    pills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        const key = pill.getAttribute('data-world-key');
-        const w = WORLDS[key];
-        if (!w || !imgEl) return;
-        pills.forEach(p => {
-          const active = p === pill;
-          p.classList.toggle('is-active', active);
-          p.setAttribute('aria-selected', String(active));
-        });
-        imgEl.src = w.img;
-        imgEl.alt = w.alt;
-        if (nameEl) nameEl.textContent = w.name;
-        if (metaEl) metaEl.textContent = w.meta;
-        if (questsEl) questsEl.textContent = w.quests;
-        if (activeEl) {
-          activeEl.textContent = '';
-          const strong = document.createElement('strong');
-          strong.textContent = w.activeTitle;
-          activeEl.appendChild(strong);
-          activeEl.appendChild(document.createTextNode(' — ' + w.activePlace));
-        }
-        if (bossEl) bossEl.textContent = w.boss;
+    function showWorld(index) {
+      current = (index + WORLDS.length) % WORLDS.length;
+      const w = WORLDS[current];
+      slides.forEach(img => {
+        img.classList.toggle('is-active', img.getAttribute('data-world-key') === w.key);
       });
+      tabs.forEach((tab, i) => {
+        const active = i === current;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      if (nameEl) nameEl.textContent = w.name;
+      if (metaEl) metaEl.textContent = w.meta;
+      if (questsEl) questsEl.textContent = w.quests;
+      if (activeEl) {
+        activeEl.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = w.activeTitle;
+        activeEl.appendChild(strong);
+        activeEl.appendChild(document.createTextNode(' — ' + w.activePlace));
+      }
+      if (bossEl) bossEl.textContent = w.boss;
+      if (statusEl) statusEl.textContent = w.tab;
+    }
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => showWorld(i)));
+    if (prevBtn) prevBtn.addEventListener('click', () => showWorld(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => showWorld(current + 1));
+
+    heroSlideshow.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showWorld(current - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); showWorld(current + 1); }
     });
   }
 })();
