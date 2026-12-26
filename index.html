@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boule — Master your world. Curriculum-aligned AI learning adventure</title>
+  <meta name="description" content="A game worth playing. A curriculum worth mastering. A companion that grows with you. Built on 3,859 official courses across Australia, the UK, India, and Pakistan." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boule.ai/" />
+  <meta property="og:title" content="Boule — Master your world." />
+  <meta property="og:description" content="A curriculum-aligned AI learning adventure with a companion that grows with you. Join the waitlist for Australia, the UK, India, and Pakistan." />
+  <meta property="og:image" content="https://boule.ai/assets/img/og-boule.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Boule — Master your world." />
+  <meta name="twitter:description" content="A game worth playing. A curriculum worth mastering. A companion that grows with you." />
+  <meta name="twitter:image" content="https://boule.ai/assets/img/og-boule.jpg" />
+
+  <!-- Brand Typography: Manrope (Display) + DM Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="Boule home">
+        <svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
+          <path d="M8 6V27C8 33.6274 13.3726 39 20 39C26.6274 39 32 33.6274 32 27C32 20.3726 26.6274 15 20 15C17.4 15 15.05 15.82 13.15 17.22" stroke="#123E35" stroke-width="5.6" stroke-linecap="round"/>
+          <circle cx="29.5" cy="7.5" r="3.6" fill="#123E35"/>
+        </svg>
+        <span class="brand-wordmark">boule</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#curriculum">Curriculum</a>
+        <a href="#audience">Who it's for</a>
+        <a href="#companions">Companions</a>
+        <a href="#styles">Worlds</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== CLUSTER 1: HERO + INTERACTIVE VISUAL QUESTION STAGE ==================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>Australia · UK · India · Pakistan</span>
+          </div>
+
+          <h1 class="hero-title">Master <span class="accent">your world.</span></h1>
+          <p class="hero-sub">
+            A game worth playing. Your official curriculum. A companion that grows with you.
+          </p>
+
+          <!-- Hero Waitlist Form -->
+          <form class="waitlist-card" data-waitlist-form data-source="hero" novalidate>
+            <div class="waitlist-row">
+              <label for="hero-email" class="sr-only">Email address</label>
+              <input id="hero-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="field-input" />
+              <label for="hero-country" class="sr-only">Country</label>
+              <select id="hero-country" name="country" class="field-select" aria-label="Select country">
+                <option value="Australia">Australia</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="India">India</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="Other">Other region</option>
+              </select>
+            </div>
+            <div class="waitlist-footer-row">
+              <div class="role-pills" role="group" aria-label="Optional role">
+                <button type="button" class="role-pill is-active" data-role="Student">Student</button>
+                <button type="button" class="role-pill" data-role="Parent">Parent</button>
+                <button type="button" class="role-pill" data-role="Teacher">Teacher</button>
+              </div>
+              <button type="submit" class="btn btn-primary">Join waitlist</button>
+            </div>
+            <p class="waitlist-note">Early access opens by region. Zero spam.</p>
+            <div class="waitlist-status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Animated Interactive Visual Question Stage over 2D World Backdrop -->
+        <div class="hero-stage-wrap">
+          <div class="world-stage hero-quest-stage" id="world-stage" data-theme="cozy" data-subject="biology">
+            <div class="stage-topbar">
+              <div class="subject-switcher" role="tablist" aria-label="Interactive subject preview">
+                <button type="button" class="subject-tab is-active" data-subject="biology" role="tab" aria-selected="true">Biology</button>
+                <button type="button" class="subject-tab" data-subject="maths" role="tab" aria-selected="false">Maths</button>
+                <button type="button" class="subject-tab" data-subject="physics" role="tab" aria-selected="false">Physics</button>
+              </div>
+              <div class="style-switcher" role="tablist" aria-label="Visual world theme">
+                <button type="button" class="style-tab is-active" data-style="cozy" role="tab" aria-selected="true">Cozy</button>
+                <button type="button" class="style-tab" data-style="odyssey" role="tab" aria-selected="false">Odyssey</button>
+                <button type="button" class="style-tab" data-style="focus" role="tab" aria-selected="false">Focus</button>
+              </div>
+            </div>
+
+            <div class="stage-viewport quest-stage-viewport" id="stage-viewport">
+              <!-- World Backdrop Maps -->
+              <picture>
+                <source srcset="/assets/img/hero-cozy-map.webp" type="image/webp" />
+                <img src="/assets/img/hero-cozy-map.jpg" alt="Boule Cozy adventure world backdrop" class="stage-map-layer stage-map-cozy" width="1600" height="900" />
+              </picture>
+              <picture>
+                <source srcset="/assets/img/world-odyssey-map.webp" type="image/webp" />
+                <img src="/assets/img/world-odyssey-map.jpg" alt="Boule Odyssey adventure world backdrop" class="stage-map-layer stage-map-odyssey" width="1600" height="900" loading="lazy" />
+              </picture>
+              <div class="stage-focus-layer" aria-hidden="true"></div>
+              <div class="stage-scrim" aria-hidden="true"></div>
+              <canvas id="stage-particles" class="stage-particles" aria-hidden="true"></canvas>
+
+              <!-- Floating Crisp Interactive Question Card (Medly-grade tactile craft in Boule v1 palette) -->
+              <div class="hq-card" id="hq-card">
+                <div class="hq-card-head">
+                  <span class="hq-pill" id="hq-subject-pill">Biology · Cell Structure</span>
+                  <div class="hq-mastery">
+                    <span class="hq-mastery-label" id="hq-mastery-label">Mastery 62%</span>
+                    <div class="hq-mastery-bar"><div class="hq-mastery-fill" id="hq-mastery-fill" style="width:62%"></div></div>
+                  </div>
+                </div>
+
+                <!-- PANEL 1: BIOLOGY — Animated Plant Cell / Photosynthesis -->
+                <div class="hq-panel is-active" id="hq-panel-biology" data-panel="biology">
+                  <p class="hq-prompt">Tap the organelle where <strong>photosynthesis</strong> turns sunlight into glucose.</p>
+                  <div class="hq-visual-box">
+                    <svg viewBox="0 0 420 190" class="hq-svg bio-svg" id="bio-cell-svg" role="img" aria-label="Interactive animated plant cell diagram">
+                      <defs>
+                        <linearGradient id="cellWallGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#20644F"/>
+                          <stop offset="100%" stop-color="#123E35"/>
+                        </linearGradient>
+                        <linearGradient id="cytoGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#EEF9E0"/>
+                          <stop offset="100%" stop-color="#D9F5BB"/>
+                        </linearGradient>
+                        <linearGradient id="sunRay" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#F4C76B" stop-opacity="0.85"/>
+                          <stop offset="100%" stop-color="#F4C76B" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+
+                      <!-- Pulsing Sunlight Rays -->
+                      <g class="sun-rays">
+                        <polygon points="10,4 58,4 148,88 112,102" fill="url(#sunRay)" class="sun-beam"/>
+                        <circle cx="28" cy="24" r="14" fill="#F4C76B" class="sun-orb"/>
+                      </g>
+
+                      <!-- Drifting O2 / CO2 Bubbles -->
+                      <g class="bio-bubbles">
+                        <circle cx="372" cy="52" r="5" fill="#70E088" opacity="0.7" class="bubble b1"/>
+                        <circle cx="388" cy="82" r="3.5" fill="#20644F" opacity="0.45" class="bubble b2"/>
+                        <circle cx="364" cy="118" r="4" fill="#70E088" opacity="0.6" class="bubble b3"/>
+                        <text x="378" y="42" font-size="10" font-weight="700" fill="#20644F" class="bubble b1">O₂</text>
+                      </g>
+
+                      <!-- Cell Wall & Membrane -->
+                      <rect x="64" y="18" width="292" height="154" rx="34" fill="url(#cellWallGrad)"/>
+                      <rect x="74" y="28" width="272" height="134" rx="26" fill="url(#cytoGrad)" stroke="#70E088" stroke-width="2"/>
+
+                      <!-- Central Vacuole (Clickable) -->
+                      <g class="organelle-hotspot" data-org="vacuole" tabindex="0" role="button" aria-label="Central Vacuole">
+                        <path d="M188,68 C222,56 268,66 270,96 C272,126 234,142 198,136 C168,131 162,78 188,68 Z" fill="#BCE8F5" stroke="#3B8EA5" stroke-width="2.2" class="org-shape org-breathe"/>
+                        <circle cx="222" cy="98" r="5" fill="#FFFFFF" opacity="0.75"/>
+                      </g>
+
+                      <!-- Nucleus (Clickable) -->
+                      <g class="organelle-hotspot" data-org="nucleus" tabindex="0" role="button" aria-label="Nucleus">
+                        <circle cx="298" cy="64" r="24" fill="#5A639C" stroke="#2D325A" stroke-width="2.2" class="org-shape"/>
+                        <circle cx="298" cy="64" r="9" fill="#2D325A" opacity="0.8"/>
+                        <circle cx="294" cy="59" r="3" fill="#FFFFFF" opacity="0.5"/>
+                      </g>
+
+                      <!-- Chloroplast (Clickable — Correct Answer!) -->
+                      <g class="organelle-hotspot is-target" data-org="chloroplast" tabindex="0" role="button" aria-label="Chloroplast">
+                        <ellipse cx="132" cy="84" rx="34" ry="20" fill="#20644F" stroke="#123E35" stroke-width="2.4" class="org-shape org-pulse"/>
+                        <line x1="112" y1="78" x2="152" y2="78" stroke="#D9F5BB" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="108" y1="85" x2="156" y2="85" stroke="#D9F5BB" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="114" y1="92" x2="150" y2="92" stroke="#D9F5BB" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="132" cy="84" r="38" fill="none" stroke="#F4C76B" stroke-width="2" stroke-dasharray="4 4" class="target-ring"/>
+                      </g>
+
+                      <!-- Mitochondrion (Clickable) -->
+                      <g class="organelle-hotspot" data-org="mitochondrion" tabindex="0" role="button" aria-label="Mitochondrion">
+                        <ellipse cx="132" cy="134" rx="26" ry="13" fill="#E87A5D" stroke="#9E3F27" stroke-width="2" class="org-shape"/>
+                        <path d="M114,134 Q120,127 126,134 T138,134 T150,134" fill="none" stroke="#FFF4EB" stroke-width="2" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- Glucose Sparkle Burst (shown on correct answer) -->
+                      <g id="bio-sparkle" class="bio-sparkle" opacity="0">
+                        <circle cx="132" cy="84" r="46" fill="none" stroke="#70E088" stroke-width="3"/>
+                        <text x="132" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#123E35">C₆H₁₂O₆ + O₂ ✨</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="hq-choices" role="group" aria-label="Organelle choices">
+                    <button type="button" class="hq-choice" data-org-choice="chloroplast">Chloroplast</button>
+                    <button type="button" class="hq-choice" data-org-choice="nucleus">Nucleus</button>
+                    <button type="button" class="hq-choice" data-org-choice="mitochondrion">Mitochondrion</button>
+                    <button type="button" class="hq-choice" data-org-choice="vacuole">Vacuole</button>
+                  </div>
+                  <div class="hq-feedback" id="bio-feedback" aria-live="polite">Tap an organelle on the diagram or choose below.</div>
+                </div>
+
+                <!-- PANEL 2: MATHS — Animated Balance Scale for 2x + 3 = 11 -->
+                <div class="hq-panel" id="hq-panel-maths" data-panel="maths">
+                  <p class="hq-prompt">Balance the equation: find <strong>x</strong> so <strong>2x + 3 = 11</strong>.</p>
+                  <div class="hq-visual-box">
+                    <svg viewBox="0 0 420 190" class="hq-svg maths-svg" id="maths-scale-svg" role="img" aria-label="Interactive animated algebraic balance scale">
+                      <!-- Fulcrum Base -->
+                      <polygon points="186,174 234,174 210,130" fill="#123E35"/>
+                      <rect x="164" y="172" width="92" height="8" rx="4" fill="#20644F"/>
+                      <circle cx="210" cy="130" r="7" fill="#F4C76B" stroke="#123E35" stroke-width="2.5"/>
+
+                      <!-- Animated Tilting Beam Group -->
+                      <g id="scale-beam-group" style="transform-origin: 210px 130px; transition: transform 0.55s cubic-bezier(0.22, 1.35, 0.36, 1); transform: rotate(-10deg);">
+                        <rect x="66" y="125" width="288" height="10" rx="5" fill="#20644F"/>
+                        <!-- Left Pan (2x + 3) -->
+                        <line x1="108" y1="125" x2="108" y2="96" stroke="#123E35" stroke-width="2.5"/>
+                        <rect x="54" y="90" width="108" height="10" rx="5" fill="#123E35"/>
+                        <rect x="64" y="54" width="38" height="34" rx="8" fill="#D9F5BB" stroke="#20644F" stroke-width="2"/>
+                        <text x="83" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#123E35" id="scale-x1">x</text>
+                        <rect x="106" y="54" width="38" height="34" rx="8" fill="#D9F5BB" stroke="#20644F" stroke-width="2"/>
+                        <text x="125" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#123E35" id="scale-x2">x</text>
+                        <rect x="86" y="28" width="44" height="24" rx="7" fill="#F4C76B" stroke="#123E35" stroke-width="1.8"/>
+                        <text x="108" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#123E35">+3</text>
+
+                        <!-- Right Pan (11) -->
+                        <line x1="312" y1="125" x2="312" y2="96" stroke="#123E35" stroke-width="2.5"/>
+                        <rect x="258" y="90" width="108" height="10" rx="5" fill="#123E35"/>
+                        <rect x="278" y="44" width="68" height="44" rx="10" fill="#123E35"/>
+                        <text x="312" y="72" text-anchor="middle" font-size="20" font-weight="800" fill="#D9F5BB">11</text>
+                      </g>
+
+                      <!-- Live LHS vs RHS Readout -->
+                      <text x="108" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#20644F" id="scale-lhs-text">Left: 2(2)+3 = 7</text>
+                      <text x="312" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#123E35">Right: 11</text>
+                    </svg>
+                  </div>
+                  <div class="hq-choices" role="group" aria-label="Choose value for x">
+                    <button type="button" class="hq-choice is-selected" data-x-val="2">x = 2</button>
+                    <button type="button" class="hq-choice" data-x-val="3">x = 3</button>
+                    <button type="button" class="hq-choice" data-x-val="4">x = 4</button>
+                    <button type="button" class="hq-choice" data-x-val="5">x = 5</button>
+                  </div>
+                  <div class="hq-feedback" id="maths-feedback" aria-live="polite">Pick a value for x to level the scale.</div>
+                </div>
+
+                <!-- PANEL 3: PHYSICS — Animated Simple Circuit -->
+                <div class="hq-panel" id="hq-panel-physics" data-panel="physics">
+                  <p class="hq-prompt">Battery = <strong>12 V</strong>, bulb resistance = <strong>4 Ω</strong>. Pick the current <strong>I</strong> to light the circuit.</p>
+                  <div class="hq-visual-box">
+                    <svg viewBox="0 0 420 190" class="hq-svg physics-svg" id="physics-circuit-svg" role="img" aria-label="Interactive animated simple circuit diagram">
+                      <!-- Circuit Loop Wire -->
+                      <rect x="64" y="34" width="292" height="122" rx="18" fill="none" stroke="#123E35" stroke-width="5"/>
+                      <!-- Animated Electron Flow Path (activates on solve) -->
+                      <rect x="64" y="34" width="292" height="122" rx="18" fill="none" stroke="#70E088" stroke-width="4" stroke-dasharray="10 14" class="circuit-flow" id="circuit-flow" opacity="0.25"/>
+
+                      <!-- Battery Left -->
+                      <rect x="44" y="72" width="40" height="46" rx="8" fill="#F8F7F2" stroke="#123E35" stroke-width="2.5"/>
+                      <text x="64" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#123E35">12V</text>
+
+                      <!-- Resistor / Bulb Top -->
+                      <circle cx="210" cy="34" r="24" fill="#F8F7F2" stroke="#123E35" stroke-width="2.5" id="circuit-bulb"/>
+                      <path d="M201,38 Q210,22 219,38" fill="none" stroke="#20644F" stroke-width="2.5" stroke-linecap="round"/>
+                      <text x="210" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#123E35">R = 4 Ω</text>
+
+                      <!-- Ammeter Right -->
+                      <circle cx="356" cy="95" r="22" fill="#123E35"/>
+                      <text x="356" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#D9F5BB" id="circuit-ammeter">? A</text>
+
+                      <!-- Formula Hint -->
+                      <text x="210" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#20644F">V = I × R</text>
+                    </svg>
+                  </div>
+                  <div class="hq-choices" role="group" aria-label="Choose current value">
+                    <button type="button" class="hq-choice" data-i-val="2">2 A</button>
+                    <button type="button" class="hq-choice" data-i-val="3">3 A</button>
+                    <button type="button" class="hq-choice" data-i-val="4">4 A</button>
+                    <button type="button" class="hq-choice" data-i-val="8">8 A</button>
+                  </div>
+                  <div class="hq-feedback" id="physics-feedback" aria-live="polite">Use Ohm's Law (I = V ÷ R) to close the circuit.</div>
+                </div>
+              </div>
+
+              <!-- Animated Companion Mascot + Micro-Speech -->
+              <div class="stage-companion-dock" id="stage-companion-dock">
+                <div class="stage-speech-bubble" id="stage-speech-text">“Tap the green organelle catching sunlight!”</div>
+                <div class="stage-companion" id="stage-companion">
+                  <div class="stage-companion-inner">
+                    <picture>
+                      <source id="stage-comp-webp" srcset="/assets/img/companion-fern.webp" type="image/webp" />
+                      <img id="stage-comp-img" src="/assets/img/companion-fern.png" alt="Boule companion" width="110" height="110" />
+                    </picture>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VERIFIED COVERAGE STRIP ==================== -->
+    <section class="stats-strip" aria-label="Verified curriculum coverage">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Countries live</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">59</div>
+            <div class="stat-label">States &amp; regions</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">122</div>
+            <div class="stat-label">Official authorities</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3,859</div>
+            <div class="stat-label">Verified courses</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OFFICIAL CURRICULA MARQUEE BANNER ==================== -->
+    <section class="marquee-section" aria-label="Based on Official Curricula">
+      <div class="container">
+        <div class="marquee-head">
+          <span class="marquee-title">Based on Official Curricula</span>
+          <span class="marquee-sub">122 official government authorities &amp; exam boards across Australia, UK, India &amp; Pakistan</span>
+        </div>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="boards-marquee-track">
+          <!-- Set A -->
+          <div class="marquee-item"><span class="board-wordmark">ACARA</span><span class="board-tag">AU</span></div>
+          <div class="marquee-item"><img src="/assets/img/boards/nesa.png" alt="NESA New South Wales" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/vcaa.png" alt="VCAA Victoria" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/qcaa.png" alt="QCAA Queensland" loading="lazy" /></div>
+          <div class="marquee-item"><span class="board-wordmark">SCSA WA</span><span class="board-tag">AU</span></div>
+          <div class="marquee-item"><span class="board-wordmark">SACE</span><span class="board-tag">AU</span></div>
+          <div class="marquee-item"><span class="board-wordmark">UK DfE</span><span class="board-tag">UK</span></div>
+          <div class="marquee-item"><img src="/assets/img/boards/aqa.svg" alt="AQA" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/pearson.svg" alt="Pearson Edexcel" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/ocr.svg" alt="Cambridge OCR" loading="lazy" /></div>
+          <div class="marquee-item"><span class="board-wordmark">WJEC</span><span class="board-tag">UK</span></div>
+          <div class="marquee-item"><img src="/assets/img/boards/sqa.png" alt="SQA Scotland" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/ncert.svg" alt="NCERT India" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/cbse.svg" alt="CBSE India" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/cisce.png" alt="CISCE India" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/fbise.png" alt="FBISE Pakistan" loading="lazy" /></div>
+          <div class="marquee-item"><img src="/assets/img/boards/cambridge.svg" alt="Cambridge International" loading="lazy" /></div>
+          <div class="marquee-item"><span class="board-wordmark">NCC Pakistan</span><span class="board-tag">PK</span></div>
+          <!-- Set B (exact duplicate for seamless loop) -->
+          <div class="marquee-item" aria-hidden="true"><span class="board-wordmark">ACARA</span><span class="board-tag">AU</span></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/nesa.png" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/vcaa.png" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/qcaa.png" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><span class="board-wordmark">SCSA WA</span><span class="board-tag">AU</span></div>
+          <div class="marquee-item" aria-hidden="true"><span class="board-wordmark">SACE</span><span class="board-tag">AU</span></div>
+          <div class="marquee-item" aria-hidden="true"><span class="board-wordmark">UK DfE</span><span class="board-tag">UK</span></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/aqa.svg" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/pearson.svg" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/ocr.svg" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><span class="board-wordmark">WJEC</span><span class="board-tag">UK</span></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/sqa.png" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/ncert.svg" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/cbse.svg" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/cisce.png" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/fbise.png" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="/assets/img/boards/cambridge.svg" alt="" loading="lazy" /></div>
+          <div class="marquee-item" aria-hidden="true"><span class="board-wordmark">NCC Pakistan</span><span class="board-tag">PK</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLUSTER 2: INTERACTIVE CASCADING CURRICULUM PICKER ==================== -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Official curriculum picker</div>
+          <h2 class="section-title">Find your exact syllabus.</h2>
+          <p class="section-sub">Country → Territory / State → Year / Grade → Official Courses.</p>
+        </div>
+
+        <div class="explorer-shell reveal">
+          <!-- Step 1: Country -->
+          <div class="picker-step-label"><span class="step-num">1</span> Select Country</div>
+          <div class="country-tabs" id="country-tabs" role="tablist" aria-label="Select country">
+            <button type="button" class="country-tab is-active" data-country="au" role="tab" aria-selected="true">
+              <span class="country-tab-name">Australia</span>
+              <span class="country-tab-meta">9 territories · 1,279 courses</span>
+            </button>
+            <button type="button" class="country-tab" data-country="uk" role="tab" aria-selected="false">
+              <span class="country-tab-name">United Kingdom</span>
+              <span class="country-tab-meta">5 nations · 1,144 courses</span>
+            </button>
+            <button type="button" class="country-tab" data-country="in" role="tab" aria-selected="false">
+              <span class="country-tab-name">India</span>
+              <span class="country-tab-meta">37 states &amp; UTs · 820 courses</span>
+            </button>
+            <button type="button" class="country-tab" data-country="pk" role="tab" aria-selected="false">
+              <span class="country-tab-name">Pakistan</span>
+              <span class="country-tab-meta">8 regions · 616 courses</span>
+            </button>
+          </div>
+
+          <!-- Step 2 & 3: Territory/State + Year/Grade + Search -->
+          <div class="explorer-controls picker-controls-3">
+            <div class="control-group">
+              <label for="explorer-region"><span class="step-num-sm">2</span> Territory / State / Region</label>
+              <select id="explorer-region" class="field-select"></select>
+            </div>
+            <div class="control-group">
+              <label for="explorer-year"><span class="step-num-sm">3</span> Year / Grade</label>
+              <select id="explorer-year" class="field-select"></select>
+            </div>
+            <div class="control-group">
+              <label for="explorer-search"><span class="step-num-sm">4</span> Filter courses</label>
+              <input id="explorer-search" type="search" class="field-input" placeholder="Search maths, biology, physics…" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Selected Course Action Bar -->
+          <div class="picker-selection-bar" id="picker-selection-bar" hidden>
+            <div class="picker-selection-info">
+              <span class="picker-selection-badge">Selected</span>
+              <strong id="picker-selection-text"></strong>
+            </div>
+            <a href="#waitlist" class="btn btn-primary btn-sm" id="picker-prefill-cta">Reserve early access →</a>
+          </div>
+
+          <!-- Step 4: Courses & Official Boards -->
+          <div class="boards-results" id="boards-results" aria-live="polite">
+            <div class="board-card">Loading verified curriculum library…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLUSTER 3: VISUAL AUDIENCE SECTION (STUDENTS/PUPILS · PARENTS · TEACHERS) ==================== -->
+    <section class="section section-alt" id="audience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Built for everyone in the room</div>
+          <h2 class="section-title">One platform. Three tailored experiences.</h2>
+        </div>
+
+        <div class="audience-shell reveal">
+          <div class="audience-tabs" role="tablist" aria-label="Choose your role">
+            <button type="button" class="audience-tab is-active" data-aud="learner" id="aud-tab-learner" role="tab" aria-selected="true">Students</button>
+            <button type="button" class="audience-tab" data-aud="parents" role="tab" aria-selected="false">Parents</button>
+            <button type="button" class="audience-tab" data-aud="teachers" role="tab" aria-selected="false">Teachers</button>
+          </div>
+
+          <!-- PANEL A: STUDENTS / PUPILS -->
+          <div class="audience-panel is-active" id="aud-panel-learner">
+            <div class="aud-visual-card">
+              <div class="aud-card-top">
+                <span class="aud-chip">Live Quest Mastery</span>
+                <div class="stage-toggle-pills" role="group" aria-label="Companion growth stage">
+                  <button type="button" class="growth-pill" data-growth="egg">Egg</button>
+                  <button type="button" class="growth-pill" data-growth="sprout">Sprout</button>
+                  <button type="button" class="growth-pill is-active" data-growth="companion">Companion</button>
+                </div>
+              </div>
+              <div class="learner-visual-grid">
+                <div class="mastery-ring-wrap">
+                  <svg viewBox="0 0 120 120" class="mastery-ring-svg">
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#E6E9E4" stroke-width="10"/>
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#20644F" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="66" id="learner-ring-arc" transform="rotate(-90 60 60)"/>
+                    <text x="60" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="#123E35" id="learner-ring-pct">78%</text>
+                    <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#465E5A">Mastered</text>
+                  </svg>
+                </div>
+                <div class="growth-preview" id="growth-preview">
+                  <div class="growth-sprite-wrap">
+                    <img src="/assets/img/companion-fern.png" alt="Companion stage" class="growth-sprite" id="growth-sprite" width="96" height="96" />
+                  </div>
+                  <div class="growth-meta">
+                    <strong id="growth-title">Stage 3 · Fern Companion</strong>
+                    <span id="growth-sub">Unlocks adaptive hints &amp; new biomes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="aud-highlights">
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Real quests, not worksheets</strong><span>Every biome maps to your actual syllabus.</span></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Companions that grow with mastery</strong><span>Hints adapt to how you think — never giving away answers.</span></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Zero streak guilt</strong><span>Pick up calmly whenever you're ready.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL B: PARENTS -->
+          <div class="audience-panel" id="aud-panel-parents">
+            <div class="aud-visual-card">
+              <div class="aud-card-top">
+                <span class="aud-chip">Parent Dashboard Preview</span>
+                <span class="aud-calm-badge">Calm rhythm · 4 sessions / wk</span>
+              </div>
+              <div class="parent-bars">
+                <div class="pbar-row">
+                  <span class="pbar-label">Mathematics</span>
+                  <div class="pbar-track"><div class="pbar-fill" style="width:84%"></div></div>
+                  <span class="pbar-val">84%</span>
+                </div>
+                <div class="pbar-row">
+                  <span class="pbar-label">Biology</span>
+                  <div class="pbar-track"><div class="pbar-fill" style="width:72%"></div></div>
+                  <span class="pbar-val">72%</span>
+                </div>
+                <div class="pbar-row">
+                  <span class="pbar-label">Physics</span>
+                  <div class="pbar-track"><div class="pbar-fill" style="width:61%"></div></div>
+                  <span class="pbar-val">61%</span>
+                </div>
+              </div>
+              <div class="safety-toggles" role="group" aria-label="Child safety defaults">
+                <button type="button" class="safety-toggle is-on" data-safety="No open chat">✓ No open chat</button>
+                <button type="button" class="safety-toggle is-on" data-safety="No lootboxes">✓ No lootboxes</button>
+                <button type="button" class="safety-toggle is-on" data-safety="No ads">✓ No ads</button>
+                <button type="button" class="safety-toggle is-on" data-safety="Private logs">✓ Private logs</button>
+              </div>
+            </div>
+            <div class="aud-highlights">
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Real syllabus progress</strong><span>See exact curriculum objectives mastered in real time.</span></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Built safe from day one</strong><span>Zero open chat, zero ads, zero lootboxes, ever.</span></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Healthy study rhythm</strong><span>Clear summaries without nagging streak timers.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL C: TEACHERS -->
+          <div class="audience-panel" id="aud-panel-teachers">
+            <div class="aud-visual-card">
+              <div class="aud-card-top">
+                <span class="aud-chip" id="teacher-board-chip">Classroom Heatmap · ACARA v9</span>
+                <span class="aud-calm-badge">Click any cell</span>
+              </div>
+              <div class="heatmap-grid" id="teacher-heatmap">
+                <!-- Populated & dynamically updated by country in app.js -->
+              </div>
+              <div class="heatmap-caption" id="teacher-heatmap-caption">Tap an objective cell to inspect class readiness.</div>
+            </div>
+            <div class="aud-highlights">
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Exact official syllabus codes</strong><span>Every quest aligns to verified board outcomes.</span></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Instant gap spotting</strong><span>See which objectives need a quick class recap.</span></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Zero-prep practice sets</strong><span>Assign syllabus-matched adventures in seconds.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLUSTER 4: COMPANIONS (TRIMMED & INTERACTIVE) ==================== -->
+    <section class="section" id="companions">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>AI study companions</div>
+          <h2 class="section-title">Choose your guide.</h2>
+          <p class="section-sub">Tap a mood to see how each companion coaches.</p>
+        </div>
+
+        <div class="companions-grid reveal">
+          <article class="companion-card" data-comp="fern">
+            <div class="companion-stage">
+              <picture>
+                <source srcset="/assets/img/companion-fern.webp" type="image/webp" />
+                <img src="/assets/img/companion-fern.png" alt="Fern companion" class="companion-sprite" width="160" height="160" loading="lazy" />
+              </picture>
+            </div>
+            <div class="companion-meta">
+              <h3>Fern</h3>
+              <span class="companion-role">Curious Explorer</span>
+            </div>
+            <p class="companion-quote" data-quote>“Let's break this into two clean steps.”</p>
+            <div class="pose-pills">
+              <button type="button" class="pose-btn is-active" data-pose="explore">Explore</button>
+              <button type="button" class="pose-btn" data-pose="hint">Hint</button>
+              <button type="button" class="pose-btn" data-pose="celebrate">Celebrate</button>
+            </div>
+          </article>
+
+          <article class="companion-card" data-comp="ember">
+            <div class="companion-stage">
+              <picture>
+                <source srcset="/assets/img/companion-ember.webp" type="image/webp" />
+                <img src="/assets/img/companion-ember.png" alt="Ember companion" class="companion-sprite" width="160" height="160" loading="lazy" />
+              </picture>
+            </div>
+            <div class="companion-meta">
+              <h3>Ember</h3>
+              <span class="companion-role">Bold Challenger</span>
+            </div>
+            <p class="companion-quote" data-quote>“Tough problem? Take the first shot.”</p>
+            <div class="pose-pills">
+              <button type="button" class="pose-btn is-active" data-pose="explore">Explore</button>
+              <button type="button" class="pose-btn" data-pose="hint">Hint</button>
+              <button type="button" class="pose-btn" data-pose="celebrate">Celebrate</button>
+            </div>
+          </article>
+
+          <article class="companion-card" data-comp="luna">
+            <div class="companion-stage">
+              <picture>
+                <source srcset="/assets/img/companion-luna.webp" type="image/webp" />
+                <img src="/assets/img/companion-luna.png" alt="Luna companion" class="companion-sprite" width="160" height="160" loading="lazy" />
+              </picture>
+            </div>
+            <div class="companion-meta">
+              <h3>Luna</h3>
+              <span class="companion-role">Calm Strategist</span>
+            </div>
+            <p class="companion-quote" data-quote>“Notice what stays constant on both sides.”</p>
+            <div class="pose-pills">
+              <button type="button" class="pose-btn is-active" data-pose="explore">Explore</button>
+              <button type="button" class="pose-btn" data-pose="hint">Hint</button>
+              <button type="button" class="pose-btn" data-pose="celebrate">Celebrate</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLUSTER 5: THREE VISUAL WORLDS ==================== -->
+    <section class="section section-alt" id="styles">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Switchable worlds</div>
+          <h2 class="section-title">Same curriculum. Your aesthetic.</h2>
+        </div>
+
+        <div class="styles-grid reveal">
+          <article class="style-card">
+            <div class="style-thumb">
+              <picture>
+                <source srcset="/assets/img/hero-cozy-map.webp" type="image/webp" />
+                <img src="/assets/img/hero-cozy-map.jpg" alt="Cozy world map" width="600" height="338" loading="lazy" />
+              </picture>
+            </div>
+            <div class="style-card-body">
+              <h3>Cozy</h3>
+              <p>Warm sunlit islands for calm daily quests.</p>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb">
+              <picture>
+                <source srcset="/assets/img/world-odyssey-map.webp" type="image/webp" />
+                <img src="/assets/img/world-odyssey-map.jpg" alt="Odyssey world map" width="600" height="338" loading="lazy" />
+              </picture>
+            </div>
+            <div class="style-card-body">
+              <h3>Odyssey</h3>
+              <p>Twilight summits for exam-ready sprints.</p>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb style-thumb-focus">
+              <div class="focus-preview-grid" aria-hidden="true">
+                <span class="focus-node done"></span>
+                <span class="focus-line"></span>
+                <span class="focus-node active"></span>
+                <span class="focus-line"></span>
+                <span class="focus-node"></span>
+              </div>
+            </div>
+            <div class="style-card-body">
+              <h3>Focus</h3>
+              <p>Distraction-free clarity for deep study.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLUSTER 6: FINAL WAITLIST CTA ==================== -->
+    <section class="section" id="waitlist" style="padding-top: 24px;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-copy">
+            <h2>Ready to master your world?</h2>
+            <p>Join early access for Australia, the UK, India, and Pakistan.</p>
+            <div class="waitlist-prefill-pill" id="waitlist-prefill-pill" hidden></div>
+          </div>
+
+          <form class="waitlist-card waitlist-card-dark" data-waitlist-form data-source="footer" novalidate>
+            <div class="waitlist-row">
+              <label for="footer-email" class="sr-only">Email address</label>
+              <input id="footer-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="field-input" />
+              <label for="footer-country" class="sr-only">Country</label>
+              <select id="footer-country" name="country" class="field-select" aria-label="Select country">
+                <option value="Australia">Australia</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="India">India</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="Other">Other region</option>
+              </select>
+            </div>
+            <input type="hidden" name="curriculum_context" id="footer-curriculum-context" value="" />
+            <div class="waitlist-footer-row">
+              <div class="role-pills" role="group" aria-label="Optional role">
+                <button type="button" class="role-pill is-active" data-role="Student">Student</button>
+                <button type="button" class="role-pill" data-role="Parent">Parent</button>
+                <button type="button" class="role-pill" data-role="Teacher">Teacher</button>
+              </div>
+              <button type="submit" class="btn btn-mint">Reserve your spot</button>
+            </div>
+            <p class="waitlist-note">We'll only email you when early access opens for your curriculum.</p>
+            <div class="waitlist-status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand-lockup" aria-label="Boule home">
+        <svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
+          <path d="M8 6V27C8 33.6274 13.3726 39 20 39C26.6274 39 32 33.6274 32 27C32 20.3726 26.6274 15 20 15C17.4 15 15.05 15.82 13.15 17.22" stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round"/>
+          <circle cx="29.5" cy="7.5" r="3.6" fill="#D9F5BB"/>
+        </svg>
+        <span class="brand-wordmark footer-wordmark">boule</span>
+      </a>
+      <div class="footer-meta">
+        © 2026 Boule.ai · Official curricula · Learning first.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
