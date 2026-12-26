@@ -14,6 +14,7 @@ Coverage: 3,860 verified official courses across Australia, the United Kingdom, 
 
 ## Key Surfaces
 - https://boule.ai/ (Main landing page & interactive syllabus picker)
+- https://boule.ai/parents/ (Parental Control: parent guardrails and multi-child dashboard)
 - https://boule.ai/partners/ (Schools & Tutors partner platform)
 - https://boule.ai/curriculum/ (Global curriculum directory)
 - https://boule.ai/sitemap.xml (Master XML sitemap index covering all 3,944 URLs)

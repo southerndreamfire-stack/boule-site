@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/styles.css?v=9" />
-  <link rel="stylesheet" href="/assets/curriculum-nav.css?v=2" />
+  <link rel="stylesheet" href="/assets/styles.css?v=10" />
+  <link rel="stylesheet" href="/assets/curriculum-nav.css?v=3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai/","logo":"https://boule.ai/favicon.svg","slogan":"Learning is a game.","description":"Curriculum-aligned AI learning adventure built on 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan."},{"@type":"WebSite","@id":"https://boule.ai/#website","url":"https://boule.ai/","name":"Boule.ai","publisher":{"@id":"https://boule.ai/#organization"}},{"@type":"SoftwareApplication","name":"Boule","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://boule.ai/","description":"Learning is a game. Official curricula, sequential Learning Objective quests, LO Checkpoints, timed Final Exam Boss Battles, and a personal 16-bit AI tutor companion."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries and official curricula does Boule cover?","acceptedAnswer":{"@type":"Answer","text":"Boule covers 3,860 verified official courses across Australia (ACARA, NESA, VCAA, QCAA, SCSA, SACE, TASC, BSSS), the United Kingdom (AQA, Pearson Edexcel, OCR, WJEC, Eduqas, SQA, CCEA, Cambridge International, DfE), India (CBSE, CISCE, NCERT, NIOS, State Boards), and Pakistan (FBISE, Cambridge International, AKU-EB, NCC, provincial boards)."}},{"@type":"Question","name":"How do Story Mode and Focus Mode work?","acceptedAnswer":{"@type":"Answer","text":"Students can switch anytime between Story Mode (a cozy 16-bit quest adventure with their AI companion) and Focus Mode (a calm, distraction-free revision layout) covering the exact same official syllabus."}}]}]}</script>
 </head>
 <body>
@@ -42,9 +42,8 @@
 
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
         <a href="/curriculum/">Curriculum</a>
-        <a href="#audience">Who it's for</a>
-        <a href="#companions">Companions</a>
-        <a href="#modes">Modes</a>
+        <a href="/#companions">Companions</a>
+        <a href="/parents/">Parental Control</a>
         <a href="/partners/">Schools &amp; Tutors</a>
       </nav>
 
@@ -413,157 +412,6 @@
       </div>
     </section>
 
-    <!-- ==================== CLUSTER 3: PARENTS & CONTROL ==================== -->
-    <section class="section section-alt" id="audience">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Built for parents. Clear visibility and control.</h2>
-        </div>
-
-        <div class="audience-shell reveal">
-          <!-- PANEL B: PARENTS -->
-          <div class="audience-panel is-active" id="aud-panel-parents">
-            <div class="pdash" id="parent-dashboard">
-              <div class="pdash-head">
-                <div class="pdash-title">
-                  <strong>Family account</strong>
-                  <span id="pdash-family-meta">3 children</span>
-                </div>
-                <div class="pdash-kids" role="tablist" aria-label="Children on this family account">
-                  <button type="button" class="pdash-kid is-active" data-kid="mia" role="tab" aria-selected="true">
-                    <img src="/assets/img/companion-fern-16bit.webp" alt="" width="28" height="28" />
-                    <span class="pdash-kid-name">Mia</span>
-                    <span class="pdash-kid-comp">Fern</span>
-                  </button>
-                  <button type="button" class="pdash-kid" data-kid="leo" role="tab" aria-selected="false">
-                    <img src="/assets/img/companion-ember-16bit.webp" alt="" width="28" height="28" />
-                    <span class="pdash-kid-name">Leo</span>
-                    <span class="pdash-kid-comp">Ember</span>
-                  </button>
-                  <button type="button" class="pdash-kid" data-kid="asha" role="tab" aria-selected="false">
-                    <img src="/assets/img/companion-luna-16bit.webp" alt="" width="28" height="28" />
-                    <span class="pdash-kid-name">Asha</span>
-                    <span class="pdash-kid-comp">Luna</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="pdash-main">
-                <div class="pdash-identity">
-                  <div class="pdash-ring-wrap">
-                    <svg viewBox="0 0 120 120" class="pdash-ring" aria-hidden="true">
-                      <circle cx="60" cy="60" r="46" fill="none" stroke="#E3EAE5" stroke-width="10"/>
-                      <circle cx="60" cy="60" r="46" fill="none" stroke="#20644F" stroke-width="10" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="63.6" id="pdash-ring-arc" transform="rotate(-90 60 60)"/>
-                      <text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#123E35" id="pdash-ring-pct">78%</text>
-                      <text x="60" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#465E5A">Mastered</text>
-                    </svg>
-                  </div>
-                  <div class="pdash-who">
-                    <img src="/assets/img/companion-fern-16bit.webp" alt="" class="pdash-avatar" id="pdash-avatar" width="64" height="64" />
-                    <div>
-                      <strong id="pdash-child-name">Mia</strong>
-                      <span id="pdash-child-syllabus">Year 7 NSW</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="pdash-lo-card">
-                  <div class="pdash-block-head">
-                    <strong>Learning objectives</strong>
-                    <span id="pdash-lo-count">4 of 8 cleared</span>
-                  </div>
-                  <ol class="pdash-lo-track" id="pdash-lo-track" aria-label="Learning objective checkpoints">
-                    <li class="pdash-lo is-cleared"><span>LO1</span></li>
-                    <li class="pdash-lo is-cleared"><span>LO2</span></li>
-                    <li class="pdash-lo is-cleared"><span>LO3</span></li>
-                    <li class="pdash-lo is-cleared is-current"><span>LO4</span></li>
-                    <li class="pdash-lo"><span>LO5</span></li>
-                    <li class="pdash-lo"><span>LO6</span></li>
-                    <li class="pdash-lo"><span>LO7</span></li>
-                    <li class="pdash-lo"><span>LO8</span></li>
-                  </ol>
-                </div>
-              </div>
-
-              <div class="pdash-lower">
-                <div class="pdash-subjects">
-                  <div class="pdash-block-head"><strong>Subject mastery</strong></div>
-                  <div class="pdash-bar-row">
-                    <span>Maths</span>
-                    <div class="pdash-track"><div class="pdash-fill" id="pdash-maths-fill" style="width:84%"></div></div>
-                    <strong id="pdash-maths-val">84%</strong>
-                  </div>
-                  <div class="pdash-bar-row">
-                    <span>Biology</span>
-                    <div class="pdash-track"><div class="pdash-fill" id="pdash-bio-fill" style="width:72%"></div></div>
-                    <strong id="pdash-bio-val">72%</strong>
-                  </div>
-                  <div class="pdash-bar-row">
-                    <span>English</span>
-                    <div class="pdash-track"><div class="pdash-fill" id="pdash-eng-fill" style="width:68%"></div></div>
-                    <strong id="pdash-eng-val">68%</strong>
-                  </div>
-                </div>
-                <div class="pdash-week">
-                  <div class="pdash-block-head">
-                    <strong>Weekly study rhythm</strong>
-                    <span id="pdash-week-meta">4 sessions</span>
-                  </div>
-                  <div class="pdash-week-bars" id="pdash-week-bars" aria-hidden="true">
-                    <div class="pdash-day"><i style="height:62%"></i><span>M</span></div>
-                    <div class="pdash-day"><i style="height:40%"></i><span>T</span></div>
-                    <div class="pdash-day"><i style="height:78%"></i><span>W</span></div>
-                    <div class="pdash-day"><i style="height:28%"></i><span>T</span></div>
-                    <div class="pdash-day"><i style="height:70%"></i><span>F</span></div>
-                    <div class="pdash-day"><i style="height:18%"></i><span>S</span></div>
-                    <div class="pdash-day"><i style="height:46%"></i><span>S</span></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="pdash-foot">
-                <div class="pdash-foot-top">
-                  <div class="pdash-ticker" id="pdash-ticker" aria-live="polite">
-                    <span class="pdash-ticker-dot"></span>
-                    <span id="pdash-ticker-text">Mia cleared Biology LO 4 Checkpoint · 92%</span>
-                  </div>
-                  <button type="button" class="pdash-boss" id="pdash-boss" aria-pressed="false">
-                    <span class="pdash-boss-label">Boss Battle readiness</span>
-                    <strong id="pdash-boss-val">72%</strong>
-                    <span class="pdash-boss-state" id="pdash-boss-state">Building</span>
-                  </button>
-                </div>
-                <div class="pdash-foot-controls">
-                  <span class="pdash-ctrl-label">Parent controls</span>
-                  <div class="pdash-controls" role="group" aria-label="Parent controls">
-                    <button type="button" class="pdash-ctrl is-on" data-pctrl="hours" aria-pressed="true">Study hours</button>
-                    <button type="button" class="pdash-ctrl is-on" data-pctrl="logs" aria-pressed="true">Private logs</button>
-                    <button type="button" class="pdash-ctrl is-on" data-pctrl="focus" aria-pressed="true">Focus Mode lock</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="aud-highlights aud-highlights-row">
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Live syllabus mastery across every child</strong></div>
-              </div>
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Screen-time, mode, and safety controls</strong></div>
-              </div>
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Private, ad-free study with calm progress</strong></div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
     <!-- ==================== CLUSTER 4: YOUR PERSONAL AI COMPANION ==================== -->
     <section class="section" id="companions">
       <div class="container">
@@ -657,16 +505,16 @@
                 </div>
               </div>
 
-              <div class="ai-msg ai-msg-bot ai-msg-followup" id="ai-followup-row" hidden>
-                <img src="/assets/img/companion-fern-16bit.webp" alt="" class="ai-msg-avatar pixel-art" id="ai-chat-avatar-2" width="36" height="36" />
-                <div class="ai-msg-text ai-followup-text" id="ai-followup-text"></div>
-              </div>
             </div>
 
             <div class="ai-memory-bar" id="ai-memory-bar">
               <span class="ai-mem-dot" aria-hidden="true"></span>
               <span id="ai-memory-text">Companion memory: Linear equations in progress · Try a step above</span>
             </div>
+              <div class="ai-msg ai-msg-bot ai-msg-followup" id="ai-followup-row" hidden>
+                <img src="/assets/img/companion-fern-16bit.webp" alt="" class="ai-msg-avatar pixel-art" id="ai-chat-avatar-2" width="36" height="36" />
+                <div class="ai-msg-text ai-followup-text" id="ai-followup-text"></div>
+              </div>
           </div>
         </div>
       </div>
@@ -779,7 +627,7 @@
     </div>
   </footer>
 
-  <script src="/assets/app.js?v=9" defer></script>
-  <script src="/assets/curriculum-nav.js?v=2" defer></script>
+  <script src="/assets/app.js?v=10" defer></script>
+  <script src="/assets/curriculum-nav.js?v=3" defer></script>
 </body>
 </html>

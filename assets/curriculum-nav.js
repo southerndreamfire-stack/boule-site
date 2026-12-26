@@ -106,6 +106,13 @@
     document.body.appendChild(el);
     panelEl = el;
 
+    // Clicks inside the panel must never bubble to the document outside-click closer.
+    // Year/authority clicks re-render innerHTML, which detaches e.target before the
+    // click reaches document, so panel.contains(e.target) would be false and close the menu.
+    el.addEventListener("click", function (e) {
+      const link = e.target.closest && e.target.closest("a[href]");
+      if (!link) e.stopPropagation();
+    });
     el.addEventListener("mouseenter", function () {
       if (closeTimer) {
         clearTimeout(closeTimer);
@@ -346,7 +353,10 @@
         return;
       }
       if (panelEl && panelEl.classList.contains("is-open")) {
-        if (!panelEl.contains(e.target) && !trigger.contains(e.target)) {
+        const path = typeof e.composedPath === "function" ? e.composedPath() : [];
+        const insidePanel = panelEl.contains(e.target) || path.includes(panelEl);
+        const insideTrigger = trigger.contains(e.target) || path.includes(trigger);
+        if (!insidePanel && !insideTrigger) {
           closePanel();
         }
       }

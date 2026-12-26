@@ -4,6 +4,7 @@
 
 ## Core Pages
 - [Home](https://boule.ai/): Product overview, Student & Parent workspaces, AI Companion studio, and interactive syllabus finder.
+- [Parental Control](https://boule.ai/parents/): Parent guardrails, study and mode controls, curriculum visibility for every child, and a calm multi-child parent dashboard.
 - [Schools & Tutors](https://boule.ai/partners/): Cohort management, syllabus mastery tracking, and calm parent updates for schools and tutoring centres.
 - [All Curricula](https://boule.ai/curriculum/): Directory of all 3,860 verified official courses across 4 countries.
 

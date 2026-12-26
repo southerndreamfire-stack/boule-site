@@ -353,3 +353,12 @@
     max-height: 280px;
   }
 }
+
+/* Opaque mega-menu above every page layer (hero headings must never bleed through) */
+#boule-curriculum-megamenu,
+.cnav-panel {
+  background: #FFFFFF !important;
+  z-index: 9999 !important;
+}
+.cnav-panel.is-open { opacity: 1; }
+.site-header { z-index: 1000; }

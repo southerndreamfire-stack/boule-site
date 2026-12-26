@@ -3410,3 +3410,282 @@ body { background: #FFFFFF; }
   height: 64px;
   object-fit: contain;
 }
+
+/* ==================== AI COMPANION STUDIO (restored + height-locked) ==================== */
+/* The companion studio rules were dropped in 9ba6c9f, which left the sanctuary
+   background, sprite, power chips and speech bubble stacked unstyled. */
+.comp-living-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #D8E2DC;
+  background: #123E35;
+  height: 332px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 16px 16px;
+  box-sizing: border-box;
+}
+.comp-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.comp-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 62, 53, 0.35) 0%, rgba(18, 62, 53, 0.72) 100%);
+  pointer-events: none;
+}
+.comp-stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.comp-stage-actor {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+}
+.comp-egg-wobble {
+  width: 112px;
+  height: 112px;
+  animation: eggWobble 2.1s ease-in-out infinite;
+}
+@keyframes eggWobble {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-5deg) translateY(-2px); }
+  75% { transform: rotate(5deg) translateY(-2px); }
+}
+.comp-powers-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+/* Keep the chip row's space on Egg / Hatchling so the stage never changes height */
+.comp-powers-row[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+.comp-power-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #FFFFFF;
+  color: #123E35;
+  border: 1px solid #D5E2DA;
+  font-family: 'Manrope', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+.comp-living-stage .loop-quote-pill {
+  position: relative;
+  z-index: 2;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: min(100%, 440px);
+  box-sizing: border-box;
+  background: #123E35;
+  border: 1px solid rgba(217, 245, 187, 0.35);
+  color: #FFFFFF;
+  padding: 8px 14px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.ai-chat-interactive {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  flex: 1 1 auto;
+}
+.ai-msg-body { position: relative; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.ai-typing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8E5;
+  border-radius: 12px;
+  width: fit-content;
+  z-index: 2;
+}
+.ai-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #20644F;
+  animation: aiDot 1s ease-in-out infinite;
+}
+.ai-typing span:nth-child(2) { animation-delay: 0.16s; }
+.ai-typing span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes aiDot {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+/* Reserve space for the reply, answer buttons and follow-up while they are hidden */
+.ai-chat-interactive .ai-msg-text[hidden] { visibility: hidden; display: block !important; }
+.ai-chat-interactive .ai-answer-row[hidden] { visibility: hidden; display: flex !important; }
+.ai-msg-followup[hidden] { visibility: hidden; display: flex !important; }
+.ai-msg-followup .ai-followup-text { min-height: 42px; box-sizing: border-box; }
+.ai-answer-row { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; }
+.ai-ans-btn {
+  border: 1.5px solid #20644F;
+  background: #FFFFFF;
+  color: #123E35;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.ai-ans-btn:hover { background: #F4F7F5; }
+.ai-ans-btn.is-correct { background: #123E35; border-color: #123E35; color: #FFFFFF; }
+.ai-ans-btn.is-nudge { background: #FEF0D2; border-color: #D49A2A; color: #7C5200; }
+.ai-followup-text.is-ok { background: #EEF9E0; border-color: #20644F; color: #123E35; }
+.ai-followup-text.is-try { background: #FEF7E7; border-color: #E2BE74; color: #6B4700; }
+
+.ai-memory-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F4F7F5;
+  border: 1px solid #E2E8E5;
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-height: 42px;
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: 700;
+  color: #123E35;
+}
+.ai-mem-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #20644F;
+  flex-shrink: 0;
+}
+
+#companions .loop-grid { align-items: stretch; }
+#companions .loop-card { gap: 16px; padding: 22px; }
+#companions .loop-control-row { margin-top: auto; padding-top: 2px; }
+#modes.section { scroll-margin-top: 80px; }
+
+@media (max-width: 680px) {
+  .comp-living-stage { height: 340px; padding: 14px 12px 12px; }
+  .comp-power-chip { font-size: 11px; padding: 4px 9px; }
+  #companions .loop-card { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comp-egg-wobble, .ai-typing span { animation: none !important; }
+}
+
+/* Keep the companion picker + level badge on one row on narrow phones */
+#companions .comp-studio-card .loop-card-head { flex-wrap: nowrap; }
+#companions .loop-level-badge { white-space: nowrap; flex-shrink: 0; }
+
+/* Stacked layout: lock the tutor card to the tallest question/answer state */
+@media (max-width: 560px) {
+  #companions .ai-coach-card { min-height: 500px; }
+}
+@media (max-width: 420px) {
+  #companions .ai-coach-card { min-height: 560px; }
+}
+@media (max-width: 380px) {
+  #companions .ai-coach-card { min-height: 610px; }
+}
+
+/* ==================== COMPANIONS: SHORTER, SWEETER, NO DEAD SPACE ==================== */
+#companions.section { padding: 52px 0 56px; }
+#companions .section-header { margin-bottom: 22px; }
+#companions .loop-card { gap: 12px; padding: 18px; }
+#companions .ai-coach-card { gap: 12px; }
+.comp-living-stage {
+  height: 262px;
+  gap: 8px;
+  padding: 12px 14px 12px;
+}
+.comp-stage-actor { min-height: 112px; }
+.loop-sprite { width: 118px; height: 118px; }
+.loop-sprite.is-hatchling { width: 92px; height: 92px; }
+.comp-egg-wobble { width: 96px; height: 96px; }
+.comp-living-stage .loop-quote-pill { min-height: 34px; padding: 6px 12px; }
+.ai-chat-interactive {
+  min-height: 0;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+.ai-coach-card .ai-memory-bar { margin-top: 0; }
+.ai-coach-card .ai-msg-followup { margin-top: 0; }
+
+@media (max-width: 680px) {
+  #companions.section { padding: 40px 0 44px; }
+  .comp-living-stage { height: 276px; padding: 12px 12px 10px; }
+}
+
+/* Curriculum mega-menu must be fully opaque and above every page layer */
+#boule-curriculum-megamenu,
+.cnav-panel {
+  background: #FFFFFF;
+  z-index: 9999;
+}
+.site-header { z-index: 1000; }
+
+/* ==================== PARENTAL CONTROL PAGE ==================== */
+.parents-dash-shell { margin-top: 8px; }
+.parents-guard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+@media (max-width: 900px) {
+  .parents-guard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  #companions .ai-coach-card { min-height: 424px; }
+}
+@media (max-width: 560px) {
+  #companions .ai-coach-card { min-height: 500px; }
+}
+@media (max-width: 420px) {
+  #companions .ai-coach-card { min-height: 560px; }
+}
+@media (max-width: 380px) {
+  #companions .ai-coach-card { min-height: 610px; }
+}

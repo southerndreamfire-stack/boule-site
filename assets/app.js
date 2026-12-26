@@ -1225,6 +1225,9 @@
     }
 
     if (aiTypingTimer) clearTimeout(aiTypingTimer);
+    // Always write the hint for the selected subject before any typing state,
+    // so a subject tab never leaves the previous subject's hint on screen.
+    if (rEl) rEl.textContent = w.hint;
     if (animateTyping && !compReduce && typingEl && rEl && ansRow) {
       typingEl.hidden = false;
       rEl.hidden = true;
