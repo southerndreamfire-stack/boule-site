@@ -41,7 +41,7 @@
         <a href="#curriculum">Curriculum</a>
         <a href="#audience">Who it's for</a>
         <a href="#companions">Companions</a>
-        <a href="#styles">Worlds</a>
+        <a href="#modes">Modes</a>
       </nav>
 
       <div class="nav-right">
@@ -90,7 +90,7 @@
 
           <h1 class="hero-title">Master <span class="accent">your world.</span></h1>
           <p class="hero-sub">
-            A game worth playing. Your official curriculum. A companion that grows with you.
+            A game worth playing. Your official curriculum. A personal AI companion that learns with you.
           </p>
 
           <!-- Hero Waitlist Form -->
@@ -122,31 +122,32 @@
 
         <!-- Animated Interactive Visual Question Stage over 2D World Backdrop -->
         <div class="hero-stage-wrap">
-          <div class="world-stage hero-quest-stage" id="world-stage" data-theme="cozy" data-subject="biology">
+          <div class="world-stage hero-quest-stage" id="world-stage" data-mode="story" data-subject="biology">
             <div class="stage-topbar">
               <div class="subject-switcher" role="tablist" aria-label="Interactive subject preview">
                 <button type="button" class="subject-tab is-active" data-subject="biology" role="tab" aria-selected="true">Biology</button>
                 <button type="button" class="subject-tab" data-subject="maths" role="tab" aria-selected="false">Maths</button>
                 <button type="button" class="subject-tab" data-subject="physics" role="tab" aria-selected="false">Physics</button>
               </div>
-              <div class="style-switcher" role="tablist" aria-label="Visual world theme">
-                <button type="button" class="style-tab is-active" data-style="cozy" role="tab" aria-selected="true">Cozy</button>
-                <button type="button" class="style-tab" data-style="odyssey" role="tab" aria-selected="false">Odyssey</button>
-                <button type="button" class="style-tab" data-style="focus" role="tab" aria-selected="false">Focus</button>
+              <div class="style-switcher" role="tablist" aria-label="Learning mode">
+                <button type="button" class="style-tab is-active" data-hero-mode="story" role="tab" aria-selected="true">Story Mode</button>
+                <button type="button" class="style-tab" data-hero-mode="focus" role="tab" aria-selected="false">Focus Mode</button>
               </div>
             </div>
 
             <div class="stage-viewport quest-stage-viewport" id="stage-viewport">
-              <!-- 16-Bit Hi-Bit World Backdrop Maps -->
-              <picture>
+              <!-- Story Mode 16-Bit World Backdrop -->
+              <picture class="story-backdrop">
                 <source srcset="/assets/img/hero-16bit-cozy.webp" type="image/webp" />
-                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Boule 16-bit Cozy pixel RPG overworld" class="stage-map-layer stage-map-cozy pixel-art" width="1280" height="720" />
+                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Boule Story Mode 16-bit pixel RPG overworld" class="stage-map-layer stage-map-story pixel-art" width="1280" height="720" />
               </picture>
-              <picture>
-                <source srcset="/assets/img/hero-16bit-odyssey.webp" type="image/webp" />
-                <img src="/assets/img/hero-16bit-odyssey.jpg" alt="Boule 16-bit Odyssey twilight pixel RPG overworld" class="stage-map-layer stage-map-odyssey pixel-art" width="1280" height="720" loading="lazy" />
-              </picture>
-              <div class="stage-focus-layer" aria-hidden="true"></div>
+              <!-- Focus Mode Clean Distraction-Free Backdrop -->
+              <div class="stage-focus-backdrop" aria-hidden="true">
+                <div class="focus-session-bar">
+                  <span class="focus-session-dot"></span>
+                  <span>Focus Mode · Distraction-free · 3 of 5 objectives</span>
+                </div>
+              </div>
               <div class="stage-scrim" aria-hidden="true"></div>
               <canvas id="hero-world-canvas" class="stage-particles" aria-hidden="true"></canvas>
 
@@ -332,6 +333,7 @@
 
               <!-- Animated Companion Mascot + Micro-Speech -->
               <div class="stage-companion-dock" id="stage-companion-dock">
+                <span class="ai-buddy-tag">AI Companion</span>
                 <div class="stage-speech-bubble" id="stage-speech-text">“Tap the green organelle catching sunlight!”</div>
               </div>
             </div>
@@ -422,55 +424,32 @@
     <section class="section" id="curriculum">
       <div class="container">
         <div class="section-header reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Official curriculum picker</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Official syllabus library</div>
           <h2 class="section-title">Find your exact syllabus.</h2>
-          <p class="section-sub">Country → Territory / State → Year / Grade → Official Courses.</p>
+          
         </div>
 
         <div class="explorer-shell reveal">
-          <!-- Step 1: Country -->
-          <div class="picker-step-label"><span class="step-num">1</span> Select Country</div>
-          <div class="country-tabs" id="country-tabs" role="tablist" aria-label="Select country">
-            <button type="button" class="country-tab is-active" data-country="au" role="tab" aria-selected="true">
-              <span class="country-tab-name">Australia</span>
-              <span class="country-tab-meta">9 territories · 1,279 courses</span>
-            </button>
-            <button type="button" class="country-tab" data-country="uk" role="tab" aria-selected="false">
-              <span class="country-tab-name">United Kingdom</span>
-              <span class="country-tab-meta">5 nations · 1,144 courses</span>
-            </button>
-            <button type="button" class="country-tab" data-country="in" role="tab" aria-selected="false">
-              <span class="country-tab-name">India</span>
-              <span class="country-tab-meta">37 states &amp; UTs · 820 courses</span>
-            </button>
-            <button type="button" class="country-tab" data-country="pk" role="tab" aria-selected="false">
-              <span class="country-tab-name">Pakistan</span>
-              <span class="country-tab-meta">8 regions · 616 courses</span>
-            </button>
+          <div class="country-summary" id="country-summary" aria-live="polite">
+            <div class="country-summary-flag" id="country-summary-flag" aria-hidden="true"></div>
+            <div class="country-summary-copy">
+              <strong id="country-summary-name">Australia</strong>
+              <span id="country-summary-stats">8 states &amp; territories · 1,279 official courses</span>
+            </div>
+            <div class="country-summary-boards" id="country-summary-boards"></div>
           </div>
 
-
-        <div class="country-summary" id="country-summary" aria-live="polite">
-          <div class="country-summary-flag" id="country-summary-flag" aria-hidden="true"></div>
-          <div class="country-summary-copy">
-            <strong id="country-summary-name">Australia</strong>
-            <span id="country-summary-stats">8 states &amp; territories · 1,279 official courses</span>
-          </div>
-          <div class="country-summary-boards" id="country-summary-boards"></div>
-        </div>
-
-          <!-- Step 2 & 3: Territory/State + Year/Grade + Search -->
           <div class="explorer-controls picker-controls-3">
             <div class="control-group">
-              <label for="explorer-region"><span class="step-num-sm">2</span> Territory / State / Region</label>
+              <label for="explorer-region"><span class="step-num-sm">1</span> Territory / State / Region</label>
               <select id="explorer-region" class="field-select"></select>
             </div>
             <div class="control-group">
-              <label for="explorer-year"><span class="step-num-sm">3</span> Year / Grade</label>
+              <label for="explorer-year"><span class="step-num-sm">2</span> Year / Grade</label>
               <select id="explorer-year" class="field-select"></select>
             </div>
             <div class="control-group">
-              <label for="explorer-search"><span class="step-num-sm">4</span> Filter courses</label>
+              <label for="explorer-search"><span class="step-num-sm">3</span> Filter courses</label>
               <input id="explorer-search" type="search" class="field-input" placeholder="Search maths, biology, physics…" autocomplete="off" />
             </div>
           </div>
@@ -484,7 +463,7 @@
             <a href="#waitlist" class="btn btn-primary btn-sm" id="picker-prefill-cta">Reserve early access →</a>
           </div>
 
-          <!-- Step 4: Courses & Official Boards -->
+          <!-- Courses & Official Boards -->
           <div class="boards-results" id="boards-results" aria-live="polite">
             <div class="board-card">Loading verified curriculum library…</div>
           </div>
@@ -541,15 +520,15 @@
             <div class="aud-highlights">
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Real quests, not worksheets</strong><span>Every biome maps to your actual syllabus.</span></div>
+                <div><strong>Real quests, not worksheets</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Companions that grow with mastery</strong><span>Hints adapt to how you think — never giving away answers.</span></div>
+                <div><strong>AI companion that grows with you</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Zero streak guilt</strong><span>Pick up calmly whenever you're ready.</span></div>
+                <div><strong>Zero streak guilt</strong></div>
               </div>
             </div>
           </div>
@@ -588,15 +567,15 @@
             <div class="aud-highlights">
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Real syllabus progress</strong><span>See exact curriculum objectives mastered in real time.</span></div>
+                <div><strong>Real syllabus progress</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Built safe from day one</strong><span>Zero open chat, zero ads, zero lootboxes, ever.</span></div>
+                <div><strong>Zero open chat, ads, or lootboxes</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Healthy study rhythm</strong><span>Clear summaries without nagging streak timers.</span></div>
+                <div><strong>Healthy study rhythm</strong></div>
               </div>
             </div>
           </div>
@@ -616,15 +595,15 @@
             <div class="aud-highlights">
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Exact official syllabus codes</strong><span>Every quest aligns to verified board outcomes.</span></div>
+                <div><strong>Exact official syllabus codes</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Instant gap spotting</strong><span>See which objectives need a quick class recap.</span></div>
+                <div><strong>Instant gap spotting</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Zero-prep practice sets</strong><span>Assign syllabus-matched adventures in seconds.</span></div>
+                <div><strong>Zero-prep practice sets</strong></div>
               </div>
             </div>
           </div>
@@ -632,30 +611,29 @@
       </div>
     </section>
 
-    <!-- ==================== CLUSTER 4: AI COMPANION EMOTIONAL LOOP + 16-BIT HOME ==================== -->
+    <!-- ==================== CLUSTER 4: YOUR PERSONAL AI COMPANION ==================== -->
     <section class="section" id="companions">
       <div class="container">
         <div class="section-header reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>AI companion loop</div>
-          <h2 class="section-title">Hatch. Evolve. Make it home.</h2>
-          <p class="section-sub">Master real objectives to hatch your AI tutor, unlock powers &amp; accessories, and decorate your 16-bit cottage.</p>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Personal AI companion</div>
+          <h2 class="section-title">An AI companion that learns with you.</h2>
+          <p class="section-sub">Adapts to your pace, guides with step-by-step hints, and evolves with mastery.</p>
         </div>
 
         <div class="loop-grid reveal">
           <!-- Left: Interactive Hatch -> Evolve -> Accessories Studio -->
           <div class="loop-card">
             <div class="loop-card-head">
-              <div class="comp-picker-pills" role="tablist" aria-label="Choose companion">
+              <div class="comp-picker-pills" role="tablist" aria-label="Choose AI companion">
                 <button type="button" class="comp-pill is-active" data-loop-comp="fern" role="tab" aria-selected="true">Fern</button>
                 <button type="button" class="comp-pill" data-loop-comp="ember" role="tab" aria-selected="false">Ember</button>
                 <button type="button" class="comp-pill" data-loop-comp="luna" role="tab" aria-selected="false">Luna</button>
               </div>
-              <span class="loop-level-badge" id="loop-level-badge">Lv. 7 · Mastered</span>
+              <span class="loop-level-badge" id="loop-level-badge">Lv. 7 · AI Tutor</span>
             </div>
 
             <div class="loop-stage" id="loop-stage">
               <div class="loop-sparkle-burst" id="loop-sparkle-burst" aria-hidden="true"></div>
-              <!-- Pixel Egg SVG (shown on Egg stage) -->
               <svg viewBox="0 0 64 64" class="pixel-egg-svg" id="loop-egg-svg" hidden aria-label="16-bit companion egg">
                 <rect x="24" y="10" width="16" height="4" fill="#123E35"/>
                 <rect x="18" y="14" width="28" height="4" fill="#123E35"/>
@@ -671,16 +649,14 @@
                 <path d="M20 30 h6 v4 h6 v-4 h6 v4 h6" stroke="#123E35" stroke-width="2" fill="none" class="egg-crack"/>
               </svg>
 
-              <!-- 16-Bit Companion Sprite + Accessory Overlay -->
               <div class="loop-sprite-wrap" id="loop-sprite-wrap">
-                <img src="/assets/img/companion-fern-16bit.webp" alt="Fern 16-bit companion" class="loop-sprite pixel-art" id="loop-sprite-img" width="160" height="160" />
+                <img src="/assets/img/companion-fern-16bit.webp" alt="Fern 16-bit AI companion" class="loop-sprite pixel-art" id="loop-sprite-img" width="160" height="160" />
                 <div class="loop-acc-overlay" id="loop-acc-overlay" aria-hidden="true"></div>
               </div>
 
               <div class="loop-quote-pill" id="loop-quote-pill">“Ready to explore? Let's break this into two clean steps.”</div>
             </div>
 
-            <!-- Evolution Stage Control -->
             <div class="loop-control-row">
               <span class="loop-control-label">Stage</span>
               <div class="loop-btn-group" role="group" aria-label="Evolution stage">
@@ -690,7 +666,6 @@
               </div>
             </div>
 
-            <!-- Unlockable Accessories Control -->
             <div class="loop-control-row">
               <span class="loop-control-label">Gear</span>
               <div class="loop-btn-group" role="group" aria-label="Unlockable accessories">
@@ -702,44 +677,39 @@
             </div>
           </div>
 
-          <!-- Right: Interactive Customisable 16-Bit Companion Home -->
-          <div class="loop-card home-card">
+          <!-- Right: Interactive "Ask your AI Companion" Live Hint Preview + AI Highlights -->
+          <div class="loop-card ai-coach-card">
             <div class="loop-card-head">
-              <span class="aud-chip">Customisable 16-Bit Home</span>
-              <span class="aud-calm-badge" id="home-decor-count">2 items placed</span>
+              <span class="aud-chip">Ask your AI Companion</span>
+              <span class="aud-calm-badge" id="ai-coach-persona">Fern · Curious AI Guide</span>
             </div>
 
-            <div class="home-room-viewport" id="home-room-viewport">
-              <picture>
-                <source srcset="/assets/img/home-16bit-room.webp" type="image/webp" />
-                <img src="/assets/img/home-16bit-room.jpg" alt="16-bit cozy companion cottage interior" class="home-room-bg pixel-art" width="1280" height="720" loading="lazy" />
-              </picture>
-
-              <!-- Unlockable 16-bit Pixel Furniture Layers -->
-              <div class="home-item home-item-bookshelf is-placed" id="decor-bookshelf" aria-label="Pixel bookshelf">
-                <svg viewBox="0 0 48 56" width="58" height="68"><rect x="4" y="4" width="40" height="48" fill="#5B3A24" stroke="#123E35" stroke-width="3"/><rect x="8" y="8" width="32" height="12" fill="#2A1B12"/><rect x="10" y="10" width="5" height="10" fill="#D9F5BB"/><rect x="16" y="11" width="5" height="9" fill="#F4C76B"/><rect x="22" y="9" width="6" height="11" fill="#8ED8FF"/><rect x="30" y="11" width="5" height="9" fill="#E87A5D"/><rect x="8" y="24" width="32" height="12" fill="#2A1B12"/><rect x="11" y="26" width="6" height="10" fill="#70E088"/><rect x="19" y="25" width="5" height="11" fill="#F4C76B"/><rect x="26" y="27" width="8" height="9" fill="#D9F5BB"/><rect x="8" y="40" width="32" height="8" fill="#3D2618"/></svg>
+            <div class="ai-chat-box" aria-live="polite">
+              <div class="ai-msg ai-msg-user" id="ai-chat-user">I'm stuck on 2x + 3 = 11</div>
+              <div class="ai-msg ai-msg-bot">
+                <img src="/assets/img/companion-fern-16bit.webp" alt="" class="ai-msg-avatar pixel-art" id="ai-chat-avatar" width="36" height="36" />
+                <div class="ai-msg-text" id="ai-chat-reply">Let's keep both sides balanced! First subtract 3 from each side — what does 2x equal now?</div>
               </div>
-              <div class="home-item home-item-lamp is-placed" id="decor-lamp" aria-label="Starlight lamp">
-                <svg viewBox="0 0 40 52" width="48" height="62"><circle cx="20" cy="18" r="16" fill="#F4C76B" opacity="0.32" class="lamp-glow"/><rect x="18" y="22" width="4" height="22" fill="#123E35"/><rect x="12" y="44" width="16" height="4" fill="#123E35"/><polygon points="10,22 30,22 26,8 14,8" fill="#F4C76B" stroke="#123E35" stroke-width="2.5"/><rect x="18" y="12" width="4" height="4" fill="#FFFFFF"/></svg>
-              </div>
-              <div class="home-item home-item-terrarium" id="decor-terrarium" aria-label="Botanical terrarium">
-                <svg viewBox="0 0 44 44" width="52" height="52"><rect x="8" y="14" width="28" height="24" rx="4" fill="#D9F5BB" fill-opacity="0.72" stroke="#123E35" stroke-width="3"/><rect x="12" y="30" width="20" height="6" fill="#5B3A24"/><rect x="16" y="20" width="4" height="10" fill="#20644F"/><rect x="22" y="18" width="6" height="12" fill="#20644F"/><rect x="14" y="8" width="16" height="6" fill="#123E35"/></svg>
-              </div>
-              <div class="home-item home-item-desk" id="decor-desk" aria-label="Study desk">
-                <svg viewBox="0 0 64 44" width="76" height="52"><rect x="6" y="14" width="52" height="8" fill="#8C5B38" stroke="#123E35" stroke-width="3"/><rect x="10" y="22" width="6" height="18" fill="#5B3A24" stroke="#123E35" stroke-width="2.5"/><rect x="48" y="22" width="6" height="18" fill="#5B3A24" stroke="#123E35" stroke-width="2.5"/><rect x="22" y="6" width="20" height="8" fill="#F8F7F2" stroke="#123E35" stroke-width="2"/><rect x="26" y="9" width="12" height="2" fill="#20644F"/></svg>
-              </div>
-
-              <!-- Active Companion Living on the Rug -->
-              <img src="/assets/img/companion-fern-16bit.webp" alt="Companion in cottage" class="home-room-companion pixel-art" id="home-room-companion" width="84" height="84" />
             </div>
 
-            <div class="loop-control-row">
-              <span class="loop-control-label">Decor</span>
-              <div class="loop-btn-group" role="group" aria-label="Toggle cottage furniture">
-                <button type="button" class="loop-btn is-active" data-decor="bookshelf">Bookshelf</button>
-                <button type="button" class="loop-btn is-active" data-decor="lamp">Starlight Lamp</button>
-                <button type="button" class="loop-btn" data-decor="terrarium">Terrarium</button>
-                <button type="button" class="loop-btn" data-decor="desk">Study Desk</button>
+            <div class="ai-prompt-pills" role="group" aria-label="Try an AI hint prompt">
+              <button type="button" class="loop-btn is-active" data-ai-prompt="maths">Stuck on 2x + 3 = 11</button>
+              <button type="button" class="loop-btn" data-ai-prompt="bio">Why chloroplasts?</button>
+              <button type="button" class="loop-btn" data-ai-prompt="physics">How does V = I × R work?</button>
+            </div>
+
+            <div class="aud-highlights ai-highlights">
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Learns with you</strong></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Helps when you're stuck</strong></div>
+              </div>
+              <div class="aud-highlight">
+                <span class="aud-dot"></span>
+                <div><strong>Grows as you level up</strong></div>
               </div>
             </div>
           </div>
@@ -747,54 +717,57 @@
       </div>
     </section>
 
-    <!-- ==================== CLUSTER 5: THREE VISUAL WORLDS ==================== -->
-    <section class="section section-alt" id="styles">
+    <!-- ==================== CLUSTER 5: TWO MODES (STORY MODE & FOCUS MODE) ==================== -->
+    <section class="section section-alt" id="modes">
       <div class="container">
         <div class="section-header reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Switchable worlds</div>
-          <h2 class="section-title">Same curriculum. Your aesthetic.</h2>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Two ways to learn</div>
+          <h2 class="section-title">Story Mode or Focus Mode.</h2>
+          <p class="section-sub">Same official syllabus and AI companion — switch anytime.</p>
         </div>
 
-        <div class="styles-grid reveal">
-          <article class="style-card">
-            <div class="style-thumb">
+        <div class="two-modes-grid reveal">
+          <article class="mode-showcase-card">
+            <div class="mode-thumb">
               <picture>
                 <source srcset="/assets/img/hero-16bit-cozy.webp" type="image/webp" />
-                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Cozy world map" width="600" height="338" loading="lazy" />
+                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Story Mode 16-bit pixel RPG overworld" class="pixel-art" width="640" height="360" loading="lazy" />
               </picture>
+              <span class="mode-badge-float">16-Bit Adventure</span>
             </div>
-            <div class="style-card-body">
-              <h3>Cozy</h3>
-              <p>Warm sunlit islands for calm daily quests.</p>
-            </div>
-          </article>
-
-          <article class="style-card">
-            <div class="style-thumb">
-              <picture>
-                <source srcset="/assets/img/hero-16bit-odyssey.webp" type="image/webp" />
-                <img src="/assets/img/hero-16bit-odyssey.jpg" alt="Odyssey world map" width="600" height="338" loading="lazy" />
-              </picture>
-            </div>
-            <div class="style-card-body">
-              <h3>Odyssey</h3>
-              <p>Twilight summits for exam-ready sprints.</p>
-            </div>
-          </article>
-
-          <article class="style-card">
-            <div class="style-thumb style-thumb-focus">
-              <div class="focus-preview-grid" aria-hidden="true">
-                <span class="focus-node done"></span>
-                <span class="focus-line"></span>
-                <span class="focus-node active"></span>
-                <span class="focus-line"></span>
-                <span class="focus-node"></span>
+            <div class="mode-showcase-body">
+              <div>
+                <h3>Story Mode</h3>
+                
               </div>
+              <a href="#top" class="btn btn-primary btn-sm" data-jump-mode="story">Preview Story Mode ↑</a>
             </div>
-            <div class="style-card-body">
-              <h3>Focus</h3>
-              <p>Distraction-free clarity for deep study.</p>
+          </article>
+
+          <article class="mode-showcase-card">
+            <div class="mode-thumb mode-thumb-focus-v2">
+              <div class="focus-mini-ui" aria-hidden="true">
+                <div class="focus-mini-top">
+                  <span class="focus-mini-pill">Focus Mode</span>
+                  <div class="focus-mini-bar"><div></div></div>
+                </div>
+                <div class="focus-mini-q">Solve for x: <strong>2x + 3 = 11</strong></div>
+                <div class="focus-mini-opts">
+                  <span>x = 2</span>
+                  <span>x = 3</span>
+                  <span class="is-ok">x = 4 ✓</span>
+                  <span>x = 5</span>
+                </div>
+                <div class="focus-mini-ai">AI Companion: “Subtract 3 from both sides first.”</div>
+              </div>
+              <span class="mode-badge-float mode-badge-focus">Distraction-Free</span>
+            </div>
+            <div class="mode-showcase-body">
+              <div>
+                <h3>Focus Mode</h3>
+                
+              </div>
+              <a href="#top" class="btn btn-primary btn-sm" data-jump-mode="focus">Preview Focus Mode ↑</a>
             </div>
           </article>
         </div>

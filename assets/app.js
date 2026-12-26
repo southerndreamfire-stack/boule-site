@@ -36,7 +36,7 @@
   const masteryFill = document.getElementById('hq-mastery-fill');
   const speechEl = document.getElementById('stage-speech-text');
 
-  let currentTheme = 'cozy';
+  let currentHeroMode = 'story';
   let currentSubject = 'biology';
   let activeHeroComp = 'fern';
   let masteryPct = 62;
@@ -89,16 +89,21 @@
     if (masteryFill) masteryFill.style.width = masteryPct + '%';
   }
 
-  document.querySelectorAll('.style-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentTheme = btn.getAttribute('data-style') || 'cozy';
-      if (worldStage) worldStage.setAttribute('data-theme', currentTheme);
-      document.querySelectorAll('.style-tab').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
+  function setHeroMode(mode) {
+    currentHeroMode = mode === 'focus' ? 'focus' : 'story';
+    if (worldStage) worldStage.setAttribute('data-mode', currentHeroMode);
+    document.querySelectorAll('[data-hero-mode]').forEach(b => {
+      const active = b.getAttribute('data-hero-mode') === currentHeroMode;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
     });
+  }
+
+  document.querySelectorAll('[data-hero-mode]').forEach(btn => {
+    btn.addEventListener('click', () => setHeroMode(btn.getAttribute('data-hero-mode')));
+  });
+  document.querySelectorAll('[data-jump-mode]').forEach(link => {
+    link.addEventListener('click', () => setHeroMode(link.getAttribute('data-jump-mode')));
   });
 
   document.querySelectorAll('.subject-tab').forEach(btn => {
@@ -287,7 +292,11 @@
       const h = stageViewport.clientHeight;
       ctx.clearRect(0, 0, w, h);
 
-      if (currentTheme === 'cozy') {
+      if (currentHeroMode === 'focus') {
+        if (!prefersReduced) requestAnimationFrame(renderWorld);
+        return;
+      }
+      if (currentHeroMode === 'story') {
         // Sweeping dappled sunbeams
         const beamShift = Math.sin(now * 0.0005) * 24;
         const grad = ctx.createLinearGradient(0, 0, w * 0.6, h * 0.8);
@@ -312,7 +321,7 @@
         ctx.beginPath();
         ctx.arc(bx, by, 48, 0, Math.PI * 2);
         ctx.fill();
-      } else if (currentTheme === 'odyssey') {
+      } else if (false) {
         // Twinkling pixel stars
         for (const s of stars) {
           const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(now * 0.0035 + s.phase));
@@ -322,11 +331,11 @@
       }
 
       // Pond water sparkles (Cozy & Odyssey)
-      if (currentTheme !== 'focus') {
+      if (currentHeroMode === 'story') {
         for (const g of waterGlints) {
           const a = Math.max(0, Math.sin(now * 0.004 + g.phase));
           if (a > 0.35) {
-            ctx.fillStyle = currentTheme === 'odyssey'
+            ctx.fillStyle = false
               ? 'rgba(142, 216, 255, ' + (a * 0.85).toFixed(2) + ')'
               : 'rgba(255, 255, 255, ' + (a * 0.85).toFixed(2) + ')';
             ctx.fillRect(Math.round(g.x * w), Math.round(g.y * h), 5, 2);
@@ -347,7 +356,7 @@
         const alpha = 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.003 + m.phase));
         const px = Math.round(m.x * w);
         const py = Math.round(m.y * h);
-        if (currentTheme === 'odyssey') {
+        if (false) {
           ctx.fillStyle = m.kind === 'leaf'
             ? 'rgba(244, 199, 107, ' + alpha.toFixed(2) + ')'
             : 'rgba(217, 245, 187, ' + alpha.toFixed(2) + ')';
@@ -929,8 +938,9 @@
     if (accOverlay) accOverlay.innerHTML = isEgg ? '' : (ACC_SVGS[loopAcc] || '');
     if (quotePill && LOOP_QUOTES[loopComp]) quotePill.textContent = LOOP_QUOTES[loopComp][loopEvo];
     if (lvlBadge) {
-      lvlBadge.textContent = loopEvo === 'egg' ? 'Lv. 1 · Hatching' : (loopEvo === 'hatchling' ? 'Lv. 3 · Evolving' : 'Lv. 7 · Mastered');
+      lvlBadge.textContent = loopEvo === 'egg' ? 'Lv. 1 · Hatching' : (loopEvo === 'hatchling' ? 'Lv. 3 · Evolving' : 'Lv. 7 · AI Tutor');
     }
+    if (typeof updateAiChat === 'function') updateAiChat();
   }
 
   document.querySelectorAll('[data-loop-comp]').forEach(btn => {
@@ -968,18 +978,51 @@
     });
   });
 
-  // 16-Bit Home Decor Toggles
-  document.querySelectorAll('[data-decor]').forEach(btn => {
+  // Interactive "Ask your AI Companion" Live Hint Preview
+  let activeAiPrompt = 'maths';
+  const AI_PERSONAS = {
+    fern: 'Fern · Curious AI Guide',
+    ember: 'Ember · Bold AI Coach',
+    luna: 'Luna · Calm AI Strategist'
+  };
+  const AI_HINTS = {
+    maths: {
+      q: "I'm stuck on 2x + 3 = 11",
+      fern: "Let's keep both sides balanced! First subtract 3 from each side — what does 2x equal now?",
+      ember: "Knock off the +3 from both sides first! Now you've got 2x = 8. What's half of 8?",
+      luna: "Isolate the x-term step by step: 11 − 3 leaves 8, then divide cleanly by 2."
+    },
+    bio: {
+      q: "Why do plants need chloroplasts?",
+      fern: "Chloroplasts hold green chlorophyll that traps sunlight to turn CO₂ and water into glucose!",
+      ember: "Think of chloroplasts as tiny solar kitchens — sunlight goes in, glucose energy comes out!",
+      luna: "Inside each chloroplast, chlorophyll absorbs light energy to drive photosynthesis."
+    },
+    physics: {
+      q: "How does V = I × R work?",
+      fern: "Voltage pushes current through resistance. To find current I, just divide voltage by resistance!",
+      ember: "Cover I in the triangle: I = V ÷ R. With 12 V and 4 Ω, what's 12 ÷ 4?",
+      luna: "Keep units aligned: volts divided by ohms gives current in amps (12 ÷ 4 = 3 A)."
+    }
+  };
+
+  function updateAiChat() {
+    const uEl = document.getElementById('ai-chat-user');
+    const rEl = document.getElementById('ai-chat-reply');
+    const avEl = document.getElementById('ai-chat-avatar');
+    const pEl = document.getElementById('ai-coach-persona');
+    const h = AI_HINTS[activeAiPrompt] || AI_HINTS.maths;
+    if (uEl) uEl.textContent = h.q;
+    if (rEl) rEl.textContent = h[loopComp] || h.fern;
+    if (avEl) avEl.src = '/assets/img/companion-' + loopComp + '-16bit.webp';
+    if (pEl) pEl.textContent = AI_PERSONAS[loopComp] || AI_PERSONAS.fern;
+  }
+
+  document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-decor');
-      const el = document.getElementById('decor-' + id);
-      const on = btn.classList.toggle('is-active');
-      if (el) {
-        el.classList.toggle('is-placed', on);
-      }
-      const count = document.querySelectorAll('[data-decor].is-active').length;
-      const countEl = document.getElementById('home-decor-count');
-      if (countEl) countEl.textContent = count + (count === 1 ? ' item placed' : ' items placed');
+      activeAiPrompt = btn.getAttribute('data-ai-prompt') || 'maths';
+      document.querySelectorAll('[data-ai-prompt]').forEach(b => b.classList.toggle('is-active', b === btn));
+      updateAiChat();
     });
   });
 
