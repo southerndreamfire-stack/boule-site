@@ -575,7 +575,7 @@
     if (nameEl) nameEl.textContent = COUNTRY_LABELS[code] || code;
     if (statsEl && summary) statsEl.textContent = summary.stats;
     if (flagEl) flagEl.innerHTML = flagMarkup(code);
-    if (boardsEl && summary) {
+    if (boardsEl && summary && summary.boards) {
       boardsEl.innerHTML = '';
       summary.boards.forEach(b => {
         const chip = document.createElement('span');
@@ -700,7 +700,6 @@
     const boards = rObj[yearSelect.value] || [];
     const q = (searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '');
 
-    // Flatten into deduplicated clean course rows with short authority tag
     const flat = [];
     const seen = new Set();
     boards.forEach(b => {
@@ -754,196 +753,6 @@
       } else {
         moreWrap.hidden = true;
       }
-    }
-  }
-
-  document.querySelectorAll('.country-tab').forEach(tab => {
-      const active = tab.getAttribute('data-country') === code;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
-    });
-
-    const summary = COUNTRY_SUMMARY[code];
-    const nameEl = document.getElementById('country-summary-name');
-    const statsEl = document.getElementById('country-summary-stats');
-    const boardsEl = document.getElementById('country-summary-boards');
-    const flagEl = document.getElementById('country-summary-flag');
-    if (nameEl) nameEl.textContent = COUNTRY_LABELS[code] || code;
-    if (statsEl && summary) statsEl.textContent = summary.stats;
-    if (flagEl) flagEl.innerHTML = flagMarkup(code);
-    if (boardsEl && summary) {
-      boardsEl.innerHTML = '';
-      summary.boards.forEach(b => {
-        const chip = document.createElement('span');
-        chip.className = 'country-board-chip';
-        chip.textContent = b;
-        boardsEl.appendChild(chip);
-      });
-    }
-
-    const badge = document.querySelector('.hero-badge span:last-child');
-    if (badge) badge.textContent = COUNTRY_LABELS[code] + ' · official curriculum';
-
-    const label = COUNTRY_LABELS[code];
-    document.querySelectorAll('select[name="country"]').forEach(sel => {
-      if ([...sel.options].some(o => o.value === label)) sel.value = label;
-    });
-
-    try { localStorage.setItem('boule_country', code); } catch {}
-  }
-
-  async function applyCountry(code) {
-    if (!COUNTRY_LABELS[code]) return;
-    selectedCountry = code;
-    if (searchInput) searchInput.value = '';
-    if (selectionBar) selectionBar.hidden = true;
-    selectedCourseObj = null;
-    syncCountryAcrossPage(code);
-    try {
-      const data = await loadCountry(code);
-      populateRegions(data);
-    } catch {
-      if (boardsResults) boardsResults.innerHTML = '<div class="board-card">Official verified curricula across Australia, UK, India, and Pakistan.</div>';
-    }
-  }
-
-  async function loadCountry(code) {
-    if (countryCache[code]) return countryCache[code];
-    if (boardsResults) boardsResults.innerHTML = '<div class="board-card">Loading official ' + (COUNTRY_LABELS[code] || code) + ' syllabus…</div>';
-    const res = await fetch('/assets/data/picker-' + code + '.json');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    countryCache[code] = data;
-    return data;
-  }
-
-  function populateRegions(data) {
-    if (!regionSelect || !data) return;
-    const regions = Object.keys(data.regions || {});
-    regionSelect.innerHTML = '';
-    regions.forEach(r => {
-      const opt = document.createElement('option');
-      opt.value = r;
-      opt.textContent = r;
-      regionSelect.appendChild(opt);
-    });
-    const pref = DEFAULT_REGION[selectedCountry];
-    if (pref && regions.includes(pref)) regionSelect.value = pref;
-    populateYears(data);
-  }
-
-  function populateYears(data) {
-    if (!yearSelect || !regionSelect || !data) return;
-    const rObj = data.regions[regionSelect.value] || {};
-    const years = Object.keys(rObj);
-    yearSelect.innerHTML = '';
-    years.forEach(y => {
-      const opt = document.createElement('option');
-      opt.value = y;
-      opt.textContent = y;
-      yearSelect.appendChild(opt);
-    });
-    const niceYear = years.find(y => /Year 7|Year 10|Grade 9|Class 10/i.test(y)) || years[0];
-    if (niceYear) yearSelect.value = niceYear;
-    renderBoards(data);
-  }
-
-  function selectCourse(boardName, courseName) {
-    selectedCourseObj = {
-      country: COUNTRY_LABELS[selectedCountry] || selectedCountry,
-      region: regionSelect ? regionSelect.value : '',
-      year: yearSelect ? yearSelect.value : '',
-      board: boardName,
-      course: courseName
-    };
-    const summary = selectedCourseObj.country + ' · ' + selectedCourseObj.region + ' · ' + selectedCourseObj.year + ' · ' + courseName;
-    if (selectionText) selectionText.textContent = summary;
-    if (selectionBar) selectionBar.hidden = false;
-    const footerCountry = document.getElementById('footer-country');
-    const footerCtx = document.getElementById('footer-curriculum-context');
-    const prefillPill = document.getElementById('waitlist-prefill-pill');
-    if (footerCountry) footerCountry.value = selectedCourseObj.country;
-    if (footerCtx) footerCtx.value = summary;
-    if (prefillPill) {
-      prefillPill.textContent = 'Selected syllabus: ' + summary;
-      prefillPill.hidden = false;
-    }
-  }
-
-  function renderBoards(data) {
-    if (!boardsResults || !regionSelect || !yearSelect || !data) return;
-    const rObj = data.regions[regionSelect.value] || {};
-    const boards = rObj[yearSelect.value] || [];
-    const q = (searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '');
-
-    boardsResults.innerHTML = '';
-    let renderedAny = false;
-
-    boards.forEach(b => {
-      const filtered = q
-        ? b.s.filter(c => c.n.toLowerCase().includes(q) || (c.c && c.c.toLowerCase().includes(q)) || b.b.toLowerCase().includes(q))
-        : b.s;
-      if (filtered.length === 0) return;
-      renderedAny = true;
-
-      const card = document.createElement('div');
-      card.className = 'board-card';
-      const head = document.createElement('div');
-      head.className = 'board-card-head';
-      const title = document.createElement('div');
-      title.className = 'board-name';
-      title.textContent = b.b;
-      const badge = document.createElement('span');
-      badge.className = 'board-count-badge';
-      badge.textContent = filtered.length + (filtered.length === 1 ? ' course' : ' courses');
-      head.appendChild(title);
-      head.appendChild(badge);
-
-      const chips = document.createElement('div');
-      chips.className = 'subject-chips';
-      const limit = q ? 40 : 18;
-      filtered.slice(0, limit).forEach(course => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'subject-chip subject-chip-btn';
-        chip.textContent = course.n;
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('.subject-chip-btn.is-picked').forEach(el => el.classList.remove('is-picked'));
-          chip.classList.add('is-picked');
-          selectCourse(b.b, course.n);
-        });
-        chips.appendChild(chip);
-      });
-      if (filtered.length > limit) {
-        const moreBtn = document.createElement('button');
-        moreBtn.type = 'button';
-        moreBtn.className = 'subject-chip subject-chip-more';
-        moreBtn.textContent = '+' + (filtered.length - limit) + ' more';
-        moreBtn.addEventListener('click', () => {
-          moreBtn.remove();
-          filtered.slice(limit).forEach(course => {
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'subject-chip subject-chip-btn';
-            chip.textContent = course.n;
-            chip.addEventListener('click', () => {
-              document.querySelectorAll('.subject-chip-btn.is-picked').forEach(el => el.classList.remove('is-picked'));
-              chip.classList.add('is-picked');
-              selectCourse(b.b, course.n);
-            });
-            chips.appendChild(chip);
-          });
-        });
-        chips.appendChild(moreBtn);
-      }
-
-      card.appendChild(head);
-      card.appendChild(chips);
-      boardsResults.appendChild(card);
-    });
-
-    if (!renderedAny) {
-      boardsResults.innerHTML = '<div class="board-card">No courses matched “' + q.replace(/</g, '&lt;') + '”. Clear filter to view all courses.</div>';
     }
   }
 
@@ -1079,18 +888,12 @@
   let loopEvo = 'companion';
   let loopGear = 'base';
 
-  // Preload all fitted equipped sprites for instant zero-flash swap
   ['fern', 'ember', 'luna'].forEach(n => {
     const im = new Image();
     im.src = '/assets/img/companion-' + n + '-16bit-equipped.webp';
   });
 
-  const GEAR_LABELS = {
-    fern: '★ Star Crown',
-    ember: 'Explorer Gear',
-    luna: 'Scholar Gear'
-  };
-
+  const GEAR_LABELS = { fern: '★ Star Crown', ember: 'Explorer Gear', luna: 'Scholar Gear' };
   const LOOP_QUOTES = {
     fern: {
       egg: '“Warming up! Complete 3 syllabus quests to hatch Fern.”',
