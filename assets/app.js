@@ -540,10 +540,10 @@
   const LABEL_TO_CODE = { 'Australia': 'au', 'United Kingdom': 'uk', 'India': 'in', 'Pakistan': 'pk' };
   const DEFAULT_REGION = { au: 'NSW', uk: 'England', in: 'National', pk: 'Federal/ICT' };
   const COUNTRY_SUMMARY = {
-    au: { stats: '8 states & territories · 1,279 official courses', boards: ['ACARA', 'NESA', 'VCAA', 'QCAA', 'SCSA', 'SACE', 'TASC', 'ACT BSSS'] },
-    uk: { stats: '4 nations · 1,144 official courses', boards: ['DfE', 'AQA', 'Pearson', 'OCR', 'WJEC', 'SQA', 'CCEA'] },
-    in: { stats: '36 states/UTs & national boards · 820 official courses', boards: ['NCERT', 'CBSE', 'CISCE'] },
-    pk: { stats: '7 provinces/territories & federal · 616 official courses', boards: ['FBISE', 'NCC', 'Cambridge'] }
+    au: { stats: '1,279 official courses · 8 states & territories' },
+    uk: { stats: '1,144 official courses · 4 nations' },
+    in: { stats: '820 official courses · 36 states & UTs' },
+    pk: { stats: '616 official courses · 7 regions & federal' }
   };
 
   function flagMarkup(code) {
@@ -562,6 +562,202 @@
       btn.setAttribute('aria-checked', String(active));
     });
     document.querySelectorAll('.country-tab').forEach(tab => {
+      const active = tab.getAttribute('data-country') === code;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    const summary = COUNTRY_SUMMARY[code];
+    const nameEl = document.getElementById('country-summary-name');
+    const statsEl = document.getElementById('country-summary-stats');
+    const boardsEl = document.getElementById('country-summary-boards');
+    const flagEl = document.getElementById('country-summary-flag');
+    if (nameEl) nameEl.textContent = COUNTRY_LABELS[code] || code;
+    if (statsEl && summary) statsEl.textContent = summary.stats;
+    if (flagEl) flagEl.innerHTML = flagMarkup(code);
+    if (boardsEl && summary) {
+      boardsEl.innerHTML = '';
+      summary.boards.forEach(b => {
+        const chip = document.createElement('span');
+        chip.className = 'country-board-chip';
+        chip.textContent = b;
+        boardsEl.appendChild(chip);
+      });
+    }
+
+    const badge = document.querySelector('.hero-badge span:last-child');
+    if (badge) badge.textContent = COUNTRY_LABELS[code] + ' · official curriculum';
+
+    const label = COUNTRY_LABELS[code];
+    document.querySelectorAll('select[name="country"]').forEach(sel => {
+      if ([...sel.options].some(o => o.value === label)) sel.value = label;
+    });
+
+    try { localStorage.setItem('boule_country', code); } catch {}
+  }
+
+  async function applyCountry(code) {
+    if (!COUNTRY_LABELS[code]) return;
+    selectedCountry = code; showAllCourses = false;
+    if (searchInput) searchInput.value = '';
+    if (selectionBar) selectionBar.hidden = true;
+    selectedCourseObj = null;
+    syncCountryAcrossPage(code);
+    try {
+      const data = await loadCountry(code);
+      populateRegions(data);
+    } catch {
+      if (boardsResults) boardsResults.innerHTML = '<div class="board-card">Official verified curricula across Australia, UK, India, and Pakistan.</div>';
+    }
+  }
+
+  async function loadCountry(code) {
+    if (countryCache[code]) return countryCache[code];
+    if (boardsResults) boardsResults.innerHTML = '<div class="board-card">Loading official ' + (COUNTRY_LABELS[code] || code) + ' syllabus…</div>';
+    const res = await fetch('/assets/data/picker-' + code + '.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    countryCache[code] = data;
+    return data;
+  }
+
+  function populateRegions(data) {
+    if (!regionSelect || !data) return;
+    const regions = Object.keys(data.regions || {});
+    regionSelect.innerHTML = '';
+    regions.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r;
+      opt.textContent = r;
+      regionSelect.appendChild(opt);
+    });
+    const pref = DEFAULT_REGION[selectedCountry];
+    if (pref && regions.includes(pref)) regionSelect.value = pref;
+    populateYears(data);
+  }
+
+  function populateYears(data) {
+    if (!yearSelect || !regionSelect || !data) return;
+    const rObj = data.regions[regionSelect.value] || {};
+    const years = Object.keys(rObj);
+    yearSelect.innerHTML = '';
+    years.forEach(y => {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y;
+      yearSelect.appendChild(opt);
+    });
+    const niceYear = years.find(y => /Year 7|Year 10|Grade 9|Class 10/i.test(y)) || years[0];
+    if (niceYear) yearSelect.value = niceYear;
+    renderBoards(data);
+  }
+
+  function selectCourse(boardName, courseName) {
+    selectedCourseObj = {
+      country: COUNTRY_LABELS[selectedCountry] || selectedCountry,
+      region: regionSelect ? regionSelect.value : '',
+      year: yearSelect ? yearSelect.value : '',
+      board: boardName,
+      course: courseName
+    };
+    const summary = selectedCourseObj.country + ' · ' + selectedCourseObj.region + ' · ' + selectedCourseObj.year + ' · ' + courseName;
+    if (selectionText) selectionText.textContent = summary;
+    if (selectionBar) selectionBar.hidden = false;
+    const footerCountry = document.getElementById('footer-country');
+    const footerCtx = document.getElementById('footer-curriculum-context');
+    const prefillPill = document.getElementById('waitlist-prefill-pill');
+    if (footerCountry) footerCountry.value = selectedCourseObj.country;
+    if (footerCtx) footerCtx.value = summary;
+    if (prefillPill) {
+      prefillPill.textContent = 'Selected syllabus: ' + summary;
+      prefillPill.hidden = false;
+    }
+  }
+
+  let showAllCourses = false;
+  const moreWrap = document.getElementById('syllabus-more-wrap');
+  const moreBtn = document.getElementById('syllabus-more-btn');
+  if (moreBtn) {
+    moreBtn.addEventListener('click', () => {
+      showAllCourses = !showAllCourses;
+      renderBoards(countryCache[selectedCountry]);
+    });
+  }
+
+  function shortAuthority(raw) {
+    if (!raw) return 'Official';
+    const known = ['ACARA', 'NESA', 'VCAA', 'QCAA', 'SCSA', 'SACE', 'TASC', 'BSSS', 'DfE', 'AQA', 'Edexcel', 'Pearson', 'OCR', 'WJEC', 'SQA', 'CCEA', 'NCERT', 'CBSE', 'CISCE', 'FBISE', 'NCC', 'Cambridge', 'BISE'];
+    for (const k of known) {
+      if (new RegExp('\\b' + k + '\\b', 'i').test(raw)) return k;
+    }
+    const clean = raw.split(/[—–\-(]/)[0].trim();
+    return clean.length > 16 ? clean.slice(0, 15).trim() + '…' : clean;
+  }
+
+  function renderBoards(data) {
+    if (!boardsResults || !regionSelect || !yearSelect || !data) return;
+    const rObj = data.regions[regionSelect.value] || {};
+    const boards = rObj[yearSelect.value] || [];
+    const q = (searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '');
+
+    // Flatten into deduplicated clean course rows with short authority tag
+    const flat = [];
+    const seen = new Set();
+    boards.forEach(b => {
+      const auth = shortAuthority(b.b);
+      b.s.forEach(c => {
+        const hay = (c.n + ' ' + auth + ' ' + b.b).toLowerCase();
+        if (q && !hay.includes(q)) return;
+        const key = (c.n + '|' + auth).toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        flat.push({ name: c.n, auth, fullBoard: b.b });
+      });
+    });
+
+    boardsResults.innerHTML = '';
+    if (flat.length === 0) {
+      boardsResults.innerHTML = '<div class="course-empty">No courses matched “' + q.replace(/</g, '&lt;') + '”. Clear filter to view all courses.</div>';
+      if (moreWrap) moreWrap.hidden = true;
+      return;
+    }
+
+    const CAP = 9;
+    const visible = (showAllCourses || q) ? flat : flat.slice(0, CAP);
+    visible.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'course-tile';
+      if (selectedCourseObj && selectedCourseObj.course === item.name && selectedCourseObj.board === item.fullBoard) {
+        btn.classList.add('is-picked');
+      }
+      const title = document.createElement('span');
+      title.className = 'course-tile-name';
+      title.textContent = item.name;
+      const tag = document.createElement('span');
+      tag.className = 'course-tile-auth';
+      tag.textContent = item.auth;
+      btn.appendChild(title);
+      btn.appendChild(tag);
+      btn.addEventListener('click', () => {
+        boardsResults.querySelectorAll('.course-tile.is-picked').forEach(el => el.classList.remove('is-picked'));
+        btn.classList.add('is-picked');
+        selectCourse(item.fullBoard, item.name);
+      });
+      boardsResults.appendChild(btn);
+    });
+
+    if (moreWrap && moreBtn) {
+      if (!q && flat.length > CAP) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = showAllCourses ? 'Show fewer courses' : 'Show all ' + flat.length + ' courses';
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+  }
+
+  document.querySelectorAll('.country-tab').forEach(tab => {
       const active = tab.getAttribute('data-country') === code;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
@@ -764,8 +960,8 @@
     });
   });
 
-  if (regionSelect) regionSelect.addEventListener('change', () => populateYears(countryCache[selectedCountry]));
-  if (yearSelect) yearSelect.addEventListener('change', () => renderBoards(countryCache[selectedCountry]));
+  if (regionSelect) regionSelect.addEventListener('change', () => { showAllCourses = false; populateYears(countryCache[selectedCountry]); });
+  if (yearSelect) yearSelect.addEventListener('change', () => { showAllCourses = false; renderBoards(countryCache[selectedCountry]); });
   if (searchInput) searchInput.addEventListener('input', () => renderBoards(countryCache[selectedCountry]));
   if (prefillCta) {
     prefillCta.addEventListener('click', () => {
@@ -878,10 +1074,22 @@
     if (cap && gap) cap.textContent = gap.code + ' · ' + gap.topic + ' — ' + gap.pct + '% class mastery (recommended 5-min recap)';
   }
 
-  /* ==================== 6. AI COMPANION EMOTIONAL LOOP + 16-BIT HOME ==================== */
+  /* ==================== 6. AI COMPANION STUDIO (REAL FITTED 16-BIT GEAR) ==================== */
   let loopComp = 'fern';
   let loopEvo = 'companion';
-  let loopAcc = 'none';
+  let loopGear = 'base';
+
+  // Preload all fitted equipped sprites for instant zero-flash swap
+  ['fern', 'ember', 'luna'].forEach(n => {
+    const im = new Image();
+    im.src = '/assets/img/companion-' + n + '-16bit-equipped.webp';
+  });
+
+  const GEAR_LABELS = {
+    fern: '★ Star Crown',
+    ember: 'Explorer Gear',
+    luna: 'Scholar Gear'
+  };
 
   const LOOP_QUOTES = {
     fern: {
@@ -901,13 +1109,6 @@
     }
   };
 
-  const ACC_SVGS = {
-    none: '',
-    crown: '<svg viewBox="0 0 48 24" class="acc-svg acc-crown"><polygon points="4,20 8,6 18,14 24,2 30,14 40,6 44,20" fill="#F4C76B" stroke="#123E35" stroke-width="2.5"/><rect x="21" y="10" width="6" height="6" fill="#D9F5BB"/></svg>',
-    scarf: '<svg viewBox="0 0 64 24" class="acc-svg acc-scarf"><rect x="10" y="4" width="44" height="10" rx="4" fill="#20644F" stroke="#123E35" stroke-width="2.5"/><rect x="40" y="10" width="12" height="12" rx="2" fill="#D9F5BB" stroke="#123E35" stroke-width="2"/></svg>',
-    satchel: '<svg viewBox="0 0 40 36" class="acc-svg acc-satchel"><rect x="6" y="10" width="28" height="22" rx="4" fill="#8C5B38" stroke="#123E35" stroke-width="2.5"/><rect x="6" y="10" width="28" height="9" rx="3" fill="#B57B4C" stroke="#123E35" stroke-width="2"/><rect x="17" y="16" width="6" height="6" fill="#F4C76B"/></svg>'
-  };
-
   function playLoopSparkle() {
     const burst = document.getElementById('loop-sparkle-burst');
     if (!burst) return;
@@ -920,25 +1121,23 @@
     const eggSvg = document.getElementById('loop-egg-svg');
     const spriteWrap = document.getElementById('loop-sprite-wrap');
     const spriteImg = document.getElementById('loop-sprite-img');
-    const homeComp = document.getElementById('home-room-companion');
-    const accOverlay = document.getElementById('loop-acc-overlay');
+    const gearBtn = document.getElementById('loop-gear-btn');
     const quotePill = document.getElementById('loop-quote-pill');
     const lvlBadge = document.getElementById('loop-level-badge');
 
-    const src = '/assets/img/companion-' + loopComp + '-16bit.webp';
+    const isEgg = loopEvo === 'egg';
+    const suffix = (!isEgg && loopGear === 'equipped') ? '-16bit-equipped.webp' : '-16bit.webp';
+    const src = '/assets/img/companion-' + loopComp + suffix;
     if (spriteImg) {
       spriteImg.src = src;
       spriteImg.classList.toggle('is-hatchling', loopEvo === 'hatchling');
     }
-    if (homeComp) homeComp.src = src;
-
-    const isEgg = loopEvo === 'egg';
+    if (gearBtn) gearBtn.textContent = GEAR_LABELS[loopComp] || 'Equipped';
     if (eggSvg) eggSvg.hidden = !isEgg;
     if (spriteWrap) spriteWrap.hidden = isEgg;
-    if (accOverlay) accOverlay.innerHTML = isEgg ? '' : (ACC_SVGS[loopAcc] || '');
     if (quotePill && LOOP_QUOTES[loopComp]) quotePill.textContent = LOOP_QUOTES[loopComp][loopEvo];
     if (lvlBadge) {
-      lvlBadge.textContent = loopEvo === 'egg' ? 'Lv. 1 · Hatching' : (loopEvo === 'hatchling' ? 'Lv. 3 · Evolving' : 'Lv. 7 · AI Tutor');
+      lvlBadge.textContent = isEgg ? 'Lv. 1 · Hatching' : (loopEvo === 'hatchling' ? 'Lv. 3 · Evolving' : (loopGear === 'equipped' ? 'Lv. 9 · Gear Unlocked' : 'Lv. 7 · AI Tutor'));
     }
     if (typeof updateAiChat === 'function') updateAiChat();
   }
@@ -965,11 +1164,11 @@
     });
   });
 
-  document.querySelectorAll('[data-acc]').forEach(btn => {
+  document.querySelectorAll('[data-gear]').forEach(btn => {
     btn.addEventListener('click', () => {
-      loopAcc = btn.getAttribute('data-acc') || 'none';
-      document.querySelectorAll('[data-acc]').forEach(b => b.classList.toggle('is-active', b === btn));
-      if (loopEvo === 'egg') {
+      loopGear = btn.getAttribute('data-gear') || 'base';
+      document.querySelectorAll('[data-gear]').forEach(b => b.classList.toggle('is-active', b === btn));
+      if (loopEvo === 'egg' && loopGear === 'equipped') {
         loopEvo = 'companion';
         document.querySelectorAll('[data-evo]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-evo') === 'companion'));
       }
