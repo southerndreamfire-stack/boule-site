@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/styles.css?v=9" />
-  <link rel="stylesheet" href="/assets/curriculum-nav.css" />
+  <link rel="stylesheet" href="/assets/curriculum-nav.css?v=2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai/","logo":"https://boule.ai/favicon.svg","slogan":"Learning is a game.","description":"Curriculum-aligned AI learning adventure built on 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan."},{"@type":"WebSite","@id":"https://boule.ai/#website","url":"https://boule.ai/","name":"Boule.ai","publisher":{"@id":"https://boule.ai/#organization"}},{"@type":"SoftwareApplication","name":"Boule","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://boule.ai/","description":"Learning is a game. Official curricula, sequential Learning Objective quests, LO Checkpoints, timed Final Exam Boss Battles, and a personal 16-bit AI tutor companion."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries and official curricula does Boule cover?","acceptedAnswer":{"@type":"Answer","text":"Boule covers 3,860 verified official courses across Australia (ACARA, NESA, VCAA, QCAA, SCSA, SACE, TASC, BSSS), the United Kingdom (AQA, Pearson Edexcel, OCR, WJEC, Eduqas, SQA, CCEA, Cambridge International, DfE), India (CBSE, CISCE, NCERT, NIOS, State Boards), and Pakistan (FBISE, Cambridge International, AKU-EB, NCC, provincial boards)."}},{"@type":"Question","name":"How do Story Mode and Focus Mode work?","acceptedAnswer":{"@type":"Answer","text":"Students can switch anytime between Story Mode (a cozy 16-bit quest adventure with their AI companion) and Focus Mode (a calm, distraction-free revision layout) covering the exact same official syllabus."}}]}]}</script>
 </head>
 <body>
@@ -41,7 +41,7 @@
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="#curriculum">Curriculum</a>
+        <a href="/curriculum/">Curriculum</a>
         <a href="#audience">Who it's for</a>
         <a href="#companions">Companions</a>
         <a href="#modes">Modes</a>
@@ -413,56 +413,6 @@
       </div>
     </section>
 
-    <!-- ==================== CLUSTER 2: INTERACTIVE CASCADING CURRICULUM PICKER ==================== -->
-    <section class="section" id="curriculum">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Find your exact syllabus.</h2>
-        </div>
-
-        <div class="explorer-shell syllabus-card reveal">
-          <div class="syllabus-head" id="country-summary" aria-live="polite">
-            <div class="syllabus-head-left">
-              <div class="syllabus-flag" id="country-summary-flag" aria-hidden="true"></div>
-              <strong class="syllabus-country-name" id="country-summary-name">Australia</strong>
-            </div>
-            <span class="syllabus-stat" id="country-summary-stats">1,279 official courses · 8 states &amp; territories</span>
-          </div>
-
-          <div class="syllabus-controls">
-            <div class="control-group">
-              <label for="explorer-region">Territory / State</label>
-              <select id="explorer-region" class="field-select syllabus-field"></select>
-            </div>
-            <div class="control-group">
-              <label for="explorer-year">Year / Grade</label>
-              <select id="explorer-year" class="field-select syllabus-field"></select>
-            </div>
-            <div class="control-group">
-              <label for="explorer-search">Filter courses</label>
-              <input id="explorer-search" type="search" class="field-input syllabus-field" placeholder="Search maths, biology, physics…" autocomplete="off" />
-            </div>
-          </div>
-
-          <div class="picker-selection-bar" id="picker-selection-bar" hidden>
-            <div class="picker-selection-info">
-              <span class="picker-selection-badge">Selected</span>
-              <strong id="picker-selection-text"></strong> <a id="picker-open-course-btn" href="/curriculum/" class="btn btn-primary btn-sm" style="margin-left:auto;">Open course page →</a>
-            </div>
-            <a href="#waitlist" class="btn btn-primary btn-sm" id="picker-prefill-cta">Join waitlist for this course →</a>
-          </div>
-
-          <div class="course-grid" id="boards-results" aria-live="polite">
-            <div class="course-tile">Loading official syllabus…</div>
-          </div>
-
-          <div class="syllabus-more-wrap" id="syllabus-more-wrap" hidden>
-            <button type="button" class="btn btn-ghost btn-sm" id="syllabus-more-btn">Show all courses</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ==================== CLUSTER 3: PARENTS & CONTROL ==================== -->
     <section class="section section-alt" id="audience">
       <div class="container">
@@ -830,6 +780,6 @@
   </footer>
 
   <script src="/assets/app.js?v=9" defer></script>
-  <script src="/assets/curriculum-nav.js" defer></script>
+  <script src="/assets/curriculum-nav.js?v=2" defer></script>
 </body>
 </html>

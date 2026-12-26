@@ -147,6 +147,24 @@
     closeTimer = setTimeout(closePanel, 200);
   }
 
+  function courseUrl(c, auth, year) {
+    return "/curriculum/" + activeCountry + "/" + auth.s + "/" + year.s + "/" + c[1] + "/";
+  }
+
+  function renderCourseLinks(list, allCourses, auth, year) {
+    if (!list.length) return '<div class="cnav-empty">No matching courses in this stage. Try another year tab or clear the filter.</div>';
+    const link = function (c) {
+      return '<a class="cnav-course-link" href="' + escapeHtml(courseUrl(c, auth, year)) + '"><span>' + escapeHtml(c[0]) + '</span><span class="cnav-course-arrow" aria-hidden="true">→</span></a>';
+    };
+    const core = list.filter(function (c) { return c[2] === 1; });
+    const rest = list.filter(function (c) { return c[2] !== 1; });
+    if (allCourses.length > 16 && core.length && rest.length) {
+      return '<div class="cnav-subject-label">Core subjects</div>' + core.map(link).join("") +
+        '<div class="cnav-subject-label has-rule">All subjects</div>' + rest.map(link).join("");
+    }
+    return list.map(link).join("");
+  }
+
   function renderPanel() {
     if (!panelEl || !menuData) return;
     const cData = menuData.countries && menuData.countries[activeCountry];
@@ -169,18 +187,23 @@
       ? courses.filter(function (c) { return c[0].toLowerCase().indexOf(q) !== -1; })
       : courses;
 
+    let lastGroup = null;
     const authButtons = auths
       .map(function (a) {
         const isActive = currentAuth && a.s === currentAuth.s;
+        let divider = "";
+        if (a.g && a.g !== lastGroup) {
+          divider = '<div class="cnav-group-label' + (lastGroup ? " has-rule" : "") + '">' + escapeHtml(a.g) + "</div>";
+          lastGroup = a.g;
+        }
         return (
+          divider +
           '<button type="button" class="cnav-auth-btn' +
           (isActive ? " is-active" : "") +
           '" data-cnav-auth="' +
           escapeHtml(a.s) +
           '"><span>' +
           escapeHtml(a.n) +
-          '</span><span class="cnav-auth-count">' +
-          a.cnt +
           "</span></button>"
         );
       })
@@ -201,30 +224,7 @@
       })
       .join("");
 
-    const courseLinks = filtered.length
-      ? filtered
-          .slice(0, 60)
-          .map(function (c) {
-            const url =
-              "/curriculum/" +
-              activeCountry +
-              "/" +
-              currentAuth.s +
-              "/" +
-              currentYear.s +
-              "/" +
-              c[1] +
-              "/";
-            return (
-              '<a class="cnav-course-link" href="' +
-              escapeHtml(url) +
-              '"><span>' +
-              escapeHtml(c[0]) +
-              '</span><span class="cnav-course-arrow" aria-hidden="true">→</span></a>'
-            );
-          })
-          .join("")
-      : '<div class="cnav-empty">No matching courses in this stage. Try another year tab or clear the filter.</div>';
+    const courseLinks = renderCourseLinks(filtered, courses, currentAuth, currentYear);
 
     const countryName = COUNTRY_NAMES[activeCountry] || activeCountry.toUpperCase();
     const authUrl = currentAuth ? "/curriculum/" + activeCountry + "/" + currentAuth.s + "/" : "/curriculum/" + activeCountry + "/";
@@ -232,7 +232,7 @@
     panelEl.innerHTML =
       '<div class="cnav-body">' +
       '  <div class="cnav-authorities" role="tablist" aria-label="Exam boards and authorities">' +
-      '    <div class="cnav-auth-header"><span>' + escapeHtml(countryName) + ' authorities</span><span>' + cData.cnt + '</span></div>' +
+      '' +
            authButtons +
       "  </div>" +
       '  <div class="cnav-right">' +
@@ -292,19 +292,7 @@
         const fl = qq
           ? courses.filter(function (c) { return c[0].toLowerCase().indexOf(qq) !== -1; })
           : courses;
-        list.innerHTML = fl.length
-          ? fl
-              .slice(0, 60)
-              .map(function (c) {
-                const url =
-                  "/curriculum/" + activeCountry + "/" + currentAuth.s + "/" + currentYear.s + "/" + c[1] + "/";
-                return (
-                  '<a class="cnav-course-link" href="' + escapeHtml(url) + '"><span>' + escapeHtml(c[0]) +
-                  '</span><span class="cnav-course-arrow" aria-hidden="true">→</span></a>'
-                );
-              })
-              .join("")
-          : '<div class="cnav-empty">No matching courses in this stage.</div>';
+        list.innerHTML = renderCourseLinks(fl, courses, currentAuth, currentYear);
       });
     }
   }

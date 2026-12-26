@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/course.css" />
-  <link rel="stylesheet" href="/assets/curriculum-nav.css" />
+  <link rel="stylesheet" href="/assets/curriculum-nav.css?v=2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai","slogan":"Learning is a game."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://boule.ai/"},{"@type":"ListItem","position":2,"name":"Curriculum","item":"https://boule.ai/curriculum/"},{"@type":"ListItem","position":3,"name":"Australia","item":"https://boule.ai/curriculum/au/"}]}]}</script>
 </head>
 <body>
@@ -66,51 +66,59 @@
         <span class="breadcrumb-current">Australia</span>
       </nav>
       <h1>Australia official curricula</h1>
-      <p class="hero-summary" style="margin-top:12px;">Select an official authority or exam board below to browse all 1,279 verified Australia courses mapped on Boule.</p>
+      <p class="hero-summary" style="margin-top:12px;">Choose an authority or exam board, then a year or stage, to open any official Australia course.</p>
       <div class="hub-filter-bar">
         <input type="search" class="hub-search-input" data-hub-filter placeholder="Filter Australia authorities…" aria-label="Filter authorities" />
       </div>
-      <div class="card-grid">
-        <a class="link-card" href="/curriculum/au/nesa/" data-filter-text="NESA (NSW) NESA (NSW Education Standards Authority)">
-              <span class="link-card-title">NESA (NSW)</span>
-              <span class="link-card-meta">272 courses · 3 stages</span>
-            </a><a class="link-card" href="/curriculum/au/tasc/" data-filter-text="TASC (TAS) TASC (Tasmania)">
-              <span class="link-card-title">TASC (TAS)</span>
-              <span class="link-card-meta">180 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/au/vcaa/" data-filter-text="VCAA (VIC) VCAA (Victorian Curriculum and Assessment Authority)">
-              <span class="link-card-title">VCAA (VIC)</span>
-              <span class="link-card-meta">173 courses · 4 stages</span>
-            </a><a class="link-card" href="/curriculum/au/scsa/" data-filter-text="SCSA (WA) SCSA (Western Australia)">
-              <span class="link-card-title">SCSA (WA)</span>
-              <span class="link-card-meta">135 courses · 2 stages</span>
-            </a><a class="link-card" href="/curriculum/au/bsss/" data-filter-text="BSSS (ACT) ACT Board of Senior Secondary Studies (BSSS)">
-              <span class="link-card-title">BSSS (ACT)</span>
-              <span class="link-card-meta">116 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/au/sace/" data-filter-text="SACE (SA) SACE Board of South Australia">
-              <span class="link-card-title">SACE (SA)</span>
-              <span class="link-card-meta">115 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/au/ntcet/" data-filter-text="NTCET (NT) NTCET (Northern Territory)">
-              <span class="link-card-title">NTCET (NT)</span>
-              <span class="link-card-meta">115 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/au/qcaa/" data-filter-text="QCAA (QLD) QCAA (Queensland Curriculum and Assessment Authority)">
-              <span class="link-card-title">QCAA (QLD)</span>
-              <span class="link-card-meta">100 courses · 2 stages</span>
-            </a><a class="link-card" href="/curriculum/au/acara/" data-filter-text="ACARA ACARA — Australian Curriculum">
+      <div class="hub-auth-group">
+        <p class="hub-group-label">National</p>
+        <div class="card-grid">
+          <a class="link-card" href="/curriculum/au/acara/" data-filter-text="ACARA ACARA — Australian Curriculum">
               <span class="link-card-title">ACARA</span>
-              <span class="link-card-meta">69 courses · 2 stages</span>
-            </a><a class="link-card" href="/curriculum/au/sa-dfe/" data-filter-text="SA Dept of Education South Australian Department for Education">
-              <span class="link-card-title">SA Dept of Education</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/au/tas-decyp/" data-filter-text="TAS DECYP Tasmanian Department for Education (DECYP)">
-              <span class="link-card-title">TAS DECYP</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/au/act-ed/" data-filter-text="ACT Education ACT Education Directorate">
-              <span class="link-card-title">ACT Education</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/au/nt-det/" data-filter-text="NT Education NT Department of Education and Training">
-              <span class="link-card-title">NT Education</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
+              <span class="link-card-meta">ACARA — Australian Curriculum</span>
             </a>
+        </div>
+      </div><div class="hub-auth-group">
+        <p class="hub-group-label">States &amp; Territories</p>
+        <div class="card-grid">
+          <a class="link-card" href="/curriculum/au/nesa/" data-filter-text="NSW · NESA NESA (NSW Education Standards Authority)">
+              <span class="link-card-title">NSW · NESA</span>
+              <span class="link-card-meta">NESA (NSW Education Standards Authority)</span>
+            </a><a class="link-card" href="/curriculum/au/vcaa/" data-filter-text="VIC · VCAA VCAA (Victorian Curriculum and Assessment Authority)">
+              <span class="link-card-title">VIC · VCAA</span>
+              <span class="link-card-meta">VCAA (Victorian Curriculum and Assessment Authority)</span>
+            </a><a class="link-card" href="/curriculum/au/qcaa/" data-filter-text="QLD · QCAA QCAA (Queensland Curriculum and Assessment Authority)">
+              <span class="link-card-title">QLD · QCAA</span>
+              <span class="link-card-meta">QCAA (Queensland Curriculum and Assessment Authority)</span>
+            </a><a class="link-card" href="/curriculum/au/scsa/" data-filter-text="WA · SCSA SCSA (Western Australia)">
+              <span class="link-card-title">WA · SCSA</span>
+              <span class="link-card-meta">SCSA (Western Australia)</span>
+            </a><a class="link-card" href="/curriculum/au/sace/" data-filter-text="SA · SACE SACE Board of South Australia">
+              <span class="link-card-title">SA · SACE</span>
+              <span class="link-card-meta">SACE Board of South Australia</span>
+            </a><a class="link-card" href="/curriculum/au/sa-dfe/" data-filter-text="SA · Department for Education South Australian Department for Education">
+              <span class="link-card-title">SA · Department for Education</span>
+              <span class="link-card-meta">South Australian Department for Education</span>
+            </a><a class="link-card" href="/curriculum/au/tasc/" data-filter-text="TAS · TASC TASC (Tasmania)">
+              <span class="link-card-title">TAS · TASC</span>
+              <span class="link-card-meta">TASC (Tasmania)</span>
+            </a><a class="link-card" href="/curriculum/au/tas-decyp/" data-filter-text="TAS · DECYP Tasmanian Department for Education (DECYP)">
+              <span class="link-card-title">TAS · DECYP</span>
+              <span class="link-card-meta">Tasmanian Department for Education (DECYP)</span>
+            </a><a class="link-card" href="/curriculum/au/bsss/" data-filter-text="ACT · BSSS ACT Board of Senior Secondary Studies (BSSS)">
+              <span class="link-card-title">ACT · BSSS</span>
+              <span class="link-card-meta">ACT Board of Senior Secondary Studies (BSSS)</span>
+            </a><a class="link-card" href="/curriculum/au/act-ed/" data-filter-text="ACT · Education Directorate ACT Education Directorate">
+              <span class="link-card-title">ACT · Education Directorate</span>
+              <span class="link-card-meta">ACT Education Directorate</span>
+            </a><a class="link-card" href="/curriculum/au/ntcet/" data-filter-text="NT · NTCET NTCET (Northern Territory)">
+              <span class="link-card-title">NT · NTCET</span>
+              <span class="link-card-meta">NTCET (Northern Territory)</span>
+            </a><a class="link-card" href="/curriculum/au/nt-det/" data-filter-text="NT · Department of Education NT Department of Education and Training">
+              <span class="link-card-title">NT · Department of Education</span>
+              <span class="link-card-meta">NT Department of Education and Training</span>
+            </a>
+        </div>
       </div>
     </div>
   </section>
@@ -137,7 +145,7 @@
     <span style="font-size:0.88rem;color:rgba(255,255,255,0.72)">Learning is a game. © 2026 Boule</span>
   </div>
 </footer>
-<script src="/assets/curriculum-nav.js" defer></script>
+<script src="/assets/curriculum-nav.js?v=2" defer></script>
 <script src="/assets/course.js" defer></script>
 </body>
 </html>

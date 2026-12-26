@@ -284,6 +284,35 @@
   text-decoration: underline;
 }
 
+.cnav-group-label {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5E746E;
+  padding: 10px 12px 4px;
+}
+
+.cnav-group-label.has-rule {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #DCE7E0;
+}
+
+.cnav-subject-label {
+  grid-column: 1 / -1;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5E746E;
+  padding: 2px 10px 2px;
+}
+
+.cnav-subject-label.has-rule {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #E8EFEA;
+}
+
 .cnav-empty {
   grid-column: 1 / -1;
   padding: 20px 8px;

@@ -822,6 +822,20 @@ a:hover { color: var(--forest); }
   border-color: var(--moss);
 }
 
+
+.hub-group-label {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #4C635E;
+  margin: 18px 0 10px;
+}
+.hub-auth-group + .hub-auth-group {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid #E2EBE6;
+}
+
 /* Footer */
 .site-footer {
   background: var(--forest);

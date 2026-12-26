@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/course.css" />
-  <link rel="stylesheet" href="/assets/curriculum-nav.css" />
+  <link rel="stylesheet" href="/assets/curriculum-nav.css?v=2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai","slogan":"Learning is a game."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://boule.ai/"},{"@type":"ListItem","position":2,"name":"Curriculum","item":"https://boule.ai/curriculum/"},{"@type":"ListItem","position":3,"name":"Pakistan","item":"https://boule.ai/curriculum/pk/"}]}]}</script>
 </head>
 <body>
@@ -66,66 +66,79 @@
         <span class="breadcrumb-current">Pakistan</span>
       </nav>
       <h1>Pakistan official curricula</h1>
-      <p class="hero-summary" style="margin-top:12px;">Select an official authority or exam board below to browse all 616 verified Pakistan courses mapped on Boule.</p>
+      <p class="hero-summary" style="margin-top:12px;">Choose an authority or exam board, then a year or stage, to open any official Pakistan course.</p>
       <div class="hub-filter-bar">
         <input type="search" class="hub-search-input" data-hub-filter placeholder="Filter Pakistan authorities…" aria-label="Filter authorities" />
       </div>
-      <div class="card-grid">
-        <a class="link-card" href="/curriculum/pk/fbise/" data-filter-text="FBISE (Federal) FBISE (Federal Board of Intermediate and Secondary Education)">
-              <span class="link-card-title">FBISE (Federal)</span>
-              <span class="link-card-meta">122 courses · 2 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/sindh/" data-filter-text="Sindh (DCAR / BISE) Sindh Curriculum &amp; Boards (DCAR)">
-              <span class="link-card-title">Sindh (DCAR / BISE)</span>
-              <span class="link-card-meta">112 courses · 4 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/cambridge/" data-filter-text="Cambridge International Cambridge International Education">
-              <span class="link-card-title">Cambridge International</span>
-              <span class="link-card-meta">102 courses · 5 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/balochistan/" data-filter-text="Balochistan (BTBB) Balochistan Textbook Board &amp; BISE Quetta">
-              <span class="link-card-title">Balochistan (BTBB)</span>
-              <span class="link-card-meta">70 courses · 5 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/aku-eb/" data-filter-text="AKU-EB Aga Khan University Examination Board (AKU-EB)">
-              <span class="link-card-title">AKU-EB</span>
-              <span class="link-card-meta">61 courses · 4 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/ncc/" data-filter-text="NCC (National) National Curriculum Council (NCC)">
-              <span class="link-card-title">NCC (National)</span>
-              <span class="link-card-meta">54 courses · 4 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/punjab/" data-filter-text="Punjab (PECTAA / BISE) Punjab Education &amp; BISEs (PECTAA)">
-              <span class="link-card-title">Punjab (PECTAA / BISE)</span>
-              <span class="link-card-meta">42 courses · 5 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/kp/" data-filter-text="KP Boards Khyber Pakhtunkhwa BISEs">
-              <span class="link-card-title">KP Boards</span>
-              <span class="link-card-meta">26 courses · 4 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/ajk/" data-filter-text="AJK BISE AJK BISE Mirpur">
-              <span class="link-card-title">AJK BISE</span>
-              <span class="link-card-meta">16 courses · 1 stage</span>
+      <div class="hub-auth-group">
+        <p class="hub-group-label">National &amp; Federal</p>
+        <div class="card-grid">
+          <a class="link-card" href="/curriculum/pk/ncc/" data-filter-text="NCC (National Curriculum) National Curriculum Council (NCC)">
+              <span class="link-card-title">NCC (National Curriculum)</span>
+              <span class="link-card-meta">National Curriculum Council (NCC)</span>
+            </a><a class="link-card" href="/curriculum/pk/fbise/" data-filter-text="FBISE FBISE (Federal Board of Intermediate and Secondary Education)">
+              <span class="link-card-title">FBISE</span>
+              <span class="link-card-meta">FBISE (Federal Board of Intermediate and Secondary Education)</span>
+            </a><a class="link-card" href="/curriculum/pk/fde/" data-filter-text="FDE Islamabad Federal Directorate of Education (ICT)">
+              <span class="link-card-title">FDE Islamabad</span>
+              <span class="link-card-meta">Federal Directorate of Education (ICT)</span>
+            </a>
+        </div>
+      </div><div class="hub-auth-group">
+        <p class="hub-group-label">Provincial Boards</p>
+        <div class="card-grid">
+          <a class="link-card" href="/curriculum/pk/ajk/" data-filter-text="Azad Jammu &amp; Kashmir AJK BISE Mirpur">
+              <span class="link-card-title">Azad Jammu &amp; Kashmir</span>
+              <span class="link-card-meta">AJK BISE Mirpur</span>
+            </a><a class="link-card" href="/curriculum/pk/balochistan/" data-filter-text="Balochistan Balochistan Textbook Board &amp; BISE Quetta">
+              <span class="link-card-title">Balochistan</span>
+              <span class="link-card-meta">Balochistan Textbook Board &amp; BISE Quetta</span>
+            </a><a class="link-card" href="/curriculum/pk/bise-khuzdar/" data-filter-text="Balochistan · BISE Khuzdar BISE Khuzdar">
+              <span class="link-card-title">Balochistan · BISE Khuzdar</span>
+              <span class="link-card-meta">BISE Khuzdar</span>
+            </a><a class="link-card" href="/curriculum/pk/bise-turbat/" data-filter-text="Balochistan · BISE Turbat BISE Turbat">
+              <span class="link-card-title">Balochistan · BISE Turbat</span>
+              <span class="link-card-meta">BISE Turbat</span>
             </a><a class="link-card" href="/curriculum/pk/gilgit-baltistan/" data-filter-text="Gilgit-Baltistan Gilgit-Baltistan Education Boards">
               <span class="link-card-title">Gilgit-Baltistan</span>
-              <span class="link-card-meta">2 courses · 2 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/zueb/" data-filter-text="Ziauddin (ZUEB) Ziauddin University Examination Board">
-              <span class="link-card-title">Ziauddin (ZUEB)</span>
-              <span class="link-card-meta">2 courses · 2 stages</span>
-            </a><a class="link-card" href="/curriculum/pk/fde/" data-filter-text="FDE (Islamabad) Federal Directorate of Education (ICT)">
-              <span class="link-card-title">FDE (Islamabad)</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/pk/bise-dg-khan/" data-filter-text="BISE DG Khan BISE DG Khan">
-              <span class="link-card-title">BISE DG Khan</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/pk/bise-shaheed-benazirabad/" data-filter-text="BISE Shaheed Benazirabad BISE Shaheed Benazirabad">
-              <span class="link-card-title">BISE Shaheed Benazirabad</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/pk/directorate-of-curriculum-an/" data-filter-text="Directorate of Curriculum an Directorate of Curriculum and Teacher Education (DCTE), KP">
-              <span class="link-card-title">Directorate of Curriculum an</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/pk/bise-d-i-khan/" data-filter-text="BISE D.I. Khan BISE D.I. Khan">
-              <span class="link-card-title">BISE D.I. Khan</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/pk/bise-khuzdar/" data-filter-text="BISE Khuzdar BISE Khuzdar">
-              <span class="link-card-title">BISE Khuzdar</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
-            </a><a class="link-card" href="/curriculum/pk/bise-turbat/" data-filter-text="BISE Turbat BISE Turbat">
-              <span class="link-card-title">BISE Turbat</span>
-              <span class="link-card-meta">1 courses · 1 stage</span>
+              <span class="link-card-meta">Gilgit-Baltistan Education Boards</span>
+            </a><a class="link-card" href="/curriculum/pk/kp/" data-filter-text="Khyber Pakhtunkhwa Khyber Pakhtunkhwa BISEs">
+              <span class="link-card-title">Khyber Pakhtunkhwa</span>
+              <span class="link-card-meta">Khyber Pakhtunkhwa BISEs</span>
+            </a><a class="link-card" href="/curriculum/pk/directorate-of-curriculum-an/" data-filter-text="Khyber Pakhtunkhwa · DCTE Directorate of Curriculum and Teacher Education (DCTE), KP">
+              <span class="link-card-title">Khyber Pakhtunkhwa · DCTE</span>
+              <span class="link-card-meta">Directorate of Curriculum and Teacher Education (DCTE), KP</span>
+            </a><a class="link-card" href="/curriculum/pk/bise-d-i-khan/" data-filter-text="Khyber Pakhtunkhwa · BISE D.I. Khan BISE D.I. Khan">
+              <span class="link-card-title">Khyber Pakhtunkhwa · BISE D.I. Khan</span>
+              <span class="link-card-meta">BISE D.I. Khan</span>
+            </a><a class="link-card" href="/curriculum/pk/punjab/" data-filter-text="Punjab Punjab Education &amp; BISEs (PECTAA)">
+              <span class="link-card-title">Punjab</span>
+              <span class="link-card-meta">Punjab Education &amp; BISEs (PECTAA)</span>
+            </a><a class="link-card" href="/curriculum/pk/bise-dg-khan/" data-filter-text="Punjab · BISE DG Khan BISE DG Khan">
+              <span class="link-card-title">Punjab · BISE DG Khan</span>
+              <span class="link-card-meta">BISE DG Khan</span>
+            </a><a class="link-card" href="/curriculum/pk/sindh/" data-filter-text="Sindh Sindh Curriculum &amp; Boards (DCAR)">
+              <span class="link-card-title">Sindh</span>
+              <span class="link-card-meta">Sindh Curriculum &amp; Boards (DCAR)</span>
+            </a><a class="link-card" href="/curriculum/pk/bise-shaheed-benazirabad/" data-filter-text="Sindh · BISE Shaheed Benazirabad BISE Shaheed Benazirabad">
+              <span class="link-card-title">Sindh · BISE Shaheed Benazirabad</span>
+              <span class="link-card-meta">BISE Shaheed Benazirabad</span>
             </a>
+        </div>
+      </div><div class="hub-auth-group">
+        <p class="hub-group-label">Other boards</p>
+        <div class="card-grid">
+          <a class="link-card" href="/curriculum/pk/aku-eb/" data-filter-text="Aga Khan University Examination Board Aga Khan University Examination Board (AKU-EB)">
+              <span class="link-card-title">Aga Khan University Examination Board</span>
+              <span class="link-card-meta">Aga Khan University Examination Board (AKU-EB)</span>
+            </a><a class="link-card" href="/curriculum/pk/cambridge/" data-filter-text="Cambridge International Cambridge International Education">
+              <span class="link-card-title">Cambridge International</span>
+              <span class="link-card-meta">Cambridge International Education</span>
+            </a><a class="link-card" href="/curriculum/pk/zueb/" data-filter-text="Ziauddin University Examination Board Ziauddin University Examination Board">
+              <span class="link-card-title">Ziauddin University Examination Board</span>
+              <span class="link-card-meta">Ziauddin University Examination Board</span>
+            </a>
+        </div>
       </div>
     </div>
   </section>
@@ -152,7 +165,7 @@
     <span style="font-size:0.88rem;color:rgba(255,255,255,0.72)">Learning is a game. © 2026 Boule</span>
   </div>
 </footer>
-<script src="/assets/curriculum-nav.js" defer></script>
+<script src="/assets/curriculum-nav.js?v=2" defer></script>
 <script src="/assets/course.js" defer></script>
 </body>
 </html>
