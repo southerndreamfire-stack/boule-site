@@ -553,6 +553,7 @@
 
   function syncCountryAcrossPage(code) {
     if (audTabLearner) audTabLearner.textContent = code === 'uk' ? 'Pupils' : 'Students';
+    renderStudentDashboard(code);
     renderParentDashboard(code);
     renderCountryMarquee(code);
 
@@ -794,35 +795,168 @@
     });
   });
 
-  const GROWTH_STAGES = {
-    egg: { pct: 24, offset: 229, title: 'Stage 1 · Forest Egg', sub: 'Complete your first 3 objectives to hatch', scale: '0.78' },
-    sprout: { pct: 54, offset: 138, title: 'Stage 2 · Fern Hatchling', sub: 'Unlocks guided hints & practice arena', scale: '0.9' },
-    companion: { pct: 78, offset: 66, title: 'Stage 3 · Fern Companion', sub: 'Unlocks adaptive hints & cottage decor', scale: '1' }
+  /* ==================== 5a. STUDENT WORKSPACE UI BLUEPRINT ==================== */
+  const SDASH_COURSES = {
+    bio: {
+      titles: { au: 'Year 7 Biology · NSW', uk: 'Year 10 GCSE Biology · AQA', in: 'Class 10 Science · CBSE', pk: 'Grade 10 Biology · FBISE' },
+      comp: 'fern', compLabel: 'Fern · Lv. 7', xp: 1420,
+      questTitle: 'LO 4 · Cell Respiration',
+      questStep: 'Task 4: Compare aerobic & anaerobic energy yield',
+      checkTitle: 'LO 4 Checkpoint Quiz', checkScore: 92,
+      readiness: 84,
+      hints: {
+        quest: '“Track where oxygen enters: aerobic respiration releases far more ATP in mitochondria.”',
+        checkpoint: '“92% on LO 4! You nailed respiration equations — LO 5 is unlocked.”',
+        boss: '“84% ready for the 45-minute Boss Battle. One quick LO 5 pass locks it in.”'
+      }
+    },
+    maths: {
+      titles: { au: 'Year 7 Maths · NSW', uk: 'Year 10 GCSE Maths · AQA', in: 'Class 10 Maths · CBSE', pk: 'Grade 10 Maths · FBISE' },
+      comp: 'ember', compLabel: 'Ember · Lv. 8', xp: 1680,
+      questTitle: 'LO 4 · Linear Equations',
+      questStep: 'Task 4: Solve two-step equations with brackets',
+      checkTitle: 'LO 4 Checkpoint Quiz', checkScore: 95,
+      readiness: 88,
+      hints: {
+        quest: '“Keep both sides balanced — clear the constant before dividing by the coefficient.”',
+        checkpoint: '“95% mastery! Clean working on every step — LO 5 is open.”',
+        boss: '“88% ready. Timed Boss Battle builds exam-day pacing with zero guesswork.”'
+      }
+    },
+    eng: {
+      titles: { au: 'Year 7 English · NSW', uk: 'Year 10 GCSE English · AQA', in: 'Class 10 English · CBSE', pk: 'Grade 10 English · FBISE' },
+      comp: 'luna', compLabel: 'Luna · Lv. 6', xp: 1290,
+      questTitle: 'LO 4 · Persuasive Structure',
+      questStep: 'Task 4: Pair evidence with a clear analytical claim',
+      checkTitle: 'LO 4 Checkpoint Quiz', checkScore: 89,
+      readiness: 81,
+      hints: {
+        quest: '“Lead with your claim, then weave in one short quote to prove why it works.”',
+        checkpoint: '“89% on LO 4! Strong paragraph flow — LO 5 is ready when you are.”',
+        boss: '“81% ready for the timed essay Boss Battle. Focus on tight topic sentences.”'
+      }
+    }
   };
-  document.querySelectorAll('.growth-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      const st = GROWTH_STAGES[pill.getAttribute('data-growth')];
-      if (!st) return;
-      document.querySelectorAll('.growth-pill').forEach(p => p.classList.toggle('is-active', p === pill));
-      const arc = document.getElementById('learner-ring-arc');
-      const pct = document.getElementById('learner-ring-pct');
-      const title = document.getElementById('growth-title');
-      const sub = document.getElementById('growth-sub');
-      const sprite = document.getElementById('growth-sprite');
-      if (arc) arc.setAttribute('stroke-dashoffset', String(st.offset));
-      if (pct) pct.textContent = st.pct + '%';
-      if (title) title.textContent = st.title;
-      if (sub) sub.textContent = st.sub;
-      if (sprite) sprite.style.transform = 'scale(' + st.scale + ')';
-    });
-  });
+  const SDASH_VIEWS = ['quest', 'checkpoint', 'boss'];
+  const SDASH_RING = 276.46;
+  let sdashCountry = selectedCountry || 'au';
+  let sdashCourse = 'bio';
+  let sdashView = 'quest';
+  let sdashManual = false;
+  let sdashTaskDone = 3;
+  let sdashBossMode = 'timed';
+  const sdashReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('.safety-toggle').forEach(btn => {
+  function renderStudentDashboard(code) {
+    if (code) sdashCountry = code;
+    if (!document.getElementById('student-dashboard')) return;
+    const cfg = SDASH_COURSES[sdashCourse] || SDASH_COURSES.bio;
+
+    const titleEl = document.getElementById('sdash-course-title');
+    if (titleEl) titleEl.textContent = cfg.titles[sdashCountry] || cfg.titles.au;
+
+    const compImg = document.getElementById('sdash-comp-img');
+    const dockAv = document.getElementById('sdash-dock-avatar');
+    const compLbl = document.getElementById('sdash-comp-label');
+    const xpEl = document.getElementById('sdash-xp-badge');
+    const src = '/assets/img/companion-' + cfg.comp + '-16bit.webp';
+    if (compImg) compImg.src = src;
+    if (dockAv) dockAv.src = src;
+    if (compLbl) compLbl.textContent = cfg.compLabel;
+    if (xpEl) xpEl.textContent = (cfg.xp + (sdashTaskDone === 4 ? 40 : 0)).toLocaleString() + ' XP';
+
+    document.querySelectorAll('.sdash-cpill').forEach(b => {
+      const a = b.getAttribute('data-scourse') === sdashCourse;
+      b.classList.toggle('is-active', a);
+      b.setAttribute('aria-selected', String(a));
+    });
+    document.querySelectorAll('.sdash-mtab').forEach(b => {
+      const a = b.getAttribute('data-sview') === sdashView;
+      b.classList.toggle('is-active', a);
+      b.setAttribute('aria-selected', String(a));
+    });
+    document.querySelectorAll('.sdash-view').forEach(v => {
+      v.classList.toggle('is-active', v.id === 'sdash-view-' + sdashView);
+    });
+
+    const qTitle = document.getElementById('sdash-quest-title');
+    const qTasks = document.getElementById('sdash-quest-tasks');
+    const qFill = document.getElementById('sdash-quest-fill');
+    const qStep = document.getElementById('sdash-quest-step');
+    if (qTitle) qTitle.textContent = cfg.questTitle;
+    if (qTasks) qTasks.textContent = sdashTaskDone + ' of 4 tasks';
+    if (qFill) qFill.style.width = (sdashTaskDone * 25) + '%';
+    if (qStep) qStep.textContent = sdashTaskDone === 4 ? 'Quest complete · Ready for LO 4 Checkpoint' : cfg.questStep;
+
+    const cTitle = document.getElementById('sdash-check-title');
+    const cArc = document.getElementById('sdash-check-arc');
+    const cPct = document.getElementById('sdash-check-pct');
+    if (cTitle) cTitle.textContent = cfg.checkTitle;
+    if (cArc) cArc.setAttribute('stroke-dashoffset', String(SDASH_RING * (1 - cfg.checkScore / 100)));
+    if (cPct) cPct.textContent = cfg.checkScore + '%';
+
+    const bFill = document.getElementById('sdash-boss-fill');
+    const bPct = document.getElementById('sdash-boss-pct');
+    const bNote = document.getElementById('sdash-boss-note');
+    const bPill = document.getElementById('sdash-boss-mode-pill');
+    if (bFill) bFill.style.width = cfg.readiness + '%';
+    if (bPct) bPct.textContent = cfg.readiness + '%';
+    if (bNote) bNote.textContent = sdashBossMode === 'timed' ? 'Full past-paper timing · Unlocks after LO5' : 'Step-by-step practice with AI hints enabled';
+    if (bPill) bPill.textContent = sdashBossMode === 'timed' ? '45:00 Timer' : 'Untimed Mode';
+
+    const dockMsg = document.getElementById('sdash-dock-msg');
+    const dockTag = document.getElementById('sdash-dock-tag');
+    if (dockMsg) dockMsg.textContent = cfg.hints[sdashView] || cfg.hints.quest;
+    if (dockTag) dockTag.textContent = sdashView === 'boss' ? 'Exam coach' : (sdashView === 'checkpoint' ? 'Mastery check' : 'Live hint');
+  }
+
+  document.querySelectorAll('.sdash-cpill').forEach(btn => {
     btn.addEventListener('click', () => {
-      btn.classList.add('is-pulse');
-      setTimeout(() => btn.classList.remove('is-pulse'), 350);
+      sdashCourse = btn.getAttribute('data-scourse') || 'bio';
+      sdashTaskDone = 3;
+      sdashManual = true;
+      renderStudentDashboard();
     });
   });
+  document.querySelectorAll('.sdash-mtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sdashView = btn.getAttribute('data-sview') || 'quest';
+      sdashManual = true;
+      renderStudentDashboard();
+    });
+  });
+  document.querySelectorAll('.sdash-btog').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sdashBossMode = btn.getAttribute('data-bmode') || 'timed';
+      sdashManual = true;
+      document.querySelectorAll('.sdash-btog').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderStudentDashboard();
+    });
+  });
+  const sdashContinue = document.getElementById('sdash-continue-btn');
+  if (sdashContinue) {
+    sdashContinue.addEventListener('click', () => {
+      sdashManual = true;
+      if (sdashTaskDone < 4) {
+        sdashTaskDone = 4;
+        renderStudentDashboard();
+      } else {
+        sdashView = 'checkpoint';
+        renderStudentDashboard();
+      }
+    });
+  }
+  if (!sdashReduce) {
+    setInterval(() => {
+      if (sdashManual) return;
+      const panel = document.getElementById('aud-panel-learner');
+      if (panel && !panel.classList.contains('is-active')) return;
+      const idx = (SDASH_VIEWS.indexOf(sdashView) + 1) % SDASH_VIEWS.length;
+      sdashView = SDASH_VIEWS[idx];
+      renderStudentDashboard();
+    }, 4500);
+  }
+  renderStudentDashboard(selectedCountry || 'au');
 
   /* ==================== 5b. MULTI-CHILD PARENT DASHBOARD ==================== */
   const PDASH_SYLLABUS = {
@@ -1018,17 +1152,11 @@
 
   renderParentDashboard(selectedCountry || 'au', false);
 
-  /* ==================== 6. AI COMPANION STUDIO (REAL FITTED 16-BIT GEAR) ==================== */
+  /* ==================== 6. LIVING 16-BIT AI COMPANION STUDIO & INTERACTIVE TUTOR ==================== */
   let loopComp = 'fern';
   let loopEvo = 'companion';
-  let loopGear = 'base';
+  const compReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  ['fern', 'ember', 'luna'].forEach(n => {
-    const im = new Image();
-    im.src = '/assets/img/companion-' + n + '-16bit-equipped.webp';
-  });
-
-  const GEAR_LABELS = { fern: '★ Star Crown', ember: 'Explorer Gear', luna: 'Scholar Gear' };
   const LOOP_QUOTES = {
     fern: {
       egg: '“Warming up! Complete 3 syllabus quests to hatch Fern.”',
@@ -1047,37 +1175,119 @@
     }
   };
 
-  function playLoopSparkle() {
-    const burst = document.getElementById('loop-sparkle-burst');
-    if (!burst) return;
-    burst.classList.remove('is-bursting');
-    void burst.offsetWidth;
-    burst.classList.add('is-bursting');
+  // Real 60fps <canvas> ambient particles + golden level-up ring & pixel-sparkle bursts
+  const compCanvas = document.getElementById('comp-stage-canvas');
+  const compCtx = compCanvas ? compCanvas.getContext('2d') : null;
+  const compAmbients = Array.from({ length: 22 }, (_, i) => ({
+    x: (i * 47) % 520,
+    y: (i * 31) % 270,
+    vy: -0.25 - (i % 4) * 0.12,
+    vx: ((i % 3) - 1) * 0.15,
+    size: (i % 3 === 0) ? 4 : 3,
+    phase: i * 0.7
+  }));
+  const compBursts = [];
+  const compRings = [];
+
+  function fireCompanionBurst(gold) {
+    if (!compCanvas || compReduce) return;
+    const cx = compCanvas.width / 2;
+    const cy = compCanvas.height * 0.44;
+    compRings.push({ x: cx, y: cy, r: 16, maxR: 118, alpha: 0.95, color: gold ? '#F4C76B' : '#D9F5BB' });
+    const palette = ['#F4C76B', '#D9F5BB', '#FFFFFF', '#70E088'];
+    for (let i = 0; i < 28; i++) {
+      const a = (Math.PI * 2 * i) / 28 + (Math.random() * 0.25);
+      const sp = 1.6 + Math.random() * 3.4;
+      compBursts.push({
+        x: cx, y: cy,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 0.8,
+        size: (i % 2 === 0) ? 5 : 4,
+        life: 1,
+        color: palette[i % palette.length]
+      });
+    }
   }
+
+  function tickCompCanvas(ts) {
+    if (!compCtx || !compCanvas) return;
+    const w = compCanvas.width;
+    const h = compCanvas.height;
+    compCtx.clearRect(0, 0, w, h);
+
+    // Subtle sunlit pixel glow behind actor
+    const pulse = 0.14 + Math.sin(ts * 0.0022) * 0.05;
+    compCtx.fillStyle = 'rgba(217, 245, 187, ' + pulse.toFixed(3) + ')';
+    compCtx.beginPath();
+    compCtx.arc(w / 2, h * 0.44, 68, 0, Math.PI * 2);
+    compCtx.fill();
+
+    // Ambient floating firefly/leaf pixels
+    compAmbients.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      const a = 0.35 + 0.45 * Math.abs(Math.sin(ts * 0.0025 + p.phase));
+      compCtx.fillStyle = p.size === 4 ? 'rgba(244, 199, 107, ' + a.toFixed(2) + ')' : 'rgba(217, 245, 187, ' + a.toFixed(2) + ')';
+      compCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+    });
+
+    // Expanding level-up rings
+    for (let i = compRings.length - 1; i >= 0; i--) {
+      const r = compRings[i];
+      r.r += 3.2;
+      r.alpha -= 0.032;
+      if (r.alpha <= 0) { compRings.splice(i, 1); continue; }
+      compCtx.strokeStyle = r.color;
+      compCtx.globalAlpha = r.alpha;
+      compCtx.lineWidth = 3;
+      compCtx.beginPath();
+      compCtx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      compCtx.stroke();
+      compCtx.globalAlpha = 1;
+    }
+
+    // Pixel sparkle burst particles
+    for (let i = compBursts.length - 1; i >= 0; i--) {
+      const b = compBursts[i];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.06;
+      b.life -= 0.025;
+      if (b.life <= 0) { compBursts.splice(i, 1); continue; }
+      compCtx.globalAlpha = b.life;
+      compCtx.fillStyle = b.color;
+      compCtx.fillRect(Math.round(b.x), Math.round(b.y), b.size, b.size);
+      compCtx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(tickCompCanvas);
+  }
+  if (compCtx && !compReduce) requestAnimationFrame(tickCompCanvas);
 
   function updateCompanionLoop() {
     const eggSvg = document.getElementById('loop-egg-svg');
     const spriteWrap = document.getElementById('loop-sprite-wrap');
     const spriteImg = document.getElementById('loop-sprite-img');
-    const gearBtn = document.getElementById('loop-gear-btn');
+    const powersRow = document.getElementById('comp-powers-row');
     const quotePill = document.getElementById('loop-quote-pill');
     const lvlBadge = document.getElementById('loop-level-badge');
 
     const isEgg = loopEvo === 'egg';
-    const suffix = (!isEgg && loopGear === 'equipped') ? '-16bit-equipped.webp' : '-16bit.webp';
-    const src = '/assets/img/companion-' + loopComp + suffix;
     if (spriteImg) {
-      spriteImg.src = src;
+      spriteImg.src = '/assets/img/companion-' + loopComp + '-16bit.webp';
       spriteImg.classList.toggle('is-hatchling', loopEvo === 'hatchling');
     }
-    if (gearBtn) gearBtn.textContent = GEAR_LABELS[loopComp] || 'Equipped';
     if (eggSvg) eggSvg.hidden = !isEgg;
     if (spriteWrap) spriteWrap.hidden = isEgg;
+    if (powersRow) powersRow.hidden = loopEvo !== 'companion';
     if (quotePill && LOOP_QUOTES[loopComp]) quotePill.textContent = LOOP_QUOTES[loopComp][loopEvo];
     if (lvlBadge) {
-      lvlBadge.textContent = isEgg ? 'Lv. 1 · Hatching' : (loopEvo === 'hatchling' ? 'Lv. 3 · Evolving' : (loopGear === 'equipped' ? 'Lv. 9 · Gear Unlocked' : 'Lv. 7 · AI Tutor'));
+      lvlBadge.textContent = isEgg ? 'Lv. 1 · Hatching' : (loopEvo === 'hatchling' ? 'Lv. 3 · Evolving' : 'Lv. 7 · AI Tutor');
     }
-    if (typeof updateAiChat === 'function') updateAiChat();
+    updateAiChat(false);
   }
 
   document.querySelectorAll('[data-loop-comp]').forEach(btn => {
@@ -1088,7 +1298,7 @@
         b.classList.toggle('is-active', a);
         b.setAttribute('aria-selected', String(a));
       });
-      playLoopSparkle();
+      fireCompanionBurst(false);
       updateCompanionLoop();
     });
   });
@@ -1097,69 +1307,137 @@
     btn.addEventListener('click', () => {
       loopEvo = btn.getAttribute('data-evo') || 'companion';
       document.querySelectorAll('[data-evo]').forEach(b => b.classList.toggle('is-active', b === btn));
-      playLoopSparkle();
+      fireCompanionBurst(true);
       updateCompanionLoop();
     });
   });
 
-  document.querySelectorAll('[data-gear]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      loopGear = btn.getAttribute('data-gear') || 'base';
-      document.querySelectorAll('[data-gear]').forEach(b => b.classList.toggle('is-active', b === btn));
-      if (loopEvo === 'egg' && loopGear === 'equipped') {
-        loopEvo = 'companion';
-        document.querySelectorAll('[data-evo]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-evo') === 'companion'));
-      }
-      playLoopSparkle();
-      updateCompanionLoop();
-    });
-  });
-
-  // Interactive "Ask your AI Companion" Live Hint Preview
+  // Multi-Step Interactive "AI Tutor in Action" Walkthrough
   let activeAiPrompt = 'maths';
+  let aiTypingTimer = null;
   const AI_PERSONAS = {
     fern: 'Fern · Curious AI Guide',
-    ember: 'Ember · Bold AI Coach',
-    luna: 'Luna · Calm AI Strategist'
+    ember: 'Ember · Bold Challenge Coach',
+    luna: 'Luna · Calm Analytical Guide'
   };
-  const AI_HINTS = {
+  const AI_WALKTHROUGHS = {
     maths: {
       q: "I'm stuck on 2x + 3 = 11",
-      fern: "Let's keep both sides balanced! First subtract 3 from each side — what does 2x equal now?",
-      ember: "Knock off the +3 from both sides first! Now you've got 2x = 8. What's half of 8?",
-      luna: "Isolate the x-term step by step: 11 − 3 leaves 8, then divide cleanly by 2."
+      hint: 'Subtract 3 from both sides first. What does 2x equal now?',
+      options: ['2x = 8', '2x = 14'],
+      correct: 0,
+      win: 'Spot on! Now divide both sides by 2 — x = 4.',
+      nudge: 'Close! Adding 3 gives 14 — try subtracting 3 from 11 instead.',
+      memIdle: 'Companion memory: Linear equations in progress · Try a step above',
+      memWin: 'Remembered: Two-step equations mastered · Next: Inequalities'
     },
     bio: {
-      q: "Why do plants need chloroplasts?",
-      fern: "Chloroplasts hold green chlorophyll that traps sunlight to turn CO₂ and water into glucose!",
-      ember: "Think of chloroplasts as tiny solar kitchens — sunlight goes in, glucose energy comes out!",
-      luna: "Inside each chloroplast, chlorophyll absorbs light energy to drive photosynthesis."
+      q: 'Where does photosynthesis happen in a plant cell?',
+      hint: 'Look for the green organelle packed with chlorophyll to catch sunlight.',
+      options: ['Chloroplast', 'Vacuole'],
+      correct: 0,
+      win: 'Exactly right! Chloroplasts turn sunlight, water, and CO₂ into glucose.',
+      nudge: 'Good guess — the vacuole stores water. Which organelle holds green chlorophyll?',
+      memIdle: 'Companion memory: Plant cell organelles · Try a step above',
+      memWin: 'Remembered: Photosynthesis organelle mastered · Next: Cell respiration'
     },
     physics: {
-      q: "How does V = I × R work?",
-      fern: "Voltage pushes current through resistance. To find current I, just divide voltage by resistance!",
-      ember: "Cover I in the triangle: I = V ÷ R. With 12 V and 4 Ω, what's 12 ÷ 4?",
-      luna: "Keep units aligned: volts divided by ohms gives current in amps (12 ÷ 4 = 3 A)."
+      q: 'How do I find current I if V = 12 V and R = 4 Ω?',
+      hint: 'Rearrange V = I × R to isolate I. Which step gives the current?',
+      options: ['I = 12 ÷ 4 = 3 A', 'I = 12 × 4 = 48 A'],
+      correct: 0,
+      win: 'Spot on! Dividing voltage by resistance gives I = 3 A.',
+      nudge: 'Almost — since V = I × R, divide both sides by R instead of multiplying.',
+      memIdle: 'Companion memory: Ohm’s Law circuits · Try a step above',
+      memWin: 'Remembered: Ohm’s Law mastered · Next: Series & parallel circuits'
     }
   };
 
-  function updateAiChat() {
+  function updateAiChat(animateTyping) {
+    const w = AI_WALKTHROUGHS[activeAiPrompt] || AI_WALKTHROUGHS.maths;
     const uEl = document.getElementById('ai-chat-user');
     const rEl = document.getElementById('ai-chat-reply');
-    const avEl = document.getElementById('ai-chat-avatar');
+    const typingEl = document.getElementById('ai-typing');
+    const ansRow = document.getElementById('ai-answer-row');
+    const fRow = document.getElementById('ai-followup-row');
+    const memEl = document.getElementById('ai-memory-text');
+    const av1 = document.getElementById('ai-chat-avatar');
+    const av2 = document.getElementById('ai-chat-avatar-2');
     const pEl = document.getElementById('ai-coach-persona');
-    const h = AI_HINTS[activeAiPrompt] || AI_HINTS.maths;
-    if (uEl) uEl.textContent = h.q;
-    if (rEl) rEl.textContent = h[loopComp] || h.fern;
-    if (avEl) avEl.src = '/assets/img/companion-' + loopComp + '-16bit.webp';
+
+    const src = '/assets/img/companion-' + loopComp + '-16bit.webp';
+    if (av1) av1.src = src;
+    if (av2) av2.src = src;
     if (pEl) pEl.textContent = AI_PERSONAS[loopComp] || AI_PERSONAS.fern;
+    if (uEl) uEl.textContent = w.q;
+    if (fRow) fRow.hidden = true;
+    if (memEl) memEl.textContent = w.memIdle;
+
+    if (ansRow) {
+      ansRow.innerHTML = '';
+      w.options.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ai-ans-btn';
+        b.textContent = opt;
+        b.addEventListener('click', () => handleAiAnswer(idx, b));
+        ansRow.appendChild(b);
+      });
+    }
+
+    if (aiTypingTimer) clearTimeout(aiTypingTimer);
+    if (animateTyping && !compReduce && typingEl && rEl && ansRow) {
+      typingEl.hidden = false;
+      rEl.hidden = true;
+      ansRow.hidden = true;
+      aiTypingTimer = setTimeout(() => {
+        typingEl.hidden = true;
+        rEl.hidden = false;
+        rEl.textContent = w.hint;
+        ansRow.hidden = false;
+      }, 360);
+    } else {
+      if (typingEl) typingEl.hidden = true;
+      if (rEl) { rEl.hidden = false; rEl.textContent = w.hint; }
+      if (ansRow) ansRow.hidden = false;
+    }
+  }
+
+  function handleAiAnswer(idx, btn) {
+    const w = AI_WALKTHROUGHS[activeAiPrompt] || AI_WALKTHROUGHS.maths;
+    const fRow = document.getElementById('ai-followup-row');
+    const fText = document.getElementById('ai-followup-text');
+    const memEl = document.getElementById('ai-memory-text');
+    document.querySelectorAll('#ai-answer-row .ai-ans-btn').forEach(b => b.classList.remove('is-correct', 'is-nudge'));
+
+    if (idx === w.correct) {
+      btn.classList.add('is-correct');
+      if (fRow) fRow.hidden = false;
+      if (fText) {
+        fText.textContent = w.win;
+        fText.className = 'ai-msg-text ai-followup-text is-ok';
+      }
+      if (memEl) memEl.textContent = w.memWin;
+      fireCompanionBurst(true);
+    } else {
+      btn.classList.add('is-nudge');
+      if (fRow) fRow.hidden = false;
+      if (fText) {
+        fText.textContent = w.nudge;
+        fText.className = 'ai-msg-text ai-followup-text is-try';
+      }
+    }
   }
 
   document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeAiPrompt = btn.getAttribute('data-ai-prompt') || 'maths';
-      document.querySelectorAll('[data-ai-prompt]').forEach(b => b.classList.toggle('is-active', b === btn));
-      updateAiChat();
+      document.querySelectorAll('[data-ai-prompt]').forEach(b => {
+        const a = b === btn;
+        b.classList.toggle('is-active', a);
+        b.setAttribute('aria-selected', String(a));
+      });
+      updateAiChat(true);
     });
   });
 
@@ -1176,7 +1454,7 @@
   const WAITLIST_ENDPOINT = 'https://boule.apps.grok.bot/api/waitlist';
 
   document.querySelectorAll('[data-waitlist-form]').forEach(form => {
-    let selectedRole = 'Student';
+    let selectedRole = 'waitlist';
     form.querySelectorAll('.role-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         selectedRole = pill.getAttribute('data-role') || 'Student';

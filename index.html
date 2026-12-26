@@ -103,14 +103,9 @@
                 <option value="Other">Other region</option>
               </select>
             </div>
-            <div class="waitlist-footer-row">
-              <div class="role-pills" role="group" aria-label="Optional role">
-                <button type="button" class="role-pill is-active" data-role="Student">Student</button>
-                <button type="button" class="role-pill" data-role="Parent">Parent</button>
-              </div>
+            <div class="waitlist-footer-row waitlist-footer-clean">
               <button type="submit" class="btn btn-primary">Join waitlist</button>
             </div>
-            <p class="waitlist-note">Early access opens by region.</p>
             <div class="waitlist-status" aria-live="polite"></div>
           </form>
         </div>
@@ -478,49 +473,149 @@
             <button type="button" class="audience-tab" data-aud="parents" role="tab" aria-selected="false">Parents</button>
           </div>
 
-          <!-- PANEL A: STUDENTS / PUPILS -->
+          <!-- PANEL A: STUDENTS / PUPILS (REAL-APP WORKSPACE BLUEPRINT) -->
           <div class="audience-panel is-active" id="aud-panel-learner">
-            <div class="aud-visual-card">
-              <div class="aud-card-top">
-                <span class="aud-chip">Live Quest Mastery</span>
-                <div class="stage-toggle-pills" role="group" aria-label="Companion growth stage">
-                  <button type="button" class="growth-pill" data-growth="egg">Egg</button>
-                  <button type="button" class="growth-pill" data-growth="sprout">Sprout</button>
-                  <button type="button" class="growth-pill is-active" data-growth="companion">Companion</button>
+            <div class="sdash" id="student-dashboard">
+              <!-- Modular Course Switcher Header -->
+              <div class="sdash-head">
+                <div class="sdash-course-meta">
+                  <strong id="sdash-course-title">Year 7 Biology · NSW</strong>
+                  <div class="sdash-course-pills" role="tablist" aria-label="Switch course">
+                    <button type="button" class="sdash-cpill is-active" data-scourse="bio" role="tab" aria-selected="true">Biology</button>
+                    <button type="button" class="sdash-cpill" data-scourse="maths" role="tab" aria-selected="false">Maths</button>
+                    <button type="button" class="sdash-cpill" data-scourse="eng" role="tab" aria-selected="false">English</button>
+                  </div>
+                </div>
+                <div class="sdash-status-pills">
+                  <div class="sdash-comp-badge">
+                    <img src="/assets/img/companion-fern-16bit.webp" alt="" class="pixel-art" width="26" height="26" id="sdash-comp-img" />
+                    <span id="sdash-comp-label">Fern · Lv. 7</span>
+                  </div>
+                  <div class="sdash-xp-badge" id="sdash-xp-badge">1,420 XP</div>
                 </div>
               </div>
-              <div class="learner-visual-grid">
-                <div class="mastery-ring-wrap">
-                  <svg viewBox="0 0 120 120" class="mastery-ring-svg">
-                    <circle cx="60" cy="60" r="48" fill="none" stroke="#E6E9E4" stroke-width="10"/>
-                    <circle cx="60" cy="60" r="48" fill="none" stroke="#20644F" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="66" id="learner-ring-arc" transform="rotate(-90 60 60)"/>
-                    <text x="60" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="#123E35" id="learner-ring-pct">78%</text>
-                    <text x="60" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#465E5A">Mastered</text>
-                  </svg>
+
+              <!-- Sequential Course Progression Track: LO1 -> LO5 -> Boss Battle -->
+              <div class="sdash-map-card">
+                <div class="sdash-block-head">
+                  <strong>Course progression</strong>
+                  <span id="sdash-map-meta">LO 4 in progress</span>
                 </div>
-                <div class="growth-preview" id="growth-preview">
-                  <div class="growth-sprite-wrap">
-                    <img src="/assets/img/companion-fern-16bit.webp" alt="Companion stage" class="growth-sprite" id="growth-sprite" width="96" height="96" />
+                <ol class="sdash-track" id="sdash-track" aria-label="Learning objective progression">
+                  <li class="sdash-node is-cleared">
+                    <span class="sdash-dot">✓</span>
+                    <span class="sdash-nlabel">LO1</span>
+                  </li>
+                  <li class="sdash-node is-cleared">
+                    <span class="sdash-dot">✓</span>
+                    <span class="sdash-nlabel">LO2</span>
+                  </li>
+                  <li class="sdash-node is-cleared">
+                    <span class="sdash-dot">✓</span>
+                    <span class="sdash-nlabel">LO3</span>
+                  </li>
+                  <li class="sdash-node is-active" id="sdash-node-lo4">
+                    <span class="sdash-dot">LO4</span>
+                    <span class="sdash-nlabel">Active</span>
+                  </li>
+                  <li class="sdash-node" id="sdash-node-lo5">
+                    <span class="sdash-dot">LO5</span>
+                    <span class="sdash-nlabel">Next</span>
+                  </li>
+                  <li class="sdash-node sdash-node-boss" id="sdash-node-boss">
+                    <span class="sdash-dot">★</span>
+                    <span class="sdash-nlabel">Boss Battle</span>
+                    <span class="sdash-nsub">Timed · After LO5</span>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Interactive 3-State Live Workspace + AI Companion Dock -->
+              <div class="sdash-workspace">
+                <div class="sdash-stage-card">
+                  <div class="sdash-mode-tabs" role="tablist" aria-label="Student workspace state">
+                    <button type="button" class="sdash-mtab is-active" data-sview="quest" role="tab" aria-selected="true">Active Quest</button>
+                    <button type="button" class="sdash-mtab" data-sview="checkpoint" role="tab" aria-selected="false">LO Checkpoint</button>
+                    <button type="button" class="sdash-mtab" data-sview="boss" role="tab" aria-selected="false">Boss Battle</button>
                   </div>
-                  <div class="growth-meta">
-                    <strong id="growth-title">Stage 3 · Fern Companion</strong>
-                    <span id="growth-sub">Unlocks adaptive hints &amp; new biomes</span>
+
+                  <!-- State 1: Active Quest -->
+                  <div class="sdash-view is-active" id="sdash-view-quest">
+                    <div class="sdash-view-top">
+                      <strong id="sdash-quest-title">LO 4 · Cell Respiration</strong>
+                      <span class="sdash-pill-mint" id="sdash-quest-tasks">3 of 4 tasks</span>
+                    </div>
+                    <div class="sdash-prog-track"><div class="sdash-prog-fill" id="sdash-quest-fill" style="width:75%"></div></div>
+                    <div class="sdash-quest-foot">
+                      <span class="sdash-quest-step" id="sdash-quest-step">Task 4: Compare aerobic &amp; anaerobic energy yield</span>
+                      <button type="button" class="btn btn-primary btn-sm" id="sdash-continue-btn">Continue quest →</button>
+                    </div>
                   </div>
+
+                  <!-- State 2: LO Checkpoint -->
+                  <div class="sdash-view" id="sdash-view-checkpoint">
+                    <div class="sdash-check-grid">
+                      <svg viewBox="0 0 112 112" class="sdash-score-ring" aria-hidden="true">
+                        <circle cx="56" cy="56" r="44" fill="none" stroke="#E3EAE5" stroke-width="9"/>
+                        <circle cx="56" cy="56" r="44" fill="none" stroke="#20644F" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="22.1" id="sdash-check-arc" transform="rotate(-90 56 56)"/>
+                        <text x="56" y="54" text-anchor="middle" font-size="21" font-weight="800" fill="#123E35" id="sdash-check-pct">92%</text>
+                        <text x="56" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#465E5A">Score</text>
+                      </svg>
+                      <div class="sdash-check-meta">
+                        <strong id="sdash-check-title">LO 4 Checkpoint Quiz</strong>
+                        <span class="sdash-pill-mint" id="sdash-check-unlock">✓ LO 5 Unlocked</span>
+                        <span class="sdash-check-sub">11 of 12 syllabus items mastered</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- State 3: Boss Battle -->
+                  <div class="sdash-view" id="sdash-view-boss">
+                    <div class="sdash-view-top">
+                      <strong>Final Exam Boss Battle</strong>
+                      <div class="sdash-boss-toggle" role="group" aria-label="Boss Battle mode">
+                        <button type="button" class="sdash-btog" data-bmode="practice">Untimed Practice</button>
+                        <button type="button" class="sdash-btog is-active" data-bmode="timed">Timed Exam · 45 min</button>
+                      </div>
+                    </div>
+                    <div class="sdash-readiness-row">
+                      <span>Exam readiness</span>
+                      <div class="sdash-prog-track"><div class="sdash-prog-fill" id="sdash-boss-fill" style="width:84%"></div></div>
+                      <strong id="sdash-boss-pct">84%</strong>
+                    </div>
+                    <div class="sdash-quest-foot">
+                      <span class="sdash-quest-step" id="sdash-boss-note">Full past-paper timing · Unlocks after LO5</span>
+                      <span class="sdash-pill-dark" id="sdash-boss-mode-pill">45:00 Timer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live AI Companion Dock -->
+                <div class="sdash-dock">
+                  <div class="sdash-dock-head">
+                    <img src="/assets/img/companion-fern-16bit.webp" alt="" class="pixel-art" width="46" height="46" id="sdash-dock-avatar" />
+                    <div>
+                      <strong>Fern · AI Guide</strong>
+                      <span id="sdash-dock-tag">Live hint</span>
+                    </div>
+                  </div>
+                  <p class="sdash-dock-msg" id="sdash-dock-msg">“Track where oxygen enters: aerobic respiration releases far more ATP in mitochondria.”</p>
                 </div>
               </div>
             </div>
-            <div class="aud-highlights">
+
+            <div class="aud-highlights aud-highlights-row">
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Real quests mapped to your syllabus</strong></div>
+                <div><strong>Official syllabus quests</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>AI companion that grows with you</strong></div>
+                <div><strong>Guided AI companion hints</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Calm progress at your own pace</strong></div>
+                <div><strong>Timed Boss Battle exam prep</strong></div>
               </div>
             </div>
           </div>
@@ -677,8 +772,8 @@
         </div>
 
         <div class="loop-grid reveal">
-          <!-- Left: Interactive Hatch -> Evolve -> Accessories Studio -->
-          <div class="loop-card">
+          <!-- Left: Living 16-Bit Evolution Stage with Real <canvas> Particle & Level-Up Burst -->
+          <div class="loop-card comp-studio-card">
             <div class="loop-card-head">
               <div class="comp-picker-pills" role="tablist" aria-label="Choose AI companion">
                 <button type="button" class="comp-pill is-active" data-loop-comp="fern" role="tab" aria-selected="true">Fern</button>
@@ -688,29 +783,39 @@
               <span class="loop-level-badge" id="loop-level-badge">Lv. 7 · AI Tutor</span>
             </div>
 
-            <div class="loop-stage" id="loop-stage">
-              <div class="loop-sparkle-burst" id="loop-sparkle-burst" aria-hidden="true"></div>
-              <svg viewBox="0 0 64 64" class="pixel-egg-svg" id="loop-egg-svg" hidden aria-label="16-bit companion egg">
-                <rect x="24" y="10" width="16" height="4" fill="#123E35"/>
-                <rect x="18" y="14" width="28" height="4" fill="#123E35"/>
-                <rect x="14" y="18" width="36" height="28" fill="#123E35"/>
-                <rect x="18" y="46" width="28" height="4" fill="#123E35"/>
-                <rect x="24" y="50" width="16" height="4" fill="#123E35"/>
-                <rect x="24" y="14" width="16" height="4" fill="#FFFFFF"/>
-                <rect x="18" y="18" width="28" height="28" fill="#FFFFFF"/>
-                <rect x="24" y="46" width="16" height="4" fill="#E6EDE4"/>
-                <rect x="22" y="22" width="8" height="8" fill="#D9F5BB"/>
-                <rect x="34" y="32" width="8" height="8" fill="#70E088"/>
-                <rect x="24" y="36" width="6" height="6" fill="#F4C76B"/>
-                <path d="M20 30 h6 v4 h6 v-4 h6 v4 h6" stroke="#123E35" stroke-width="2" fill="none" class="egg-crack"/>
-              </svg>
+            <div class="comp-living-stage" id="loop-stage">
+              <img src="/assets/img/hero-16bit-cozy.webp" alt="" class="comp-stage-bg pixel-art" aria-hidden="true" />
+              <div class="comp-stage-scrim" aria-hidden="true"></div>
+              <canvas id="comp-stage-canvas" class="comp-stage-canvas" width="520" height="270" aria-hidden="true"></canvas>
 
-              <div class="loop-sprite-wrap" id="loop-sprite-wrap">
-                <img src="/assets/img/companion-fern-16bit.webp" alt="Fern 16-bit AI companion" class="loop-sprite pixel-art" id="loop-sprite-img" width="160" height="160" />
-                
+              <div class="comp-stage-actor">
+                <svg viewBox="0 0 64 64" class="pixel-egg-svg comp-egg-wobble" id="loop-egg-svg" hidden aria-label="16-bit companion egg">
+                  <rect x="24" y="10" width="16" height="4" fill="#123E35"/>
+                  <rect x="18" y="14" width="28" height="4" fill="#123E35"/>
+                  <rect x="14" y="18" width="36" height="28" fill="#123E35"/>
+                  <rect x="18" y="46" width="28" height="4" fill="#123E35"/>
+                  <rect x="24" y="50" width="16" height="4" fill="#123E35"/>
+                  <rect x="24" y="14" width="16" height="4" fill="#FFFFFF"/>
+                  <rect x="18" y="18" width="28" height="28" fill="#FFFFFF"/>
+                  <rect x="24" y="46" width="16" height="4" fill="#E6EDE4"/>
+                  <rect x="22" y="22" width="8" height="8" fill="#D9F5BB"/>
+                  <rect x="34" y="32" width="8" height="8" fill="#70E088"/>
+                  <rect x="24" y="36" width="6" height="6" fill="#F4C76B"/>
+                  <path d="M20 30 h6 v4 h6 v-4 h6 v4 h6" stroke="#123E35" stroke-width="2" fill="none" class="egg-crack"/>
+                </svg>
+
+                <div class="loop-sprite-wrap" id="loop-sprite-wrap">
+                  <img src="/assets/img/companion-fern-16bit.webp" alt="Fern 16-bit AI companion" class="loop-sprite pixel-art" id="loop-sprite-img" width="148" height="148" />
+                </div>
               </div>
 
-              <div class="loop-quote-pill" id="loop-quote-pill">“Ready to explore? Let's break this into two clean steps.”</div>
+              <div class="comp-powers-row" id="comp-powers-row">
+                <span class="comp-power-chip">Step-by-step hints</span>
+                <span class="comp-power-chip">Topic memory</span>
+                <span class="comp-power-chip">Exam coach</span>
+              </div>
+
+              <div class="loop-quote-pill" id="loop-quote-pill">“Ready to explore? Let’s break this into two clean steps.”</div>
             </div>
 
             <div class="loop-control-row">
@@ -721,50 +826,45 @@
                 <button type="button" class="loop-btn is-active" data-evo="companion">3. Companion</button>
               </div>
             </div>
-
-            <div class="loop-control-row">
-              <span class="loop-control-label">Gear</span>
-              <div class="loop-btn-group" role="group" aria-label="Companion gear">
-                <button type="button" class="loop-btn is-active" data-gear="base">Default</button>
-                <button type="button" class="loop-btn" data-gear="equipped" id="loop-gear-btn">★ Star Crown</button>
-              </div>
-            </div>
           </div>
 
-          <!-- Right: Interactive "Ask your AI Companion" Live Hint Preview + AI Highlights -->
+          <!-- Right: Interactive Multi-Step AI Tutor in Action -->
           <div class="loop-card ai-coach-card">
             <div class="loop-card-head">
-              <span class="aud-chip">Ask your AI Companion</span>
+              <span class="aud-chip">AI Tutor in Action</span>
               <span class="aud-calm-badge" id="ai-coach-persona">Fern · Curious AI Guide</span>
             </div>
 
-            <div class="ai-chat-box" aria-live="polite">
+            <div class="ai-prompt-pills" role="tablist" aria-label="Choose a real curriculum question">
+              <button type="button" class="loop-btn is-active" data-ai-prompt="maths" role="tab" aria-selected="true">2x + 3 = 11</button>
+              <button type="button" class="loop-btn" data-ai-prompt="bio" role="tab" aria-selected="false">Photosynthesis</button>
+              <button type="button" class="loop-btn" data-ai-prompt="physics" role="tab" aria-selected="false">V = I × R</button>
+            </div>
+
+            <div class="ai-chat-box ai-chat-interactive" aria-live="polite">
               <div class="ai-msg ai-msg-user" id="ai-chat-user">I'm stuck on 2x + 3 = 11</div>
+
               <div class="ai-msg ai-msg-bot">
                 <img src="/assets/img/companion-fern-16bit.webp" alt="" class="ai-msg-avatar pixel-art" id="ai-chat-avatar" width="36" height="36" />
-                <div class="ai-msg-text" id="ai-chat-reply">Let's keep both sides balanced! First subtract 3 from each side — what does 2x equal now?</div>
+                <div class="ai-msg-body">
+                  <div class="ai-typing" id="ai-typing" hidden><span></span><span></span><span></span></div>
+                  <div class="ai-msg-text" id="ai-chat-reply">Subtract 3 from both sides first. What does 2x equal now?</div>
+                  <div class="ai-answer-row" id="ai-answer-row">
+                    <button type="button" class="ai-ans-btn" data-ans="0">2x = 8</button>
+                    <button type="button" class="ai-ans-btn" data-ans="1">2x = 14</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-msg ai-msg-bot ai-msg-followup" id="ai-followup-row" hidden>
+                <img src="/assets/img/companion-fern-16bit.webp" alt="" class="ai-msg-avatar pixel-art" id="ai-chat-avatar-2" width="36" height="36" />
+                <div class="ai-msg-text ai-followup-text" id="ai-followup-text"></div>
               </div>
             </div>
 
-            <div class="ai-prompt-pills" role="group" aria-label="Try an AI hint prompt">
-              <button type="button" class="loop-btn is-active" data-ai-prompt="maths">Stuck on 2x + 3 = 11</button>
-              <button type="button" class="loop-btn" data-ai-prompt="bio">Why chloroplasts?</button>
-              <button type="button" class="loop-btn" data-ai-prompt="physics">How does V = I × R work?</button>
-            </div>
-
-            <div class="aud-highlights ai-highlights">
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Learns with you</strong></div>
-              </div>
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Helps when you're stuck</strong></div>
-              </div>
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Grows as you level up</strong></div>
-              </div>
+            <div class="ai-memory-bar" id="ai-memory-bar">
+              <span class="ai-mem-dot" aria-hidden="true"></span>
+              <span id="ai-memory-text">Companion memory: Linear equations in progress · Try a step above</span>
             </div>
           </div>
         </div>
@@ -851,14 +951,9 @@
               </select>
             </div>
             <input type="hidden" name="curriculum_context" id="footer-curriculum-context" value="" />
-            <div class="waitlist-footer-row">
-              <div class="role-pills" role="group" aria-label="Optional role">
-                <button type="button" class="role-pill is-active" data-role="Student">Student</button>
-                <button type="button" class="role-pill" data-role="Parent">Parent</button>
-              </div>
-              <button type="submit" class="btn btn-mint">Reserve your spot</button>
+            <div class="waitlist-footer-row waitlist-footer-clean">
+              <button type="submit" class="btn btn-mint">Join waitlist</button>
             </div>
-            <p class="waitlist-note">We'll only email you when early access opens for your curriculum.</p>
             <div class="waitlist-status" aria-live="polite"></div>
           </form>
         </div>
