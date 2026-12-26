@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
-  <!-- Sticky Navigation -->
+    <!-- Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand-lockup" aria-label="Boule home">
@@ -44,22 +44,36 @@
         <a href="#styles">Worlds</a>
       </nav>
 
-
-      <div class="country-flag-selector" id="country-flag-selector" role="radiogroup" aria-label="Select country">
+      <div class="nav-right">
+        <div class="nav-flags-desktop">
+          <div class="country-flag-selector" id="country-flag-selector" role="radiogroup" aria-label="Select country">
         <button type="button" class="flag-pill is-active" data-country="au" role="radio" aria-checked="true" aria-label="Australia" title="Australia"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0h30v15H0z" fill="#012169"/><path d="M0 0l30 15M30 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15M30 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#C8102E" stroke-width="2.6"/><polygon fill="#fff" points="15,18.2 16.1,21.4 19.5,21.4 16.8,23.4 17.8,26.6 15,24.6 12.2,26.6 13.2,23.4 10.5,21.4 13.9,21.4"/><polygon fill="#fff" points="45,4.2 45.7,6.3 47.9,6.3 46.1,7.6 46.8,9.7 45,8.4 43.2,9.7 43.9,7.6 42.1,6.3 44.3,6.3"/><polygon fill="#fff" points="51.5,11.2 52.2,13.3 54.4,13.3 52.6,14.6 53.3,16.7 51.5,15.4 49.7,16.7 50.4,14.6 48.6,13.3 50.8,13.3"/><polygon fill="#fff" points="45,20.4 45.7,22.5 47.9,22.5 46.1,23.8 46.8,25.9 45,24.6 43.2,25.9 43.9,23.8 42.1,22.5 44.3,22.5"/><polygon fill="#fff" points="38.2,12.6 38.8,14.4 40.7,14.4 39.2,15.5 39.8,17.3 38.2,16.2 36.6,17.3 37.2,15.5 35.7,14.4 37.6,14.4"/><polygon fill="#fff" points="48.6,15.6 49,16.8 50.3,16.8 49.3,17.5 49.7,18.7 48.6,18 47.5,18.7 47.9,17.5 46.9,16.8 48.2,16.8"/></svg><span>AU</span></button>
         <button type="button" class="flag-pill" data-country="uk" role="radio" aria-checked="false" aria-label="United Kingdom" title="United Kingdom"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>UK</span></button>
         <button type="button" class="flag-pill" data-country="in" role="radio" aria-checked="false" aria-label="India" title="India"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.34" fill="#FF9933"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><circle cx="30" cy="20" r="5.4" fill="none" stroke="#000080" stroke-width="1.3"/><circle cx="30" cy="20" r="1.1" fill="#000080"/><g stroke="#000080" stroke-width="0.55"><path d="M30 14.6v10.8M24.6 20h10.8M26.2 16.2l7.6 7.6M33.8 16.2l-7.6 7.6"/></g></svg><span>IN</span></button>
         <button type="button" class="flag-pill" data-country="pk" role="radio" aria-checked="false" aria-label="Pakistan" title="Pakistan"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#01411C"/><rect width="15" height="40" fill="#fff"/><circle cx="36.5" cy="20" r="9.2" fill="#fff"/><circle cx="39.6" cy="18.2" r="7.6" fill="#01411C"/><polygon fill="#fff" points="45.2,12.2 46.1,14.8 48.9,14.8 46.6,16.4 47.5,19 45.2,17.4 42.9,19 43.8,16.4 41.5,14.8 44.3,14.8"/></svg><span>PK</span></button>
       </div>
-      <div class="nav-actions">
-        <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-        </button>
+        </div>
+        <div class="nav-actions">
+          <a href="#waitlist" class="btn btn-primary btn-nav-cta">Join waitlist</a>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Clean Mobile Country Flag Bar -->
+    <div class="mobile-flag-bar" aria-label="Select country on mobile">
+      <div class="container mobile-flag-bar-inner">
+        <div class="country-flag-selector" id="country-flag-selector-mobile" role="radiogroup" aria-label="Select country">
+        <button type="button" class="flag-pill is-active" data-country="au" role="radio" aria-checked="true" aria-label="Australia" title="Australia"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0h30v15H0z" fill="#012169"/><path d="M0 0l30 15M30 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15M30 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#C8102E" stroke-width="2.6"/><polygon fill="#fff" points="15,18.2 16.1,21.4 19.5,21.4 16.8,23.4 17.8,26.6 15,24.6 12.2,26.6 13.2,23.4 10.5,21.4 13.9,21.4"/><polygon fill="#fff" points="45,4.2 45.7,6.3 47.9,6.3 46.1,7.6 46.8,9.7 45,8.4 43.2,9.7 43.9,7.6 42.1,6.3 44.3,6.3"/><polygon fill="#fff" points="51.5,11.2 52.2,13.3 54.4,13.3 52.6,14.6 53.3,16.7 51.5,15.4 49.7,16.7 50.4,14.6 48.6,13.3 50.8,13.3"/><polygon fill="#fff" points="45,20.4 45.7,22.5 47.9,22.5 46.1,23.8 46.8,25.9 45,24.6 43.2,25.9 43.9,23.8 42.1,22.5 44.3,22.5"/><polygon fill="#fff" points="38.2,12.6 38.8,14.4 40.7,14.4 39.2,15.5 39.8,17.3 38.2,16.2 36.6,17.3 37.2,15.5 35.7,14.4 37.6,14.4"/><polygon fill="#fff" points="48.6,15.6 49,16.8 50.3,16.8 49.3,17.5 49.7,18.7 48.6,18 47.5,18.7 47.9,17.5 46.9,16.8 48.2,16.8"/></svg><span>AU</span></button>
+        <button type="button" class="flag-pill" data-country="uk" role="radio" aria-checked="false" aria-label="United Kingdom" title="United Kingdom"><svg class="flag-svg" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>UK</span></button>
+        <button type="button" class="flag-pill" data-country="in" role="radio" aria-checked="false" aria-label="India" title="India"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#fff"/><rect width="60" height="13.34" fill="#FF9933"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><circle cx="30" cy="20" r="5.4" fill="none" stroke="#000080" stroke-width="1.3"/><circle cx="30" cy="20" r="1.1" fill="#000080"/><g stroke="#000080" stroke-width="0.55"><path d="M30 14.6v10.8M24.6 20h10.8M26.2 16.2l7.6 7.6M33.8 16.2l-7.6 7.6"/></g></svg><span>IN</span></button>
+        <button type="button" class="flag-pill" data-country="pk" role="radio" aria-checked="false" aria-label="Pakistan" title="Pakistan"><svg class="flag-svg" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#01411C"/><rect width="15" height="40" fill="#fff"/><circle cx="36.5" cy="20" r="9.2" fill="#fff"/><circle cx="39.6" cy="18.2" r="7.6" fill="#01411C"/><polygon fill="#fff" points="45.2,12.2 46.1,14.8 48.9,14.8 46.6,16.4 47.5,19 45.2,17.4 42.9,19 43.8,16.4 41.5,14.8 44.3,14.8"/></svg><span>PK</span></button>
+      </div>
       </div>
     </div>
   </header>
@@ -123,18 +137,18 @@
             </div>
 
             <div class="stage-viewport quest-stage-viewport" id="stage-viewport">
-              <!-- World Backdrop Maps -->
+              <!-- 16-Bit Hi-Bit World Backdrop Maps -->
               <picture>
-                <source srcset="/assets/img/hero-cozy-map.webp" type="image/webp" />
-                <img src="/assets/img/hero-cozy-map.jpg" alt="Boule Cozy adventure world backdrop" class="stage-map-layer stage-map-cozy" width="1600" height="900" />
+                <source srcset="/assets/img/hero-16bit-cozy.webp" type="image/webp" />
+                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Boule 16-bit Cozy pixel RPG overworld" class="stage-map-layer stage-map-cozy pixel-art" width="1280" height="720" />
               </picture>
               <picture>
-                <source srcset="/assets/img/world-odyssey-map.webp" type="image/webp" />
-                <img src="/assets/img/world-odyssey-map.jpg" alt="Boule Odyssey adventure world backdrop" class="stage-map-layer stage-map-odyssey" width="1600" height="900" loading="lazy" />
+                <source srcset="/assets/img/hero-16bit-odyssey.webp" type="image/webp" />
+                <img src="/assets/img/hero-16bit-odyssey.jpg" alt="Boule 16-bit Odyssey twilight pixel RPG overworld" class="stage-map-layer stage-map-odyssey pixel-art" width="1280" height="720" loading="lazy" />
               </picture>
               <div class="stage-focus-layer" aria-hidden="true"></div>
               <div class="stage-scrim" aria-hidden="true"></div>
-              <canvas id="stage-particles" class="stage-particles" aria-hidden="true"></canvas>
+              <canvas id="hero-world-canvas" class="stage-particles" aria-hidden="true"></canvas>
 
               <!-- Floating Crisp Interactive Question Card (Medly-grade tactile craft in Boule v1 palette) -->
               <div class="hq-card" id="hq-card">
@@ -287,6 +301,13 @@
                       <text x="64" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#123E35">12V</text>
 
                       <!-- Resistor / Bulb Top -->
+                      <g id="circuit-rays" class="circuit-rays" opacity="0">
+                        <line x1="210" y1="2" x2="210" y2="8" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="178" y1="16" x2="184" y2="20" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="242" y1="16" x2="236" y2="20" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="174" y1="42" x2="180" y2="40" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="246" y1="42" x2="240" y2="40" stroke="#F4C76B" stroke-width="3" stroke-linecap="round"/>
+                      </g>
                       <circle cx="210" cy="34" r="24" fill="#F8F7F2" stroke="#123E35" stroke-width="2.5" id="circuit-bulb"/>
                       <path d="M201,38 Q210,22 219,38" fill="none" stroke="#20644F" stroke-width="2.5" stroke-linecap="round"/>
                       <text x="210" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#123E35">R = 4 Ω</text>
@@ -312,15 +333,9 @@
               <!-- Animated Companion Mascot + Micro-Speech -->
               <div class="stage-companion-dock" id="stage-companion-dock">
                 <div class="stage-speech-bubble" id="stage-speech-text">“Tap the green organelle catching sunlight!”</div>
-                <div class="stage-companion" id="stage-companion">
-                  <div class="stage-companion-inner">
-                    <picture>
-                      <source id="stage-comp-webp" srcset="/assets/img/companion-fern.webp" type="image/webp" />
-                      <img id="stage-comp-img" src="/assets/img/companion-fern.png" alt="Boule companion" width="110" height="110" />
-                    </picture>
-                  </div>
-                </div>
               </div>
+            </div>
+          </div>
             </div>
           </div>
         </div>
@@ -514,7 +529,7 @@
                 </div>
                 <div class="growth-preview" id="growth-preview">
                   <div class="growth-sprite-wrap">
-                    <img src="/assets/img/companion-fern.png" alt="Companion stage" class="growth-sprite" id="growth-sprite" width="96" height="96" />
+                    <img src="/assets/img/companion-fern-16bit.webp" alt="Companion stage" class="growth-sprite" id="growth-sprite" width="96" height="96" />
                   </div>
                   <div class="growth-meta">
                     <strong id="growth-title">Stage 3 · Fern Companion</strong>
@@ -617,72 +632,117 @@
       </div>
     </section>
 
-    <!-- ==================== CLUSTER 4: COMPANIONS (TRIMMED & INTERACTIVE) ==================== -->
+    <!-- ==================== CLUSTER 4: AI COMPANION EMOTIONAL LOOP + 16-BIT HOME ==================== -->
     <section class="section" id="companions">
       <div class="container">
         <div class="section-header reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>AI study companions</div>
-          <h2 class="section-title">Choose your guide.</h2>
-          <p class="section-sub">Tap a mood to see how each companion coaches.</p>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>AI companion loop</div>
+          <h2 class="section-title">Hatch. Evolve. Make it home.</h2>
+          <p class="section-sub">Master real objectives to hatch your AI tutor, unlock powers &amp; accessories, and decorate your 16-bit cottage.</p>
         </div>
 
-        <div class="companions-grid reveal">
-          <article class="companion-card" data-comp="fern">
-            <div class="companion-stage">
-              <picture>
-                <source srcset="/assets/img/companion-fern.webp" type="image/webp" />
-                <img src="/assets/img/companion-fern.png" alt="Fern companion" class="companion-sprite" width="160" height="160" loading="lazy" />
-              </picture>
+        <div class="loop-grid reveal">
+          <!-- Left: Interactive Hatch -> Evolve -> Accessories Studio -->
+          <div class="loop-card">
+            <div class="loop-card-head">
+              <div class="comp-picker-pills" role="tablist" aria-label="Choose companion">
+                <button type="button" class="comp-pill is-active" data-loop-comp="fern" role="tab" aria-selected="true">Fern</button>
+                <button type="button" class="comp-pill" data-loop-comp="ember" role="tab" aria-selected="false">Ember</button>
+                <button type="button" class="comp-pill" data-loop-comp="luna" role="tab" aria-selected="false">Luna</button>
+              </div>
+              <span class="loop-level-badge" id="loop-level-badge">Lv. 7 · Mastered</span>
             </div>
-            <div class="companion-meta">
-              <h3>Fern</h3>
-              <span class="companion-role">Curious Explorer</span>
-            </div>
-            <p class="companion-quote" data-quote>“Let's break this into two clean steps.”</p>
-            <div class="pose-pills">
-              <button type="button" class="pose-btn is-active" data-pose="explore">Explore</button>
-              <button type="button" class="pose-btn" data-pose="hint">Hint</button>
-              <button type="button" class="pose-btn" data-pose="celebrate">Celebrate</button>
-            </div>
-          </article>
 
-          <article class="companion-card" data-comp="ember">
-            <div class="companion-stage">
-              <picture>
-                <source srcset="/assets/img/companion-ember.webp" type="image/webp" />
-                <img src="/assets/img/companion-ember.png" alt="Ember companion" class="companion-sprite" width="160" height="160" loading="lazy" />
-              </picture>
-            </div>
-            <div class="companion-meta">
-              <h3>Ember</h3>
-              <span class="companion-role">Bold Challenger</span>
-            </div>
-            <p class="companion-quote" data-quote>“Tough problem? Take the first shot.”</p>
-            <div class="pose-pills">
-              <button type="button" class="pose-btn is-active" data-pose="explore">Explore</button>
-              <button type="button" class="pose-btn" data-pose="hint">Hint</button>
-              <button type="button" class="pose-btn" data-pose="celebrate">Celebrate</button>
-            </div>
-          </article>
+            <div class="loop-stage" id="loop-stage">
+              <div class="loop-sparkle-burst" id="loop-sparkle-burst" aria-hidden="true"></div>
+              <!-- Pixel Egg SVG (shown on Egg stage) -->
+              <svg viewBox="0 0 64 64" class="pixel-egg-svg" id="loop-egg-svg" hidden aria-label="16-bit companion egg">
+                <rect x="24" y="10" width="16" height="4" fill="#123E35"/>
+                <rect x="18" y="14" width="28" height="4" fill="#123E35"/>
+                <rect x="14" y="18" width="36" height="28" fill="#123E35"/>
+                <rect x="18" y="46" width="28" height="4" fill="#123E35"/>
+                <rect x="24" y="50" width="16" height="4" fill="#123E35"/>
+                <rect x="24" y="14" width="16" height="4" fill="#F8F7F2"/>
+                <rect x="18" y="18" width="28" height="28" fill="#F8F7F2"/>
+                <rect x="24" y="46" width="16" height="4" fill="#E6EDE4"/>
+                <rect x="22" y="22" width="8" height="8" fill="#D9F5BB"/>
+                <rect x="34" y="32" width="8" height="8" fill="#70E088"/>
+                <rect x="24" y="36" width="6" height="6" fill="#F4C76B"/>
+                <path d="M20 30 h6 v4 h6 v-4 h6 v4 h6" stroke="#123E35" stroke-width="2" fill="none" class="egg-crack"/>
+              </svg>
 
-          <article class="companion-card" data-comp="luna">
-            <div class="companion-stage">
+              <!-- 16-Bit Companion Sprite + Accessory Overlay -->
+              <div class="loop-sprite-wrap" id="loop-sprite-wrap">
+                <img src="/assets/img/companion-fern-16bit.webp" alt="Fern 16-bit companion" class="loop-sprite pixel-art" id="loop-sprite-img" width="160" height="160" />
+                <div class="loop-acc-overlay" id="loop-acc-overlay" aria-hidden="true"></div>
+              </div>
+
+              <div class="loop-quote-pill" id="loop-quote-pill">“Ready to explore? Let's break this into two clean steps.”</div>
+            </div>
+
+            <!-- Evolution Stage Control -->
+            <div class="loop-control-row">
+              <span class="loop-control-label">Stage</span>
+              <div class="loop-btn-group" role="group" aria-label="Evolution stage">
+                <button type="button" class="loop-btn" data-evo="egg">1. Egg</button>
+                <button type="button" class="loop-btn" data-evo="hatchling">2. Hatchling</button>
+                <button type="button" class="loop-btn is-active" data-evo="companion">3. Companion</button>
+              </div>
+            </div>
+
+            <!-- Unlockable Accessories Control -->
+            <div class="loop-control-row">
+              <span class="loop-control-label">Gear</span>
+              <div class="loop-btn-group" role="group" aria-label="Unlockable accessories">
+                <button type="button" class="loop-btn is-active" data-acc="none">None</button>
+                <button type="button" class="loop-btn" data-acc="crown">★ Star Crown</button>
+                <button type="button" class="loop-btn" data-acc="scarf">Explorer Scarf</button>
+                <button type="button" class="loop-btn" data-acc="satchel">Scholar Satchel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Customisable 16-Bit Companion Home -->
+          <div class="loop-card home-card">
+            <div class="loop-card-head">
+              <span class="aud-chip">Customisable 16-Bit Home</span>
+              <span class="aud-calm-badge" id="home-decor-count">2 items placed</span>
+            </div>
+
+            <div class="home-room-viewport" id="home-room-viewport">
               <picture>
-                <source srcset="/assets/img/companion-luna.webp" type="image/webp" />
-                <img src="/assets/img/companion-luna.png" alt="Luna companion" class="companion-sprite" width="160" height="160" loading="lazy" />
+                <source srcset="/assets/img/home-16bit-room.webp" type="image/webp" />
+                <img src="/assets/img/home-16bit-room.jpg" alt="16-bit cozy companion cottage interior" class="home-room-bg pixel-art" width="1280" height="720" loading="lazy" />
               </picture>
+
+              <!-- Unlockable 16-bit Pixel Furniture Layers -->
+              <div class="home-item home-item-bookshelf is-placed" id="decor-bookshelf" aria-label="Pixel bookshelf">
+                <svg viewBox="0 0 48 56" width="58" height="68"><rect x="4" y="4" width="40" height="48" fill="#5B3A24" stroke="#123E35" stroke-width="3"/><rect x="8" y="8" width="32" height="12" fill="#2A1B12"/><rect x="10" y="10" width="5" height="10" fill="#D9F5BB"/><rect x="16" y="11" width="5" height="9" fill="#F4C76B"/><rect x="22" y="9" width="6" height="11" fill="#8ED8FF"/><rect x="30" y="11" width="5" height="9" fill="#E87A5D"/><rect x="8" y="24" width="32" height="12" fill="#2A1B12"/><rect x="11" y="26" width="6" height="10" fill="#70E088"/><rect x="19" y="25" width="5" height="11" fill="#F4C76B"/><rect x="26" y="27" width="8" height="9" fill="#D9F5BB"/><rect x="8" y="40" width="32" height="8" fill="#3D2618"/></svg>
+              </div>
+              <div class="home-item home-item-lamp is-placed" id="decor-lamp" aria-label="Starlight lamp">
+                <svg viewBox="0 0 40 52" width="48" height="62"><circle cx="20" cy="18" r="16" fill="#F4C76B" opacity="0.32" class="lamp-glow"/><rect x="18" y="22" width="4" height="22" fill="#123E35"/><rect x="12" y="44" width="16" height="4" fill="#123E35"/><polygon points="10,22 30,22 26,8 14,8" fill="#F4C76B" stroke="#123E35" stroke-width="2.5"/><rect x="18" y="12" width="4" height="4" fill="#FFFFFF"/></svg>
+              </div>
+              <div class="home-item home-item-terrarium" id="decor-terrarium" aria-label="Botanical terrarium">
+                <svg viewBox="0 0 44 44" width="52" height="52"><rect x="8" y="14" width="28" height="24" rx="4" fill="#D9F5BB" fill-opacity="0.72" stroke="#123E35" stroke-width="3"/><rect x="12" y="30" width="20" height="6" fill="#5B3A24"/><rect x="16" y="20" width="4" height="10" fill="#20644F"/><rect x="22" y="18" width="6" height="12" fill="#20644F"/><rect x="14" y="8" width="16" height="6" fill="#123E35"/></svg>
+              </div>
+              <div class="home-item home-item-desk" id="decor-desk" aria-label="Study desk">
+                <svg viewBox="0 0 64 44" width="76" height="52"><rect x="6" y="14" width="52" height="8" fill="#8C5B38" stroke="#123E35" stroke-width="3"/><rect x="10" y="22" width="6" height="18" fill="#5B3A24" stroke="#123E35" stroke-width="2.5"/><rect x="48" y="22" width="6" height="18" fill="#5B3A24" stroke="#123E35" stroke-width="2.5"/><rect x="22" y="6" width="20" height="8" fill="#F8F7F2" stroke="#123E35" stroke-width="2"/><rect x="26" y="9" width="12" height="2" fill="#20644F"/></svg>
+              </div>
+
+              <!-- Active Companion Living on the Rug -->
+              <img src="/assets/img/companion-fern-16bit.webp" alt="Companion in cottage" class="home-room-companion pixel-art" id="home-room-companion" width="84" height="84" />
             </div>
-            <div class="companion-meta">
-              <h3>Luna</h3>
-              <span class="companion-role">Calm Strategist</span>
+
+            <div class="loop-control-row">
+              <span class="loop-control-label">Decor</span>
+              <div class="loop-btn-group" role="group" aria-label="Toggle cottage furniture">
+                <button type="button" class="loop-btn is-active" data-decor="bookshelf">Bookshelf</button>
+                <button type="button" class="loop-btn is-active" data-decor="lamp">Starlight Lamp</button>
+                <button type="button" class="loop-btn" data-decor="terrarium">Terrarium</button>
+                <button type="button" class="loop-btn" data-decor="desk">Study Desk</button>
+              </div>
             </div>
-            <p class="companion-quote" data-quote>“Notice what stays constant on both sides.”</p>
-            <div class="pose-pills">
-              <button type="button" class="pose-btn is-active" data-pose="explore">Explore</button>
-              <button type="button" class="pose-btn" data-pose="hint">Hint</button>
-              <button type="button" class="pose-btn" data-pose="celebrate">Celebrate</button>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -699,8 +759,8 @@
           <article class="style-card">
             <div class="style-thumb">
               <picture>
-                <source srcset="/assets/img/hero-cozy-map.webp" type="image/webp" />
-                <img src="/assets/img/hero-cozy-map.jpg" alt="Cozy world map" width="600" height="338" loading="lazy" />
+                <source srcset="/assets/img/hero-16bit-cozy.webp" type="image/webp" />
+                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Cozy world map" width="600" height="338" loading="lazy" />
               </picture>
             </div>
             <div class="style-card-body">
@@ -712,8 +772,8 @@
           <article class="style-card">
             <div class="style-thumb">
               <picture>
-                <source srcset="/assets/img/world-odyssey-map.webp" type="image/webp" />
-                <img src="/assets/img/world-odyssey-map.jpg" alt="Odyssey world map" width="600" height="338" loading="lazy" />
+                <source srcset="/assets/img/hero-16bit-odyssey.webp" type="image/webp" />
+                <img src="/assets/img/hero-16bit-odyssey.jpg" alt="Odyssey world map" width="600" height="338" loading="lazy" />
               </picture>
             </div>
             <div class="style-card-body">
@@ -798,5 +858,3 @@
   </footer>
 
   <script src="/assets/app.js" defer></script>
-</body>
-</html>

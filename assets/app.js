@@ -28,48 +28,59 @@
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
-  /* ==================== 2. HERO INTERACTIVE VISUAL QUESTION STAGE ==================== */
+  /* ==================== 2. HERO 16-BIT ANIMATED WORLD CANVAS + VISUAL QUESTIONS ==================== */
   const worldStage = document.getElementById('world-stage');
   const stageViewport = document.getElementById('stage-viewport');
   const subjectPill = document.getElementById('hq-subject-pill');
   const masteryLabel = document.getElementById('hq-mastery-label');
   const masteryFill = document.getElementById('hq-mastery-fill');
   const speechEl = document.getElementById('stage-speech-text');
-  const compEl = document.getElementById('stage-companion');
-  const compImg = document.getElementById('stage-comp-img');
-  const compWebp = document.getElementById('stage-comp-webp');
 
   let currentTheme = 'cozy';
   let currentSubject = 'biology';
+  let activeHeroComp = 'fern';
   let masteryPct = 62;
 
   const SUBJECT_META = {
-    biology: {
-      pill: 'Biology · Cell Structure',
-      comp: 'fern',
-      quote: '“Tap the green organelle catching sunlight!”'
-    },
-    maths: {
-      pill: 'Maths · Linear Equations',
-      comp: 'ember',
-      quote: '“Pick x to bring both pans level!”'
-    },
-    physics: {
-      pill: 'Physics · Electric Circuits',
-      comp: 'luna',
-      quote: '“Divide voltage by resistance: 12 ÷ 4.”'
-    }
+    biology: { pill: 'Biology · Cell Structure', comp: 'fern', quote: '“Tap the green organelle catching sunlight!”' },
+    maths: { pill: 'Maths · Linear Equations', comp: 'ember', quote: '“Pick x to bring both pans level!”' },
+    physics: { pill: 'Physics · Electric Circuits', comp: 'luna', quote: '“Divide voltage by resistance: 12 ÷ 4.”' }
   };
 
-  function setCompanion(name, quote, celebrate) {
-    if (compImg) compImg.src = '/assets/img/companion-' + name + '.png';
-    if (compWebp) compWebp.srcset = '/assets/img/companion-' + name + '.webp';
-    if (speechEl && quote) speechEl.textContent = quote;
-    if (compEl && celebrate) {
-      compEl.classList.remove('is-celebrating');
-      void compEl.offsetWidth;
-      compEl.classList.add('is-celebrating');
+  // Preload 16-bit companion sprites for live canvas walk/hop animation
+  const compSprites = {};
+  ['fern', 'ember', 'luna'].forEach(name => {
+    const im = new Image();
+    im.src = '/assets/img/companion-' + name + '-16bit.webp';
+    compSprites[name] = im;
+  });
+
+  // Confetti / celebration particles triggered on correct answers
+  const confetti = [];
+  let compCelebrateTimer = 0;
+
+  function triggerWorldCelebration() {
+    compCelebrateTimer = 1.6;
+    const colors = ['#D9F5BB', '#F4C76B', '#70E088', '#8ED8FF', '#FFFFFF'];
+    for (let i = 0; i < 34; i++) {
+      const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.3;
+      const spd = 1.4 + Math.random() * 3.2;
+      confetti.push({
+        x: 0.5 + (Math.random() - 0.5) * 0.12,
+        y: 0.84,
+        vx: Math.cos(ang) * spd * 0.004,
+        vy: Math.sin(ang) * spd * 0.004 - 0.006,
+        size: 4 + Math.floor(Math.random() * 4),
+        color: colors[i % colors.length],
+        life: 1.0
+      });
     }
+  }
+
+  function setHeroCompanion(name, quote, celebrate) {
+    activeHeroComp = name;
+    if (speechEl && quote) speechEl.textContent = quote;
+    if (celebrate) triggerWorldCelebration();
   }
 
   function bumpMastery(target) {
@@ -104,7 +115,7 @@
       });
       const meta = SUBJECT_META[currentSubject];
       if (subjectPill && meta) subjectPill.textContent = meta.pill;
-      if (meta) setCompanion(meta.comp, meta.quote, false);
+      if (meta) setHeroCompanion(meta.comp, meta.quote, false);
     });
   });
 
@@ -132,7 +143,7 @@
       bioFeedback.className = 'hq-feedback ' + (info.ok ? 'is-ok' : 'is-hint');
     }
     if (bioSparkle) bioSparkle.setAttribute('opacity', info.ok ? '1' : '0');
-    setCompanion('fern', info.quote, info.ok);
+    setHeroCompanion('fern', info.quote, info.ok);
     if (info.ok) bumpMastery(78);
   }
 
@@ -145,20 +156,38 @@
     btn.addEventListener('click', () => handleBioChoice(btn.getAttribute('data-org-choice')));
   });
 
-  // Maths Interactive Balance Scale (2x + 3 = 11)
+  // Maths Interactive Balance Scale with Real Spring-Damped Physics
   const scaleBeam = document.getElementById('scale-beam-group');
   const scaleLhsText = document.getElementById('scale-lhs-text');
   const scaleX1 = document.getElementById('scale-x1');
   const scaleX2 = document.getElementById('scale-x2');
   const mathsFeedback = document.getElementById('maths-feedback');
 
+  let beamAngle = -10;
+  let beamTarget = -10;
+  let beamVel = 0;
+
+  if (scaleBeam) {
+    scaleBeam.style.transition = 'none';
+    if (!prefersReduced) {
+      (function animateScale() {
+        const force = (beamTarget - beamAngle) * 0.14;
+        beamVel = (beamVel + force) * 0.80;
+        beamAngle += beamVel;
+        scaleBeam.style.transform = 'rotate(' + beamAngle.toFixed(2) + 'deg)';
+        requestAnimationFrame(animateScale);
+      })();
+    }
+  }
+
   document.querySelectorAll('[data-x-val]').forEach(btn => {
     btn.addEventListener('click', () => {
       const x = Number(btn.getAttribute('data-x-val'));
       const lhs = 2 * x + 3;
-      const diff = lhs - 11; // negative => right heavier => tilt right (+deg) or left up (-deg)
-      const angle = Math.max(-12, Math.min(12, diff * -2.6));
-      if (scaleBeam) scaleBeam.style.transform = 'rotate(' + angle.toFixed(1) + 'deg)';
+      const diff = lhs - 11;
+      beamTarget = Math.max(-12, Math.min(12, diff * -2.6));
+      beamVel += (beamTarget > beamAngle ? 1.8 : -1.8);
+      if (prefersReduced && scaleBeam) scaleBeam.style.transform = 'rotate(' + beamTarget.toFixed(1) + 'deg)';
       if (scaleX1) scaleX1.textContent = String(x);
       if (scaleX2) scaleX2.textContent = String(x);
       if (scaleLhsText) scaleLhsText.textContent = 'Left: 2(' + x + ')+3 = ' + lhs;
@@ -176,7 +205,7 @@
           : (lhs < 11 ? 'Left pan is too light (' + lhs + ' < 11). Try a larger x.' : 'Left pan is too heavy (' + lhs + ' > 11). Try a smaller x.');
         mathsFeedback.className = 'hq-feedback ' + (ok ? 'is-ok' : 'is-hint');
       }
-      setCompanion('ember', ok ? '“Boom! Perfectly level at x = 4.”' : '“Watch how the beam tips — adjust x!”', ok);
+      setHeroCompanion('ember', ok ? '“Boom! Perfectly level at x = 4.”' : '“Watch the beam swing — adjust x!”', ok);
       if (ok) bumpMastery(86);
     });
   });
@@ -184,6 +213,7 @@
   // Physics Interactive Simple Circuit (12V / 4Ω = 3A)
   const circuitFlow = document.getElementById('circuit-flow');
   const circuitBulb = document.getElementById('circuit-bulb');
+  const circuitRays = document.getElementById('circuit-rays');
   const circuitAmmeter = document.getElementById('circuit-ammeter');
   const physicsFeedback = document.getElementById('physics-feedback');
 
@@ -197,6 +227,7 @@
         circuitFlow.classList.toggle('is-flowing', ok);
       }
       if (circuitBulb) circuitBulb.setAttribute('fill', ok ? '#F4C76B' : '#F8F7F2');
+      if (circuitRays) circuitRays.setAttribute('opacity', ok ? '1' : '0');
       document.querySelectorAll('[data-i-val]').forEach(b => {
         const hit = b === btn;
         b.classList.toggle('is-selected', hit);
@@ -209,54 +240,280 @@
           : 'Check Ohm’s Law: I = V ÷ R = 12 ÷ 4.';
         physicsFeedback.className = 'hq-feedback ' + (ok ? 'is-ok' : 'is-hint');
       }
-      setCompanion('luna', ok ? '“Steady current. Clean precision.”' : '“Divide 12 volts by 4 ohms.”', ok);
+      setHeroCompanion('luna', ok ? '“Steady current. Clean precision.”' : '“Divide 12 volts by 4 ohms.”', ok);
       if (ok) bumpMastery(92);
     });
   });
 
-  // 60fps Ambient Light Motes Canvas
-  const canvas = document.getElementById('stage-particles');
-  if (canvas && stageViewport && !prefersReduced) {
+  // 60fps Multi-Layered 16-Bit World Canvas (sunbeams/stars, pond sparkles, drifting leaves/fireflies, walking/hopping pixel companion!)
+  const canvas = document.getElementById('hero-world-canvas');
+  if (canvas && stageViewport) {
     const ctx = canvas.getContext('2d');
-    const particles = Array.from({ length: 22 }, () => ({
-      x: Math.random(), y: Math.random(),
-      r: 1.4 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.00024,
-      vy: -0.00018 - Math.random() * 0.00028,
+    const motes = Array.from({ length: 28 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00045 + 0.00018,
+      vy: (i % 2 === 0 ? -1 : 1) * (0.00018 + Math.random() * 0.00028),
+      size: i % 3 === 0 ? 4 : 3,
       phase: Math.random() * Math.PI * 2,
+      kind: i % 4 === 0 ? 'leaf' : 'mote'
     }));
+    const waterGlints = Array.from({ length: 10 }, () => ({
+      x: 0.74 + Math.random() * 0.22,
+      y: 0.44 + Math.random() * 0.26,
+      phase: Math.random() * Math.PI * 2
+    }));
+    const stars = Array.from({ length: 24 }, () => ({
+      x: Math.random(),
+      y: 0.03 + Math.random() * 0.22,
+      phase: Math.random() * Math.PI * 2
+    }));
+
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = stageViewport.clientWidth * dpr;
       canvas.height = stageViewport.clientHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = false;
     }
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
-    function tick(t) {
-      const w = stageViewport.clientWidth, h = stageViewport.clientHeight;
+
+    let lastTs = performance.now();
+    function renderWorld(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      const w = stageViewport.clientWidth;
+      const h = stageViewport.clientHeight;
       ctx.clearRect(0, 0, w, h);
-      const c = currentTheme === 'odyssey' ? [244, 199, 107] : [217, 245, 187];
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
-        if (p.x < -0.05) p.x = 1.05;
-        if (p.x > 1.05) p.x = -0.05;
-        const alpha = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.002 + p.phase));
-        const grad = ctx.createRadialGradient(p.x * w, p.y * h, 0, p.x * w, p.y * h, p.r * 3);
-        grad.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + alpha.toFixed(2) + ')');
-        grad.addColorStop(1, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+
+      if (currentTheme === 'cozy') {
+        // Sweeping dappled sunbeams
+        const beamShift = Math.sin(now * 0.0005) * 24;
+        const grad = ctx.createLinearGradient(0, 0, w * 0.6, h * 0.8);
+        grad.addColorStop(0, 'rgba(244, 199, 107, 0.16)');
+        grad.addColorStop(1, 'rgba(244, 199, 107, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x * w, p.y * h, p.r * 3, 0, Math.PI * 2);
+        ctx.moveTo(w * 0.05 + beamShift, 0);
+        ctx.lineTo(w * 0.28 + beamShift, 0);
+        ctx.lineTo(w * 0.62 + beamShift, h);
+        ctx.lineTo(w * 0.34 + beamShift, h);
+        ctx.closePath();
         ctx.fill();
+
+        // Pulsing golden aura on the beacon shrine
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.003);
+        const bx = w * 0.67, by = h * 0.38;
+        const bg = ctx.createRadialGradient(bx, by, 2, bx, by, 34 + pulse * 14);
+        bg.addColorStop(0, 'rgba(244, 199, 107, 0.42)');
+        bg.addColorStop(1, 'rgba(244, 199, 107, 0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(bx, by, 48, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (currentTheme === 'odyssey') {
+        // Twinkling pixel stars
+        for (const s of stars) {
+          const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(now * 0.0035 + s.phase));
+          ctx.fillStyle = 'rgba(217, 245, 187, ' + a.toFixed(2) + ')';
+          ctx.fillRect(Math.round(s.x * w), Math.round(s.y * h), 3, 3);
+        }
       }
-      requestAnimationFrame(tick);
+
+      // Pond water sparkles (Cozy & Odyssey)
+      if (currentTheme !== 'focus') {
+        for (const g of waterGlints) {
+          const a = Math.max(0, Math.sin(now * 0.004 + g.phase));
+          if (a > 0.35) {
+            ctx.fillStyle = currentTheme === 'odyssey'
+              ? 'rgba(142, 216, 255, ' + (a * 0.85).toFixed(2) + ')'
+              : 'rgba(255, 255, 255, ' + (a * 0.85).toFixed(2) + ')';
+            ctx.fillRect(Math.round(g.x * w), Math.round(g.y * h), 5, 2);
+          }
+        }
+      }
+
+      // Drifting pixel leaves / fireflies
+      for (const m of motes) {
+        if (!prefersReduced) {
+          m.x += m.vx;
+          m.y += m.vy + Math.sin(now * 0.002 + m.phase) * 0.00018;
+          if (m.x > 1.04) m.x = -0.04;
+          if (m.x < -0.04) m.x = 1.04;
+          if (m.y > 1.04) m.y = -0.04;
+          if (m.y < -0.04) m.y = 1.04;
+        }
+        const alpha = 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.003 + m.phase));
+        const px = Math.round(m.x * w);
+        const py = Math.round(m.y * h);
+        if (currentTheme === 'odyssey') {
+          ctx.fillStyle = m.kind === 'leaf'
+            ? 'rgba(244, 199, 107, ' + alpha.toFixed(2) + ')'
+            : 'rgba(217, 245, 187, ' + alpha.toFixed(2) + ')';
+          ctx.fillRect(px, py, m.size, m.size);
+        } else {
+          ctx.fillStyle = m.kind === 'leaf'
+            ? 'rgba(112, 224, 136, ' + alpha.toFixed(2) + ')'
+            : 'rgba(244, 199, 107, ' + alpha.toFixed(2) + ')';
+          ctx.fillRect(px, py, m.size, m.size);
+        }
+      }
+
+      // LIVE ANIMATED 16-BIT PIXEL COMPANION WALKING & HOPPING ALONG THE PATH
+      const sp = compSprites[activeHeroComp];
+      if (sp && sp.complete && sp.naturalWidth > 0) {
+        const cycle = prefersReduced ? 0.5 : (now * 0.00038) % (Math.PI * 2);
+        // Patrol left <-> right along bottom clearing path
+        const pathX = 0.14 + (0.5 + 0.5 * Math.sin(cycle)) * 0.66;
+        const facingLeft = Math.cos(cycle) < 0;
+        const hopPhase = prefersReduced ? 0 : Math.abs(Math.sin(now * 0.009));
+        const celebrateJump = compCelebrateTimer > 0 ? Math.abs(Math.sin(now * 0.022)) * 18 : 0;
+        if (compCelebrateTimer > 0) compCelebrateTimer = Math.max(0, compCelebrateTimer - dt);
+
+        const hopY = hopPhase * 9 + celebrateJump;
+        const spriteSize = Math.min(68, Math.max(54, w * 0.12));
+        const cx = pathX * w;
+        const groundY = h - 18;
+
+        // Ground shadow shrinks as companion hops
+        const shadowScale = Math.max(0.55, 1 - hopY / 42);
+        ctx.fillStyle = 'rgba(10, 35, 30, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(cx, groundY, (spriteSize * 0.34) * shadowScale, 6 * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Squash-and-stretch + step tilt
+        const squashX = 1 + (0.5 - hopPhase) * 0.07;
+        const squashY = 1 - (0.5 - hopPhase) * 0.07;
+        const tilt = prefersReduced ? 0 : Math.sin(now * 0.009) * 0.07;
+
+        ctx.save();
+        ctx.translate(cx, groundY - hopY);
+        ctx.rotate(tilt);
+        ctx.scale(facingLeft ? -squashX : squashX, squashY);
+        ctx.drawImage(sp, -spriteSize / 2, -spriteSize + 4, spriteSize, spriteSize);
+        ctx.restore();
+
+        // Periodic pixel sparkle emote above companion
+        if (compCelebrateTimer > 0 || Math.sin(now * 0.0025) > 0.72) {
+          const sx = Math.round(cx + 22);
+          const sy = Math.round(groundY - spriteSize - hopY + 4);
+          ctx.fillStyle = '#F4C76B';
+          ctx.fillRect(sx, sy - 4, 3, 11);
+          ctx.fillRect(sx - 4, sy, 11, 3);
+        }
+      }
+
+      // Pixel confetti bursts on solve
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const p = confetti[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.00024;
+        p.life -= dt * 0.9;
+        if (p.life <= 0) { confetti.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(Math.round(p.x * w), Math.round(p.y * h), p.size, p.size);
+        ctx.globalAlpha = 1;
+      }
+
+      if (!prefersReduced) requestAnimationFrame(renderWorld);
     }
-    requestAnimationFrame(tick);
+    requestAnimationFrame(renderWorld);
   }
 
-  /* ==================== 3. CASCADING CURRICULUM PICKER (LAZY-LOADED REAL DATA) ==================== */
+  /* ==================== 3. COUNTRY-FILTERED OFFICIAL CURRICULA MARQUEE ==================== */
+  const COUNTRY_MARQUEE = {
+    au: {
+      sub: 'Official Australian curriculum authorities & state boards',
+      items: [
+        { type: 'word', text: 'ACARA', tag: 'National' },
+        { type: 'img', src: '/assets/img/boards/nesa.png', alt: 'NESA New South Wales' },
+        { type: 'img', src: '/assets/img/boards/vcaa.png', alt: 'VCAA Victoria' },
+        { type: 'img', src: '/assets/img/boards/qcaa.png', alt: 'QCAA Queensland' },
+        { type: 'word', text: 'SCSA WA', tag: 'WA' },
+        { type: 'word', text: 'SACE', tag: 'SA' },
+        { type: 'word', text: 'TASC', tag: 'TAS' },
+        { type: 'word', text: 'ACT BSSS', tag: 'ACT' }
+      ]
+    },
+    uk: {
+      sub: 'Official UK curriculum authorities & exam boards',
+      items: [
+        { type: 'word', text: 'UK DfE', tag: 'England' },
+        { type: 'img', src: '/assets/img/boards/aqa.svg', alt: 'AQA' },
+        { type: 'img', src: '/assets/img/boards/pearson.svg', alt: 'Pearson Edexcel' },
+        { type: 'img', src: '/assets/img/boards/ocr.svg', alt: 'Cambridge OCR' },
+        { type: 'word', text: 'WJEC', tag: 'Wales' },
+        { type: 'img', src: '/assets/img/boards/sqa.png', alt: 'SQA Scotland' },
+        { type: 'word', text: 'CCEA', tag: 'N. Ireland' }
+      ]
+    },
+    in: {
+      sub: 'Official Indian national & state education boards',
+      items: [
+        { type: 'img', src: '/assets/img/boards/ncert.svg', alt: 'NCERT India' },
+        { type: 'img', src: '/assets/img/boards/cbse.svg', alt: 'CBSE India' },
+        { type: 'img', src: '/assets/img/boards/cisce.png', alt: 'CISCE India' },
+        { type: 'word', text: 'MSBSHSE', tag: 'Maharashtra' },
+        { type: 'word', text: 'TNSCERT', tag: 'Tamil Nadu' },
+        { type: 'word', text: 'KSEAB', tag: 'Karnataka' },
+        { type: 'word', text: 'UPMSP', tag: 'Uttar Pradesh' }
+      ]
+    },
+    pk: {
+      sub: 'Official Pakistani federal, provincial & international boards',
+      items: [
+        { type: 'img', src: '/assets/img/boards/fbise.png', alt: 'FBISE Pakistan' },
+        { type: 'word', text: 'NCC Pakistan', tag: 'National' },
+        { type: 'img', src: '/assets/img/boards/cambridge.svg', alt: 'Cambridge International' },
+        { type: 'word', text: 'BISE Lahore', tag: 'Punjab' },
+        { type: 'word', text: 'BSEK Karachi', tag: 'Sindh' },
+        { type: 'word', text: 'BISE Peshawar', tag: 'KP' }
+      ]
+    }
+  };
+
+  function renderCountryMarquee(code) {
+    const cfg = COUNTRY_MARQUEE[code] || COUNTRY_MARQUEE.au;
+    const track = document.getElementById('boards-marquee-track');
+    const subEl = document.querySelector('.marquee-sub');
+    if (subEl) subEl.textContent = cfg.sub;
+    if (!track) return;
+
+    const buildGroup = (hidden) => cfg.items.map(it => {
+      const wrap = document.createElement('div');
+      wrap.className = 'marquee-item';
+      if (hidden) wrap.setAttribute('aria-hidden', 'true');
+      if (it.type === 'img') {
+        const img = document.createElement('img');
+        img.src = it.src;
+        img.alt = hidden ? '' : it.alt;
+        img.loading = 'eager';
+        wrap.appendChild(img);
+      } else {
+        const w = document.createElement('span');
+        w.className = 'board-wordmark';
+        w.textContent = it.text;
+        const t = document.createElement('span');
+        t.className = 'board-tag';
+        t.textContent = it.tag;
+        wrap.appendChild(w);
+        wrap.appendChild(t);
+      }
+      return wrap;
+    });
+
+    track.innerHTML = '';
+    // 2 copies per half-track (4 total) guarantees seamless infinite scroll with zero gaps even on ultra-wide screens
+    [false, true, true, true].forEach(hidden => {
+      buildGroup(hidden).forEach(el => track.appendChild(el));
+    });
+  }
+
+  /* ==================== 4. CASCADING CURRICULUM PICKER (LAZY-LOADED REAL DATA) ==================== */
   const countryCache = {};
   let selectedCountry = 'au';
   let selectedCourseObj = null;
@@ -274,22 +531,10 @@
   const LABEL_TO_CODE = { 'Australia': 'au', 'United Kingdom': 'uk', 'India': 'in', 'Pakistan': 'pk' };
   const DEFAULT_REGION = { au: 'NSW', uk: 'England', in: 'National', pk: 'Federal/ICT' };
   const COUNTRY_SUMMARY = {
-    au: {
-      stats: '8 states & territories · 1,279 official courses',
-      boards: ['ACARA', 'NESA', 'VCAA', 'QCAA', 'SCSA', 'SACE', 'TASC', 'ACT BSSS']
-    },
-    uk: {
-      stats: '4 nations · 1,144 official courses',
-      boards: ['DfE', 'AQA', 'Pearson', 'OCR', 'WJEC', 'SQA', 'CCEA']
-    },
-    in: {
-      stats: '36 states/UTs & national boards · 820 official courses',
-      boards: ['NCERT', 'CBSE', 'CISCE']
-    },
-    pk: {
-      stats: '7 provinces/territories & federal · 616 official courses',
-      boards: ['FBISE', 'NCC', 'Cambridge']
-    }
+    au: { stats: '8 states & territories · 1,279 official courses', boards: ['ACARA', 'NESA', 'VCAA', 'QCAA', 'SCSA', 'SACE', 'TASC', 'ACT BSSS'] },
+    uk: { stats: '4 nations · 1,144 official courses', boards: ['DfE', 'AQA', 'Pearson', 'OCR', 'WJEC', 'SQA', 'CCEA'] },
+    in: { stats: '36 states/UTs & national boards · 820 official courses', boards: ['NCERT', 'CBSE', 'CISCE'] },
+    pk: { stats: '7 provinces/territories & federal · 616 official courses', boards: ['FBISE', 'NCC', 'Cambridge'] }
   };
 
   function flagMarkup(code) {
@@ -298,10 +543,9 @@
   }
 
   function syncCountryAcrossPage(code) {
-    if (audTabLearner) {
-      audTabLearner.textContent = code === 'uk' ? 'Pupils' : 'Students';
-    }
+    if (audTabLearner) audTabLearner.textContent = code === 'uk' ? 'Pupils' : 'Students';
     renderTeacherHeatmap(code);
+    renderCountryMarquee(code);
 
     document.querySelectorAll('.flag-pill').forEach(btn => {
       const active = btn.getAttribute('data-country') === code;
@@ -394,7 +638,6 @@
       opt.textContent = y;
       yearSelect.appendChild(opt);
     });
-    // Pick a rich middle/secondary default year when available
     const niceYear = years.find(y => /Year 7|Year 10|Grade 9|Class 10/i.test(y)) || years[0];
     if (niceYear) yearSelect.value = niceYear;
     renderBoards(data);
@@ -411,7 +654,6 @@
     const summary = selectedCourseObj.country + ' · ' + selectedCourseObj.region + ' · ' + selectedCourseObj.year + ' · ' + courseName;
     if (selectionText) selectionText.textContent = summary;
     if (selectionBar) selectionBar.hidden = false;
-    // Prefill footer waitlist form immediately
     const footerCountry = document.getElementById('footer-country');
     const footerCtx = document.getElementById('footer-curriculum-context');
     const prefillPill = document.getElementById('waitlist-prefill-pill');
@@ -441,7 +683,6 @@
 
       const card = document.createElement('div');
       card.className = 'board-card';
-
       const head = document.createElement('div');
       head.className = 'board-card-head';
       const title = document.createElement('div');
@@ -524,7 +765,7 @@
     });
   }
 
-  /* ==================== 4. AUDIENCE TABS (STUDENTS/PUPILS · PARENTS · TEACHERS) ==================== */
+  /* ==================== 5. AUDIENCE TABS (STUDENTS/PUPILS · PARENTS · TEACHERS) ==================== */
   document.querySelectorAll('.audience-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       const aud = tab.getAttribute('data-aud');
@@ -539,11 +780,10 @@
     });
   });
 
-  // Companion Growth Stage Interactive Toggle
   const GROWTH_STAGES = {
     egg: { pct: 24, offset: 229, title: 'Stage 1 · Forest Egg', sub: 'Complete your first 3 objectives to hatch', scale: '0.78' },
-    sprout: { pct: 54, offset: 138, title: 'Stage 2 · Fern Sprout', sub: 'Unlocks guided hints & practice arena', scale: '0.9' },
-    companion: { pct: 78, offset: 66, title: 'Stage 3 · Fern Companion', sub: 'Unlocks adaptive hints & new biomes', scale: '1' }
+    sprout: { pct: 54, offset: 138, title: 'Stage 2 · Fern Hatchling', sub: 'Unlocks guided hints & practice arena', scale: '0.9' },
+    companion: { pct: 78, offset: 66, title: 'Stage 3 · Fern Companion', sub: 'Unlocks adaptive hints & cottage decor', scale: '1' }
   };
   document.querySelectorAll('.growth-pill').forEach(pill => {
     pill.addEventListener('click', () => {
@@ -563,7 +803,6 @@
     });
   });
 
-  // Parent Safety Interactive Pills (always locked ON with crisp confirmation)
   document.querySelectorAll('.safety-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
       btn.classList.add('is-pulse');
@@ -571,52 +810,39 @@
     });
   });
 
-  // Teacher Heatmap by Country
   const TEACHER_DATA = {
-    au: {
-      chip: 'Classroom Heatmap · ACARA v9',
-      cells: [
-        { code: 'AC9M7A01', topic: 'Algebraic expressions', pct: 88, level: 'high' },
-        { code: 'AC9M7A02', topic: 'Linear equations', pct: 76, level: 'mid' },
-        { code: 'AC9S7U01', topic: 'Cell structure', pct: 91, level: 'high' },
-        { code: 'AC9S7U04', topic: 'Balanced forces', pct: 54, level: 'gap' },
-        { code: 'AC9M7G01', topic: 'Angle relationships', pct: 82, level: 'high' },
-        { code: 'AC9S7U03', topic: 'Energy transfers', pct: 64, level: 'mid' }
-      ]
-    },
-    uk: {
-      chip: 'Classroom Heatmap · AQA / DfE',
-      cells: [
-        { code: 'AQA 8300-A1', topic: 'Algebraic notation', pct: 86, level: 'high' },
-        { code: 'AQA 8300-A17', topic: 'Linear equations', pct: 74, level: 'mid' },
-        { code: 'AQA 8461-4.1', topic: 'Cell biology', pct: 92, level: 'high' },
-        { code: 'AQA 8463-4.2', topic: 'Electric circuits', pct: 52, level: 'gap' },
-        { code: 'AQA 8300-G3', topic: 'Angles & polygons', pct: 81, level: 'high' },
-        { code: 'AQA 8461-4.4', topic: 'Bioenergetics', pct: 67, level: 'mid' }
-      ]
-    },
-    in: {
-      chip: 'Classroom Heatmap · NCERT / CBSE',
-      cells: [
-        { code: 'CBSE-M-03', topic: 'Linear equations', pct: 84, level: 'high' },
-        { code: 'CBSE-M-04', topic: 'Quadratic equations', pct: 69, level: 'mid' },
-        { code: 'CBSE-S-06', topic: 'Life processes', pct: 90, level: 'high' },
-        { code: 'CBSE-S-12', topic: 'Electricity (Ohm’s Law)', pct: 56, level: 'gap' },
-        { code: 'CBSE-M-06', topic: 'Triangles', pct: 79, level: 'high' },
-        { code: 'CBSE-S-01', topic: 'Chemical reactions', pct: 71, level: 'mid' }
-      ]
-    },
-    pk: {
-      chip: 'Classroom Heatmap · FBISE / NCC',
-      cells: [
-        { code: 'FBISE-M9-04', topic: 'Algebraic expressions', pct: 85, level: 'high' },
-        { code: 'FBISE-M9-07', topic: 'Linear equations', pct: 73, level: 'mid' },
-        { code: 'FBISE-B9-04', topic: 'Cells & tissues', pct: 89, level: 'high' },
-        { code: 'FBISE-P9-14', topic: 'Current electricity', pct: 55, level: 'gap' },
-        { code: 'FBISE-M9-10', topic: 'Congruent triangles', pct: 80, level: 'high' },
-        { code: 'FBISE-B9-07', topic: 'Bioenergetics', pct: 66, level: 'mid' }
-      ]
-    }
+    au: { chip: 'Classroom Heatmap · ACARA v9', cells: [
+      { code: 'AC9M7A01', topic: 'Algebraic expressions', pct: 88, level: 'high' },
+      { code: 'AC9M7A02', topic: 'Linear equations', pct: 76, level: 'mid' },
+      { code: 'AC9S7U01', topic: 'Cell structure', pct: 91, level: 'high' },
+      { code: 'AC9S7U04', topic: 'Balanced forces', pct: 54, level: 'gap' },
+      { code: 'AC9M7G01', topic: 'Angle relationships', pct: 82, level: 'high' },
+      { code: 'AC9S7U03', topic: 'Energy transfers', pct: 64, level: 'mid' }
+    ]},
+    uk: { chip: 'Classroom Heatmap · AQA / DfE', cells: [
+      { code: 'AQA 8300-A1', topic: 'Algebraic notation', pct: 86, level: 'high' },
+      { code: 'AQA 8300-A17', topic: 'Linear equations', pct: 74, level: 'mid' },
+      { code: 'AQA 8461-4.1', topic: 'Cell biology', pct: 92, level: 'high' },
+      { code: 'AQA 8463-4.2', topic: 'Electric circuits', pct: 52, level: 'gap' },
+      { code: 'AQA 8300-G3', topic: 'Angles & polygons', pct: 81, level: 'high' },
+      { code: 'AQA 8461-4.4', topic: 'Bioenergetics', pct: 67, level: 'mid' }
+    ]},
+    in: { chip: 'Classroom Heatmap · NCERT / CBSE', cells: [
+      { code: 'CBSE-M-03', topic: 'Linear equations', pct: 84, level: 'high' },
+      { code: 'CBSE-M-04', topic: 'Quadratic equations', pct: 69, level: 'mid' },
+      { code: 'CBSE-S-06', topic: 'Life processes', pct: 90, level: 'high' },
+      { code: 'CBSE-S-12', topic: 'Electricity (Ohm’s Law)', pct: 56, level: 'gap' },
+      { code: 'CBSE-M-06', topic: 'Triangles', pct: 79, level: 'high' },
+      { code: 'CBSE-S-01', topic: 'Chemical reactions', pct: 71, level: 'mid' }
+    ]},
+    pk: { chip: 'Classroom Heatmap · FBISE / NCC', cells: [
+      { code: 'FBISE-M9-04', topic: 'Algebraic expressions', pct: 85, level: 'high' },
+      { code: 'FBISE-M9-07', topic: 'Linear equations', pct: 73, level: 'mid' },
+      { code: 'FBISE-B9-04', topic: 'Cells & tissues', pct: 89, level: 'high' },
+      { code: 'FBISE-P9-14', topic: 'Current electricity', pct: 55, level: 'gap' },
+      { code: 'FBISE-M9-10', topic: 'Congruent triangles', pct: 80, level: 'high' },
+      { code: 'FBISE-B9-07', topic: 'Bioenergetics', pct: 66, level: 'mid' }
+    ]}
   };
 
   function renderTeacherHeatmap(code) {
@@ -635,9 +861,7 @@
       btn.addEventListener('click', () => {
         grid.querySelectorAll('.hm-cell').forEach(c => c.classList.remove('is-selected'));
         btn.classList.add('is-selected');
-        if (cap) {
-          cap.textContent = cell.code + ' · ' + cell.topic + ' — ' + cell.pct + '% class mastery' + (cell.level === 'gap' ? ' (recommended 5-min recap)' : '');
-        }
+        if (cap) cap.textContent = cell.code + ' · ' + cell.topic + ' — ' + cell.pct + '% class mastery' + (cell.level === 'gap' ? ' (recommended 5-min recap)' : '');
       });
       grid.appendChild(btn);
     });
@@ -645,51 +869,130 @@
     if (cap && gap) cap.textContent = gap.code + ' · ' + gap.topic + ' — ' + gap.pct + '% class mastery (recommended 5-min recap)';
   }
 
-  // Initial load, restoring a previously chosen country when present
+  /* ==================== 6. AI COMPANION EMOTIONAL LOOP + 16-BIT HOME ==================== */
+  let loopComp = 'fern';
+  let loopEvo = 'companion';
+  let loopAcc = 'none';
+
+  const LOOP_QUOTES = {
+    fern: {
+      egg: '“Warming up! Complete 3 syllabus quests to hatch Fern.”',
+      hatchling: '“Sprout hatched! Guided hints & forest trails unlocked.”',
+      companion: '“Ready to explore? Let’s break this into two clean steps.”'
+    },
+    ember: {
+      egg: '“A warm amber egg glows softly. Master 3 quests to hatch!”',
+      hatchling: '“Ember popped out! Rapid Arena fluency unlocked.”',
+      companion: '“Tough problem? Take the first shot — I’ve got your back.”'
+    },
+    luna: {
+      egg: '“Starlight shimmers around the shell. Almost ready to hatch.”',
+      hatchling: '“Luna opened starry eyes! Calm step-by-step hints unlocked.”',
+      companion: '“Notice what stays constant on both sides.”'
+    }
+  };
+
+  const ACC_SVGS = {
+    none: '',
+    crown: '<svg viewBox="0 0 48 24" class="acc-svg acc-crown"><polygon points="4,20 8,6 18,14 24,2 30,14 40,6 44,20" fill="#F4C76B" stroke="#123E35" stroke-width="2.5"/><rect x="21" y="10" width="6" height="6" fill="#D9F5BB"/></svg>',
+    scarf: '<svg viewBox="0 0 64 24" class="acc-svg acc-scarf"><rect x="10" y="4" width="44" height="10" rx="4" fill="#20644F" stroke="#123E35" stroke-width="2.5"/><rect x="40" y="10" width="12" height="12" rx="2" fill="#D9F5BB" stroke="#123E35" stroke-width="2"/></svg>',
+    satchel: '<svg viewBox="0 0 40 36" class="acc-svg acc-satchel"><rect x="6" y="10" width="28" height="22" rx="4" fill="#8C5B38" stroke="#123E35" stroke-width="2.5"/><rect x="6" y="10" width="28" height="9" rx="3" fill="#B57B4C" stroke="#123E35" stroke-width="2"/><rect x="17" y="16" width="6" height="6" fill="#F4C76B"/></svg>'
+  };
+
+  function playLoopSparkle() {
+    const burst = document.getElementById('loop-sparkle-burst');
+    if (!burst) return;
+    burst.classList.remove('is-bursting');
+    void burst.offsetWidth;
+    burst.classList.add('is-bursting');
+  }
+
+  function updateCompanionLoop() {
+    const eggSvg = document.getElementById('loop-egg-svg');
+    const spriteWrap = document.getElementById('loop-sprite-wrap');
+    const spriteImg = document.getElementById('loop-sprite-img');
+    const homeComp = document.getElementById('home-room-companion');
+    const accOverlay = document.getElementById('loop-acc-overlay');
+    const quotePill = document.getElementById('loop-quote-pill');
+    const lvlBadge = document.getElementById('loop-level-badge');
+
+    const src = '/assets/img/companion-' + loopComp + '-16bit.webp';
+    if (spriteImg) {
+      spriteImg.src = src;
+      spriteImg.classList.toggle('is-hatchling', loopEvo === 'hatchling');
+    }
+    if (homeComp) homeComp.src = src;
+
+    const isEgg = loopEvo === 'egg';
+    if (eggSvg) eggSvg.hidden = !isEgg;
+    if (spriteWrap) spriteWrap.hidden = isEgg;
+    if (accOverlay) accOverlay.innerHTML = isEgg ? '' : (ACC_SVGS[loopAcc] || '');
+    if (quotePill && LOOP_QUOTES[loopComp]) quotePill.textContent = LOOP_QUOTES[loopComp][loopEvo];
+    if (lvlBadge) {
+      lvlBadge.textContent = loopEvo === 'egg' ? 'Lv. 1 · Hatching' : (loopEvo === 'hatchling' ? 'Lv. 3 · Evolving' : 'Lv. 7 · Mastered');
+    }
+  }
+
+  document.querySelectorAll('[data-loop-comp]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      loopComp = btn.getAttribute('data-loop-comp') || 'fern';
+      document.querySelectorAll('[data-loop-comp]').forEach(b => {
+        const a = b === btn;
+        b.classList.toggle('is-active', a);
+        b.setAttribute('aria-selected', String(a));
+      });
+      playLoopSparkle();
+      updateCompanionLoop();
+    });
+  });
+
+  document.querySelectorAll('[data-evo]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      loopEvo = btn.getAttribute('data-evo') || 'companion';
+      document.querySelectorAll('[data-evo]').forEach(b => b.classList.toggle('is-active', b === btn));
+      playLoopSparkle();
+      updateCompanionLoop();
+    });
+  });
+
+  document.querySelectorAll('[data-acc]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      loopAcc = btn.getAttribute('data-acc') || 'none';
+      document.querySelectorAll('[data-acc]').forEach(b => b.classList.toggle('is-active', b === btn));
+      if (loopEvo === 'egg') {
+        loopEvo = 'companion';
+        document.querySelectorAll('[data-evo]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-evo') === 'companion'));
+      }
+      playLoopSparkle();
+      updateCompanionLoop();
+    });
+  });
+
+  // 16-Bit Home Decor Toggles
+  document.querySelectorAll('[data-decor]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-decor');
+      const el = document.getElementById('decor-' + id);
+      const on = btn.classList.toggle('is-active');
+      if (el) {
+        el.classList.toggle('is-placed', on);
+      }
+      const count = document.querySelectorAll('[data-decor].is-active').length;
+      const countEl = document.getElementById('home-decor-count');
+      if (countEl) countEl.textContent = count + (count === 1 ? ' item placed' : ' items placed');
+    });
+  });
+
+  /* ==================== 7. INITIAL COUNTRY SYNC ==================== */
   let initialCountry = 'au';
   try {
     const saved = localStorage.getItem('boule_country');
     if (saved && COUNTRY_LABELS[saved]) initialCountry = saved;
   } catch {}
   applyCountry(initialCountry);
+  updateCompanionLoop();
 
-  /* ==================== 5. COMPANION POSES ==================== */
-  const POSE_QUOTES = {
-    fern: {
-      explore: '“Let’s break this into two clean steps.”',
-      hint: '“Look for the green stacks catching light.”',
-      celebrate: '“Clean solve! New biome unlocked.”'
-    },
-    ember: {
-      explore: '“Tough problem? Take the first shot.”',
-      hint: '“Plug in x = 4 to check both sides.”',
-      celebrate: '“Boom! Summit cleared.”'
-    },
-    luna: {
-      explore: '“Notice what stays constant on both sides.”',
-      hint: '“Check the sign before you expand.”',
-      celebrate: '“Quiet precision. Objective locked.”'
-    }
-  };
-
-  document.querySelectorAll('.companion-card').forEach(card => {
-    const comp = card.getAttribute('data-comp');
-    const quoteEl = card.querySelector('[data-quote]');
-    card.querySelectorAll('.pose-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pose = btn.getAttribute('data-pose');
-        card.querySelectorAll('.pose-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-        card.classList.remove('pose-explore', 'pose-hint', 'pose-celebrate');
-        void card.offsetWidth;
-        card.classList.add('pose-' + pose);
-        if (quoteEl && POSE_QUOTES[comp] && POSE_QUOTES[comp][pose]) {
-          quoteEl.textContent = POSE_QUOTES[comp][pose];
-        }
-      });
-    });
-  });
-
-  /* ==================== 6. WAITLIST FORMS (GROK BUILD API + GRACEFUL FALLBACK) ==================== */
+  /* ==================== 8. WAITLIST FORMS (GROK BUILD API + GRACEFUL FALLBACK) ==================== */
   const WAITLIST_ENDPOINT = 'https://boule.apps.grok.bot/api/waitlist';
 
   document.querySelectorAll('[data-waitlist-form]').forEach(form => {
@@ -731,9 +1034,7 @@
         curriculum: ctxInput ? ctxInput.value : (selectedCourseObj ? selectedCourseObj.course : '')
       };
 
-      try {
-        localStorage.setItem('boule_waitlist_entry', JSON.stringify({ ...payload, ts: Date.now() }));
-      } catch {}
+      try { localStorage.setItem('boule_waitlist_entry', JSON.stringify({ ...payload, ts: Date.now() })); } catch {}
 
       try {
         const res = await fetch(WAITLIST_ENDPOINT, {
@@ -743,16 +1044,11 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok !== false) {
-          statusEl.className = 'waitlist-status is-ok';
-          statusEl.textContent = data.message || 'You’re on the Boule waitlist! We’ll notify you when ' + payload.country + ' opens.';
-          emailInput.value = '';
-        } else {
-          // Graceful confirmation if backend is still private/auth-gated
-          statusEl.className = 'waitlist-status is-ok';
-          statusEl.textContent = 'Spot reserved for ' + payload.country + '! We’ll notify you as early access opens.';
-          emailInput.value = '';
-        }
+        statusEl.className = 'waitlist-status is-ok';
+        statusEl.textContent = (res.ok && data.message)
+          ? data.message
+          : 'Spot reserved for ' + payload.country + '! We’ll notify you as early access opens.';
+        emailInput.value = '';
       } catch {
         statusEl.className = 'waitlist-status is-ok';
         statusEl.textContent = 'Spot reserved for ' + payload.country + '! We’ll notify you as early access opens.';
