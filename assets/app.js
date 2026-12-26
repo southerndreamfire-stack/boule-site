@@ -553,7 +553,7 @@
 
   function syncCountryAcrossPage(code) {
     if (audTabLearner) audTabLearner.textContent = code === 'uk' ? 'Pupils' : 'Students';
-    renderTeacherHeatmap(code);
+    renderParentDashboard(code);
     renderCountryMarquee(code);
 
     document.querySelectorAll('.flag-pill').forEach(btn => {
@@ -779,7 +779,7 @@
     });
   }
 
-  /* ==================== 5. AUDIENCE TABS (STUDENTS/PUPILS · PARENTS · TEACHERS) ==================== */
+  /* ==================== 5. AUDIENCE TABS (STUDENTS/PUPILS · PARENTS) ==================== */
   document.querySelectorAll('.audience-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       const aud = tab.getAttribute('data-aud');
@@ -824,64 +824,199 @@
     });
   });
 
-  const TEACHER_DATA = {
-    au: { chip: 'Classroom Heatmap · ACARA v9', cells: [
-      { code: 'AC9M7A01', topic: 'Algebraic expressions', pct: 88, level: 'high' },
-      { code: 'AC9M7A02', topic: 'Linear equations', pct: 76, level: 'mid' },
-      { code: 'AC9S7U01', topic: 'Cell structure', pct: 91, level: 'high' },
-      { code: 'AC9S7U04', topic: 'Balanced forces', pct: 54, level: 'gap' },
-      { code: 'AC9M7G01', topic: 'Angle relationships', pct: 82, level: 'high' },
-      { code: 'AC9S7U03', topic: 'Energy transfers', pct: 64, level: 'mid' }
-    ]},
-    uk: { chip: 'Classroom Heatmap · AQA / DfE', cells: [
-      { code: 'AQA 8300-A1', topic: 'Algebraic notation', pct: 86, level: 'high' },
-      { code: 'AQA 8300-A17', topic: 'Linear equations', pct: 74, level: 'mid' },
-      { code: 'AQA 8461-4.1', topic: 'Cell biology', pct: 92, level: 'high' },
-      { code: 'AQA 8463-4.2', topic: 'Electric circuits', pct: 52, level: 'gap' },
-      { code: 'AQA 8300-G3', topic: 'Angles & polygons', pct: 81, level: 'high' },
-      { code: 'AQA 8461-4.4', topic: 'Bioenergetics', pct: 67, level: 'mid' }
-    ]},
-    in: { chip: 'Classroom Heatmap · NCERT / CBSE', cells: [
-      { code: 'CBSE-M-03', topic: 'Linear equations', pct: 84, level: 'high' },
-      { code: 'CBSE-M-04', topic: 'Quadratic equations', pct: 69, level: 'mid' },
-      { code: 'CBSE-S-06', topic: 'Life processes', pct: 90, level: 'high' },
-      { code: 'CBSE-S-12', topic: 'Electricity (Ohm’s Law)', pct: 56, level: 'gap' },
-      { code: 'CBSE-M-06', topic: 'Triangles', pct: 79, level: 'high' },
-      { code: 'CBSE-S-01', topic: 'Chemical reactions', pct: 71, level: 'mid' }
-    ]},
-    pk: { chip: 'Classroom Heatmap · FBISE / NCC', cells: [
-      { code: 'FBISE-M9-04', topic: 'Algebraic expressions', pct: 85, level: 'high' },
-      { code: 'FBISE-M9-07', topic: 'Linear equations', pct: 73, level: 'mid' },
-      { code: 'FBISE-B9-04', topic: 'Cells & tissues', pct: 89, level: 'high' },
-      { code: 'FBISE-P9-14', topic: 'Current electricity', pct: 55, level: 'gap' },
-      { code: 'FBISE-M9-10', topic: 'Congruent triangles', pct: 80, level: 'high' },
-      { code: 'FBISE-B9-07', topic: 'Bioenergetics', pct: 66, level: 'mid' }
-    ]}
+  /* ==================== 5b. MULTI-CHILD PARENT DASHBOARD ==================== */
+  const PDASH_SYLLABUS = {
+    au: ['Year 7 NSW', 'Year 10 NSW', 'Year 8 NSW'],
+    uk: ['Year 7 KS3', 'Year 10 GCSE', 'Year 8 KS3'],
+    in: ['Class 7 CBSE', 'Class 10 CBSE', 'Class 8 CBSE'],
+    pk: ['Grade 7 FBISE', 'Grade 10 FBISE', 'Grade 8 FBISE']
   };
+  const PDASH_KIDS = [
+    {
+      id: 'mia', name: 'Mia', comp: 'fern',
+      mastery: 78, cleared: 4,
+      subjects: { maths: 84, bio: 72, eng: 68 },
+      week: [62, 40, 78, 28, 70, 18, 46], sessions: 4,
+      boss: 72, bossState: 'Building',
+      ticker: ['Mia cleared Biology LO 4 Checkpoint · 92%', 'Mia finished Maths LO 3 · 88%']
+    },
+    {
+      id: 'leo', name: 'Leo', comp: 'ember',
+      mastery: 86, cleared: 6,
+      subjects: { maths: 91, bio: 79, eng: 83 },
+      week: [48, 74, 56, 82, 64, 36, 22], sessions: 5,
+      boss: 91, bossState: 'Ready',
+      ticker: ['Leo unlocked Boss Battle Practice', 'Leo cleared English LO 6 Checkpoint · 81%']
+    },
+    {
+      id: 'asha', name: 'Asha', comp: 'luna',
+      mastery: 64, cleared: 3,
+      subjects: { maths: 70, bio: 66, eng: 74 },
+      week: [34, 58, 42, 66, 50, 24, 38], sessions: 3,
+      boss: 58, bossState: 'Building',
+      ticker: ['Asha cleared Biology LO 3 Checkpoint · 86%', 'Asha finished English LO 2 · 79%']
+    }
+  ];
+  const PDASH_RING = 289.03;
+  let pdashIndex = 0;
+  let pdashManual = false;
+  let pdashTickerStep = 0;
+  let pdashCountry = selectedCountry || 'au';
+  let pdashLoGen = 0;
+  const pdashReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function renderTeacherHeatmap(code) {
-    const grid = document.getElementById('teacher-heatmap');
-    const chip = document.getElementById('teacher-board-chip');
-    const cap = document.getElementById('teacher-heatmap-caption');
-    const cfg = TEACHER_DATA[code] || TEACHER_DATA.au;
-    if (chip) chip.textContent = cfg.chip;
-    if (!grid) return;
-    grid.innerHTML = '';
-    cfg.cells.forEach((cell, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hm-cell hm-' + cell.level + (idx === 3 ? ' is-selected' : '');
-      btn.innerHTML = '<span class="hm-code">' + cell.code + '</span><strong class="hm-pct">' + cell.pct + '%</strong>';
-      btn.addEventListener('click', () => {
-        grid.querySelectorAll('.hm-cell').forEach(c => c.classList.remove('is-selected'));
-        btn.classList.add('is-selected');
-        if (cap) cap.textContent = cell.code + ' · ' + cell.topic + ' — ' + cell.pct + '% class mastery' + (cell.level === 'gap' ? ' (recommended 5-min recap)' : '');
-      });
-      grid.appendChild(btn);
-    });
-    const gap = cfg.cells[3];
-    if (cap && gap) cap.textContent = gap.code + ' · ' + gap.topic + ' — ' + gap.pct + '% class mastery (recommended 5-min recap)';
+  function pdashTween(el, from, to, suffix) {
+    if (!el) return;
+    if (pdashReduce) { el.textContent = Math.round(to) + suffix; return; }
+    const start = performance.now();
+    const dur = 620;
+    function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(from + (to - from) * eased) + suffix;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
+
+  function pdashReadNum(el) {
+    if (!el) return 0;
+    const n = parseInt(String(el.textContent).replace(/[^0-9]/g, ''), 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function renderParentDashboard(code, animateLo) {
+    if (code) pdashCountry = code;
+    const kid = PDASH_KIDS[pdashIndex];
+    if (!kid || !document.getElementById('parent-dashboard')) return;
+    const labels = PDASH_SYLLABUS[pdashCountry] || PDASH_SYLLABUS.au;
+
+    document.querySelectorAll('.pdash-kid').forEach(btn => {
+      const active = btn.getAttribute('data-kid') === kid.id;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    const nameEl = document.getElementById('pdash-child-name');
+    const sylEl = document.getElementById('pdash-child-syllabus');
+    const avatar = document.getElementById('pdash-avatar');
+    if (nameEl) nameEl.textContent = kid.name;
+    if (sylEl) sylEl.textContent = labels[pdashIndex] || labels[0];
+    if (avatar) {
+      avatar.src = '/assets/img/companion-' + kid.comp + '-16bit.webp';
+      avatar.style.transform = 'scale(0.92)';
+      requestAnimationFrame(() => { avatar.style.transform = 'scale(1)'; });
+    }
+
+    const arc = document.getElementById('pdash-ring-arc');
+    const pctEl = document.getElementById('pdash-ring-pct');
+    if (arc) arc.setAttribute('stroke-dashoffset', String(PDASH_RING * (1 - kid.mastery / 100)));
+    pdashTween(pctEl, pdashReadNum(pctEl), kid.mastery, '%');
+
+    const loCount = document.getElementById('pdash-lo-count');
+    if (loCount) loCount.textContent = kid.cleared + ' of 8 cleared';
+    const los = document.querySelectorAll('#pdash-lo-track .pdash-lo');
+    los.forEach((li, i) => {
+      li.classList.remove('is-cleared', 'is-current');
+      if (!animateLo || pdashReduce) {
+        if (i < kid.cleared) li.classList.add('is-cleared');
+        if (i === kid.cleared - 1) li.classList.add('is-current');
+      }
+    });
+    const loGen = ++pdashLoGen;
+    if (animateLo && !pdashReduce) {
+      for (let i = 0; i < kid.cleared; i++) {
+        setTimeout(() => {
+          if (loGen !== pdashLoGen) return;
+          const li = los[i];
+          if (!li) return;
+          li.classList.add('is-cleared');
+          los.forEach(x => x.classList.remove('is-current'));
+          li.classList.add('is-current');
+        }, 90 * (i + 1));
+      }
+    }
+
+    [['maths', 'pdash-maths'], ['bio', 'pdash-bio'], ['eng', 'pdash-eng']].forEach(pair => {
+      const fill = document.getElementById(pair[1] + '-fill');
+      const val = document.getElementById(pair[1] + '-val');
+      const next = kid.subjects[pair[0]];
+      if (fill) fill.style.width = next + '%';
+      pdashTween(val, pdashReadNum(val), next, '%');
+    });
+
+    const days = document.querySelectorAll('#pdash-week-bars .pdash-day i');
+    days.forEach((bar, i) => { bar.style.height = (kid.week[i] || 12) + '%'; });
+    const weekMeta = document.getElementById('pdash-week-meta');
+    if (weekMeta) weekMeta.textContent = kid.sessions + ' sessions';
+
+    const boss = document.getElementById('pdash-boss');
+    const bossVal = document.getElementById('pdash-boss-val');
+    const bossState = document.getElementById('pdash-boss-state');
+    if (bossVal) bossVal.textContent = kid.boss + '%';
+    if (bossState) bossState.textContent = kid.bossState;
+    if (boss) {
+      boss.classList.toggle('is-ready', kid.bossState === 'Ready');
+      boss.setAttribute('aria-pressed', String(kid.bossState === 'Ready'));
+    }
+
+    pdashTickerStep = 0;
+    setParentTicker(kid.ticker[0]);
+  }
+
+  function setParentTicker(text) {
+    const el = document.getElementById('pdash-ticker-text');
+    if (!el) return;
+    if (pdashReduce) { el.textContent = text; return; }
+    el.classList.add('is-swap');
+    setTimeout(() => {
+      el.textContent = text;
+      el.classList.remove('is-swap');
+    }, 220);
+  }
+
+  function selectParentChild(index, manual) {
+    pdashIndex = (index + PDASH_KIDS.length) % PDASH_KIDS.length;
+    if (manual) pdashManual = true;
+    renderParentDashboard(pdashCountry, true);
+  }
+
+  document.querySelectorAll('.pdash-kid').forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectParentChild(idx, true));
+  });
+
+  document.querySelectorAll('.pdash-ctrl').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const on = !btn.classList.contains('is-on');
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  });
+
+  const pdashBoss = document.getElementById('pdash-boss');
+  if (pdashBoss) {
+    pdashBoss.addEventListener('click', () => {
+      pdashBoss.classList.add('is-pulse');
+      setTimeout(() => pdashBoss.classList.remove('is-pulse'), 280);
+    });
+  }
+
+  if (!pdashReduce) {
+    setInterval(() => {
+      if (pdashManual) return;
+      const panel = document.getElementById('aud-panel-parents');
+      if (panel && !panel.classList.contains('is-active')) return;
+      selectParentChild(pdashIndex + 1, false);
+    }, 4200);
+    setInterval(() => {
+      const kid = PDASH_KIDS[pdashIndex];
+      if (!kid) return;
+      pdashTickerStep = (pdashTickerStep + 1) % kid.ticker.length;
+      setParentTicker(kid.ticker[pdashTickerStep]);
+    }, 2800);
+  }
+
+  renderParentDashboard(selectedCountry || 'au', false);
 
   /* ==================== 6. AI COMPANION STUDIO (REAL FITTED 16-BIT GEAR) ==================== */
   let loopComp = 'fern';
