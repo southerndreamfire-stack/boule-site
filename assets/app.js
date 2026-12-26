@@ -1366,6 +1366,8 @@
     const WORLDS = [
       {
         key: 'biology',
+        companion: 'fern',
+        companionName: 'Fern',
         tab: 'Biology · Living Forest',
         name: 'Living Forest Sanctuary',
         meta: 'GCSE Biology · UK AQA',
@@ -1376,6 +1378,8 @@
       },
       {
         key: 'physics',
+        companion: 'ember',
+        companionName: 'Ember',
         tab: 'Physics · Rocket Foundry',
         name: 'Rocket Foundry & Skyworks',
         meta: 'Year 10 Science · Australia ACARA',
@@ -1386,6 +1390,8 @@
       },
       {
         key: 'arabic',
+        companion: 'luna',
+        companionName: 'Luna',
         tab: 'Arabic · Desert Oasis',
         name: 'Starlit Desert Oasis & Lantern Bazaar',
         meta: 'GCSE Arabic · UK Pearson',
@@ -1396,6 +1402,8 @@
       },
       {
         key: 'chinese',
+        companion: 'fern',
+        companionName: 'Fern',
         tab: 'Chinese · Wudang Mountains',
         name: 'Misty Wudang Mountain Temples',
         meta: 'GCSE Chinese (Mandarin) · UK AQA',
@@ -1407,7 +1415,7 @@
     ];
 
     const slides = heroSlideshow.querySelectorAll('.hero-world-slide');
-    const tabs = heroSlideshow.querySelectorAll('.hero-world-tabs .world-pill');
+    const tabs = heroSlideshow.querySelectorAll('.hero-world-dots .hero-world-dot');
     const nameEl = document.getElementById('hero-world-name');
     const metaEl = document.getElementById('hero-world-meta');
     const questsEl = document.getElementById('hero-world-quests');
@@ -1440,6 +1448,13 @@
         activeEl.appendChild(document.createTextNode(' — ' + w.activePlace));
       }
       if (bossEl) bossEl.textContent = w.boss;
+      const compImg = document.getElementById('hero-world-companion-img');
+      const compName = document.getElementById('hero-world-companion-name');
+      const compCard = document.getElementById('hero-world-companion');
+      if (compImg) compImg.src = '/assets/img/companion-' + w.companion + '-16bit.webp';
+      if (compName) compName.textContent = w.companionName;
+      if (compCard) compCard.setAttribute('data-companion', w.companion);
+      heroSlideshow.setAttribute('data-world', w.key);
       if (statusEl) statusEl.textContent = w.tab;
     }
 
@@ -1451,5 +1466,102 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); showWorld(current - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); showWorld(current + 1); }
     });
+
+    // Touch swipe
+    const viewport = document.getElementById('hero-world-viewport');
+    let touchX = null, touchY = null;
+    if (viewport) {
+      viewport.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchX;
+        const dy = t.clientY - touchY;
+        touchX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          showWorld(current + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+    }
+
+    // Subtle ambient animation layer per world (particles only, never a companion sprite)
+    const ambient = document.getElementById('hero-world-ambient');
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (ambient && viewport && !reduceMotion) {
+      const ctx = ambient.getContext('2d');
+      let W = 0, H = 0, dpr = 1;
+      function resize() {
+        const r = viewport.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = Math.max(1, Math.round(r.width));
+        H = Math.max(1, Math.round(r.height));
+        ambient.width = Math.round(W * dpr);
+        ambient.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const parts = Array.from({ length: 34 }, () => ({
+        x: Math.random(), y: Math.random(), p: Math.random() * Math.PI * 2,
+        s: rnd(0.6, 1.4), v: rnd(0.5, 1.2)
+      }));
+      let visible = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(viewport);
+      }
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (visible && !document.hidden) {
+          const key = heroSlideshow.getAttribute('data-world') || 'biology';
+          ctx.clearRect(0, 0, W, H);
+          const t = now / 1000;
+          for (const q of parts) {
+            if (key === 'biology') {
+              q.y -= dt * 0.018 * q.v; q.x += Math.sin(t * 0.6 + q.p) * dt * 0.006;
+              if (q.y < -0.02) { q.y = 1.02; q.x = Math.random(); }
+              const glow = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.8 + q.p));
+              ctx.fillStyle = 'rgba(255, 244, 170, ' + glow.toFixed(3) + ')';
+              ctx.beginPath(); ctx.arc(q.x * W, q.y * H, 1.8 * q.s, 0, Math.PI * 2); ctx.fill();
+            } else if (key === 'physics') {
+              q.y -= dt * 0.035 * q.v; q.x += dt * 0.012 * q.v;
+              if (q.y < -0.02) { q.y = 1.02; q.x = Math.random(); }
+              if (q.x > 1.02) q.x = -0.02;
+              const a = 0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t * 3 + q.p));
+              ctx.fillStyle = 'rgba(255, 176, 84, ' + a.toFixed(3) + ')';
+              ctx.fillRect(q.x * W, q.y * H, 2.2 * q.s, 2.2 * q.s);
+            } else if (key === 'arabic') {
+              q.y -= dt * 0.012 * q.v; q.x += Math.sin(t * 0.5 + q.p) * dt * 0.008;
+              if (q.y < -0.02) { q.y = 1.02; q.x = Math.random(); }
+              const a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 2.4 + q.p));
+              const g = ctx.createRadialGradient(q.x * W, q.y * H, 0, q.x * W, q.y * H, 7 * q.s);
+              g.addColorStop(0, 'rgba(255, 196, 110, ' + a.toFixed(3) + ')');
+              g.addColorStop(1, 'rgba(255, 196, 110, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(q.x * W, q.y * H, 7 * q.s, 0, Math.PI * 2); ctx.fill();
+            } else {
+              q.x += dt * 0.02 * q.v; q.y += Math.sin(t * 0.8 + q.p) * dt * 0.01 + dt * 0.004;
+              if (q.x > 1.02) { q.x = -0.02; q.y = Math.random(); }
+              if (q.y > 1.02) q.y = -0.02;
+              if (q.s > 1.1) {
+                ctx.fillStyle = 'rgba(255, 214, 224, 0.55)';
+                ctx.beginPath(); ctx.ellipse(q.x * W, q.y * H, 3.2, 1.8, t * 0.7 + q.p, 0, Math.PI * 2); ctx.fill();
+              } else {
+                ctx.fillStyle = 'rgba(236, 244, 240, 0.10)';
+                ctx.beginPath(); ctx.ellipse(q.x * W, q.y * H, 70 * q.s, 16 * q.s, 0, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
   }
 })();
