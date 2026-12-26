@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css?v=9" />
   <link rel="stylesheet" href="/assets/curriculum-nav.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai/","logo":"https://boule.ai/favicon.svg","slogan":"Learning is a game.","description":"Curriculum-aligned AI learning adventure built on 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan."},{"@type":"WebSite","@id":"https://boule.ai/#website","url":"https://boule.ai/","name":"Boule.ai","publisher":{"@id":"https://boule.ai/#organization"}},{"@type":"SoftwareApplication","name":"Boule","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://boule.ai/","description":"Learning is a game. Official curricula, sequential Learning Objective quests, LO Checkpoints, timed Final Exam Boss Battles, and a personal 16-bit AI tutor companion."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries and official curricula does Boule cover?","acceptedAnswer":{"@type":"Answer","text":"Boule covers 3,860 verified official courses across Australia (ACARA, NESA, VCAA, QCAA, SCSA, SACE, TASC, BSSS), the United Kingdom (AQA, Pearson Edexcel, OCR, WJEC, Eduqas, SQA, CCEA, Cambridge International, DfE), India (CBSE, CISCE, NCERT, NIOS, State Boards), and Pakistan (FBISE, Cambridge International, AKU-EB, NCC, provincial boards)."}},{"@type":"Question","name":"How do Story Mode and Focus Mode work?","acceptedAnswer":{"@type":"Answer","text":"Students can switch anytime between Story Mode (a cozy 16-bit quest adventure with their AI companion) and Focus Mode (a calm, distraction-free revision layout) covering the exact same official syllabus."}}]}]}</script>
 </head>
@@ -463,88 +463,16 @@
       </div>
     </section>
 
-    <!-- ==================== CLUSTER 3: VISUAL AUDIENCE SECTION (STUDENTS/PUPILS · PARENTS) ==================== -->
+    <!-- ==================== CLUSTER 3: PARENTS & CONTROL ==================== -->
     <section class="section section-alt" id="audience">
       <div class="container">
         <div class="section-header reveal">
-          <h2 class="section-title">Built for students and parents.</h2>
+          <h2 class="section-title">Built for parents. Clear visibility and control.</h2>
         </div>
 
         <div class="audience-shell reveal">
-          <div class="audience-tabs" role="tablist" aria-label="Choose your role">
-            <button type="button" class="audience-tab is-active" data-aud="learner" id="aud-tab-learner" role="tab" aria-selected="true">Students</button>
-            <button type="button" class="audience-tab" data-aud="parents" role="tab" aria-selected="false">Parents</button>
-          </div>
-
-          <!-- PANEL A: STUDENTS / PUPILS (QUEST MAP DASHBOARD) -->
-          <div class="audience-panel is-active" id="aud-panel-learner" aria-hidden="false">
-            <div class="sdash sq-app" id="student-dashboard">
-              <aside class="sq-side">
-                <div class="sq-brand">
-                  <svg viewBox="0 0 40 44" fill="none" aria-hidden="true" class="sq-brand-mark">
-                    <path d="M8 6V27C8 33.6274 13.3726 39 20 39C26.6274 39 32 33.6274 32 27C32 20.3726 26.6274 15 20 15C17.4 15 15.05 15.82 13.15 17.22" stroke="#123E35" stroke-width="5.6" stroke-linecap="round"/>
-                    <circle cx="29.5" cy="7.5" r="3.6" fill="#20644F"/>
-                  </svg>
-                  <strong>boule</strong>
-                </div>
-                <div class="sq-profile">
-                  <strong>Mia</strong>
-                  <span id="sq-profile-year">Year 7</span>
-                </div>
-                <div class="sq-courses" role="tablist" aria-label="Courses">
-                  <button type="button" class="sq-course is-active" data-scourse="bio" role="tab" aria-selected="true">Biology</button>
-                  <button type="button" class="sq-course" data-scourse="maths" role="tab" aria-selected="false">Maths</button>
-                  <button type="button" class="sq-course" data-scourse="eng" role="tab" aria-selected="false">English</button>
-                </div>
-                <div class="sq-companion">
-                  <img src="/assets/img/companion-fern-16bit.webp" alt="" class="pixel-art" id="sq-comp-img" width="52" height="52" />
-                  <div>
-                    <strong id="sq-comp-label">Fern · Lv. 7</strong>
-                    <span id="sq-comp-hint">LO 4 is next</span>
-                  </div>
-                </div>
-              </aside>
-
-              <div class="sq-main">
-                <div class="sq-top">
-                  <strong id="sdash-course-title">Year 7 Biology · NSW</strong>
-                  <div class="sq-progress">
-                    <span id="sq-progress-label">3 of 5 LOs</span>
-                    <div class="sq-progress-track" aria-hidden="true"><i id="sq-progress-fill" style="width:60%"></i></div>
-                  </div>
-                </div>
-                <div class="sq-map-wrap" id="sq-map-wrap">
-                  <canvas id="sq-map-canvas" aria-label="Quest map"></canvas>
-                  <div class="sq-nodes" id="sq-nodes"></div>
-                </div>
-                <div class="sq-action">
-                  <div class="sq-action-copy">
-                    <strong id="sq-node-title">LO 4 · Cell Respiration</strong>
-                    <span id="sq-node-sub">Checkpoint unlocks LO 5</span>
-                  </div>
-                  <button type="button" class="btn btn-primary" id="sq-action-btn">Start quest →</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="aud-highlights aud-highlights-row">
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Official syllabus quests</strong></div>
-              </div>
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Guided AI companion hints</strong></div>
-              </div>
-              <div class="aud-highlight">
-                <span class="aud-dot"></span>
-                <div><strong>Timed Boss Battle exam prep</strong></div>
-              </div>
-            </div>
-          </div>
-
           <!-- PANEL B: PARENTS -->
-          <div class="audience-panel" id="aud-panel-parents" aria-hidden="true" inert>
+          <div class="audience-panel is-active" id="aud-panel-parents">
             <div class="pdash" id="parent-dashboard">
               <div class="pdash-head">
                 <div class="pdash-title">
@@ -669,15 +597,15 @@
             <div class="aud-highlights aud-highlights-row">
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Every child on one family account</strong></div>
+                <div><strong>Live syllabus mastery across every child</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Real syllabus progress</strong></div>
+                <div><strong>Screen-time, mode, and safety controls</strong></div>
               </div>
               <div class="aud-highlight">
                 <span class="aud-dot"></span>
-                <div><strong>Parent controls for study time</strong></div>
+                <div><strong>Private, ad-free study with calm progress</strong></div>
               </div>
             </div>
           </div>
@@ -901,7 +829,7 @@
     </div>
   </footer>
 
-  <script src="/assets/app.js" defer></script>
+  <script src="/assets/app.js?v=9" defer></script>
   <script src="/assets/curriculum-nav.js" defer></script>
 </body>
 </html>
