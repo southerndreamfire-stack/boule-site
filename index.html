@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boule — Master your world. Curriculum-aligned AI learning adventure</title>
-  <meta name="description" content="A game worth playing. A curriculum worth mastering. A companion that grows with you. Built on 3,859 official courses across Australia, the UK, India, and Pakistan." />
+  <title>Boule.ai — Learning is a game</title>
+  <meta name="description" content="Boule.ai — Learning is a game. Official curricula, a cozy 16-bit adventure, and an AI tutor companion for students in Australia, the UK, India, and Pakistan." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://boule.ai/" />
-  <meta property="og:title" content="Boule — Master your world." />
+  <meta property="og:title" content="Boule.ai — Learning is a game" />
   <meta property="og:description" content="A curriculum-aligned AI learning adventure with a companion that grows with you. Join the waitlist for Australia, the UK, India, and Pakistan." />
   <meta property="og:image" content="https://boule.ai/assets/img/og-boule.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Boule — Master your world." />
+  <meta name="twitter:title" content="Boule.ai — Learning is a game" />
   <meta name="twitter:description" content="A game worth playing. A curriculum worth mastering. A companion that grows with you." />
   <meta name="twitter:image" content="https://boule.ai/assets/img/og-boule.jpg" />
 
@@ -84,9 +84,9 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-title">Master <span class="accent">your world.</span></h1>
+          <h1 class="hero-title">Learning is a <span class="accent">game.</span></h1>
           <p class="hero-sub">
-            A game worth playing. Your official curriculum. A personal AI companion that learns with you.
+            Official curricula, a cozy 16-bit adventure, and an AI companion that learns with you.
           </p>
 
           <!-- Hero Waitlist Form -->
@@ -473,133 +473,53 @@
             <button type="button" class="audience-tab" data-aud="parents" role="tab" aria-selected="false">Parents</button>
           </div>
 
-          <!-- PANEL A: STUDENTS / PUPILS (REAL-APP WORKSPACE BLUEPRINT) -->
-          <div class="audience-panel is-active" id="aud-panel-learner">
-            <div class="sdash" id="student-dashboard">
-              <!-- Modular Course Switcher Header -->
-              <div class="sdash-head">
-                <div class="sdash-course-meta">
+          <!-- PANEL A: STUDENTS / PUPILS (QUEST MAP DASHBOARD) -->
+          <div class="audience-panel is-active" id="aud-panel-learner" aria-hidden="false">
+            <div class="sdash sq-app" id="student-dashboard">
+              <aside class="sq-side">
+                <div class="sq-brand">
+                  <svg viewBox="0 0 40 44" fill="none" aria-hidden="true" class="sq-brand-mark">
+                    <path d="M8 6V27C8 33.6274 13.3726 39 20 39C26.6274 39 32 33.6274 32 27C32 20.3726 26.6274 15 20 15C17.4 15 15.05 15.82 13.15 17.22" stroke="#123E35" stroke-width="5.6" stroke-linecap="round"/>
+                    <circle cx="29.5" cy="7.5" r="3.6" fill="#20644F"/>
+                  </svg>
+                  <strong>boule</strong>
+                </div>
+                <div class="sq-profile">
+                  <strong>Mia</strong>
+                  <span id="sq-profile-year">Year 7</span>
+                </div>
+                <div class="sq-courses" role="tablist" aria-label="Courses">
+                  <button type="button" class="sq-course is-active" data-scourse="bio" role="tab" aria-selected="true">Biology</button>
+                  <button type="button" class="sq-course" data-scourse="maths" role="tab" aria-selected="false">Maths</button>
+                  <button type="button" class="sq-course" data-scourse="eng" role="tab" aria-selected="false">English</button>
+                </div>
+                <div class="sq-companion">
+                  <img src="/assets/img/companion-fern-16bit.webp" alt="" class="pixel-art" id="sq-comp-img" width="52" height="52" />
+                  <div>
+                    <strong id="sq-comp-label">Fern · Lv. 7</strong>
+                    <span id="sq-comp-hint">LO 4 is next</span>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="sq-main">
+                <div class="sq-top">
                   <strong id="sdash-course-title">Year 7 Biology · NSW</strong>
-                  <div class="sdash-course-pills" role="tablist" aria-label="Switch course">
-                    <button type="button" class="sdash-cpill is-active" data-scourse="bio" role="tab" aria-selected="true">Biology</button>
-                    <button type="button" class="sdash-cpill" data-scourse="maths" role="tab" aria-selected="false">Maths</button>
-                    <button type="button" class="sdash-cpill" data-scourse="eng" role="tab" aria-selected="false">English</button>
+                  <div class="sq-progress">
+                    <span id="sq-progress-label">3 of 5 LOs</span>
+                    <div class="sq-progress-track" aria-hidden="true"><i id="sq-progress-fill" style="width:60%"></i></div>
                   </div>
                 </div>
-                <div class="sdash-status-pills">
-                  <div class="sdash-comp-badge">
-                    <img src="/assets/img/companion-fern-16bit.webp" alt="" class="pixel-art" width="26" height="26" id="sdash-comp-img" />
-                    <span id="sdash-comp-label">Fern · Lv. 7</span>
-                  </div>
-                  <div class="sdash-xp-badge" id="sdash-xp-badge">1,420 XP</div>
+                <div class="sq-map-wrap" id="sq-map-wrap">
+                  <canvas id="sq-map-canvas" aria-label="Quest map"></canvas>
+                  <div class="sq-nodes" id="sq-nodes"></div>
                 </div>
-              </div>
-
-              <!-- Sequential Course Progression Track: LO1 -> LO5 -> Boss Battle -->
-              <div class="sdash-map-card">
-                <div class="sdash-block-head">
-                  <strong>Course progression</strong>
-                  <span id="sdash-map-meta">LO 4 in progress</span>
-                </div>
-                <ol class="sdash-track" id="sdash-track" aria-label="Learning objective progression">
-                  <li class="sdash-node is-cleared">
-                    <span class="sdash-dot">✓</span>
-                    <span class="sdash-nlabel">LO1</span>
-                  </li>
-                  <li class="sdash-node is-cleared">
-                    <span class="sdash-dot">✓</span>
-                    <span class="sdash-nlabel">LO2</span>
-                  </li>
-                  <li class="sdash-node is-cleared">
-                    <span class="sdash-dot">✓</span>
-                    <span class="sdash-nlabel">LO3</span>
-                  </li>
-                  <li class="sdash-node is-active" id="sdash-node-lo4">
-                    <span class="sdash-dot">LO4</span>
-                    <span class="sdash-nlabel">Active</span>
-                  </li>
-                  <li class="sdash-node" id="sdash-node-lo5">
-                    <span class="sdash-dot">LO5</span>
-                    <span class="sdash-nlabel">Next</span>
-                  </li>
-                  <li class="sdash-node sdash-node-boss" id="sdash-node-boss">
-                    <span class="sdash-dot">★</span>
-                    <span class="sdash-nlabel">Boss Battle</span>
-                    <span class="sdash-nsub">Timed · After LO5</span>
-                  </li>
-                </ol>
-              </div>
-
-              <!-- Interactive 3-State Live Workspace + AI Companion Dock -->
-              <div class="sdash-workspace">
-                <div class="sdash-stage-card">
-                  <div class="sdash-mode-tabs" role="tablist" aria-label="Student workspace state">
-                    <button type="button" class="sdash-mtab is-active" data-sview="quest" role="tab" aria-selected="true">Active Quest</button>
-                    <button type="button" class="sdash-mtab" data-sview="checkpoint" role="tab" aria-selected="false">LO Checkpoint</button>
-                    <button type="button" class="sdash-mtab" data-sview="boss" role="tab" aria-selected="false">Boss Battle</button>
+                <div class="sq-action">
+                  <div class="sq-action-copy">
+                    <strong id="sq-node-title">LO 4 · Cell Respiration</strong>
+                    <span id="sq-node-sub">Checkpoint unlocks LO 5</span>
                   </div>
-
-                  <!-- State 1: Active Quest -->
-                  <div class="sdash-view is-active" id="sdash-view-quest">
-                    <div class="sdash-view-top">
-                      <strong id="sdash-quest-title">LO 4 · Cell Respiration</strong>
-                      <span class="sdash-pill-mint" id="sdash-quest-tasks">3 of 4 tasks</span>
-                    </div>
-                    <div class="sdash-prog-track"><div class="sdash-prog-fill" id="sdash-quest-fill" style="width:75%"></div></div>
-                    <div class="sdash-quest-foot">
-                      <span class="sdash-quest-step" id="sdash-quest-step">Task 4: Compare aerobic &amp; anaerobic energy yield</span>
-                      <button type="button" class="btn btn-primary btn-sm" id="sdash-continue-btn">Continue quest →</button>
-                    </div>
-                  </div>
-
-                  <!-- State 2: LO Checkpoint -->
-                  <div class="sdash-view" id="sdash-view-checkpoint">
-                    <div class="sdash-check-grid">
-                      <svg viewBox="0 0 112 112" class="sdash-score-ring" aria-hidden="true">
-                        <circle cx="56" cy="56" r="44" fill="none" stroke="#E3EAE5" stroke-width="9"/>
-                        <circle cx="56" cy="56" r="44" fill="none" stroke="#20644F" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="22.1" id="sdash-check-arc" transform="rotate(-90 56 56)"/>
-                        <text x="56" y="54" text-anchor="middle" font-size="21" font-weight="800" fill="#123E35" id="sdash-check-pct">92%</text>
-                        <text x="56" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#465E5A">Score</text>
-                      </svg>
-                      <div class="sdash-check-meta">
-                        <strong id="sdash-check-title">LO 4 Checkpoint Quiz</strong>
-                        <span class="sdash-pill-mint" id="sdash-check-unlock">✓ LO 5 Unlocked</span>
-                        <span class="sdash-check-sub">11 of 12 syllabus items mastered</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- State 3: Boss Battle -->
-                  <div class="sdash-view" id="sdash-view-boss">
-                    <div class="sdash-view-top">
-                      <strong>Final Exam Boss Battle</strong>
-                      <div class="sdash-boss-toggle" role="group" aria-label="Boss Battle mode">
-                        <button type="button" class="sdash-btog" data-bmode="practice">Untimed Practice</button>
-                        <button type="button" class="sdash-btog is-active" data-bmode="timed">Timed Exam · 45 min</button>
-                      </div>
-                    </div>
-                    <div class="sdash-readiness-row">
-                      <span>Exam readiness</span>
-                      <div class="sdash-prog-track"><div class="sdash-prog-fill" id="sdash-boss-fill" style="width:84%"></div></div>
-                      <strong id="sdash-boss-pct">84%</strong>
-                    </div>
-                    <div class="sdash-quest-foot">
-                      <span class="sdash-quest-step" id="sdash-boss-note">Full past-paper timing · Unlocks after LO5</span>
-                      <span class="sdash-pill-dark" id="sdash-boss-mode-pill">45:00 Timer</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Live AI Companion Dock -->
-                <div class="sdash-dock">
-                  <div class="sdash-dock-head">
-                    <img src="/assets/img/companion-fern-16bit.webp" alt="" class="pixel-art" width="46" height="46" id="sdash-dock-avatar" />
-                    <div>
-                      <strong>Fern · AI Guide</strong>
-                      <span id="sdash-dock-tag">Live hint</span>
-                    </div>
-                  </div>
-                  <p class="sdash-dock-msg" id="sdash-dock-msg">“Track where oxygen enters: aerobic respiration releases far more ATP in mitochondria.”</p>
+                  <button type="button" class="btn btn-primary" id="sq-action-btn">Start quest →</button>
                 </div>
               </div>
             </div>
@@ -621,7 +541,7 @@
           </div>
 
           <!-- PANEL B: PARENTS -->
-          <div class="audience-panel" id="aud-panel-parents">
+          <div class="audience-panel" id="aud-panel-parents" aria-hidden="true" inert>
             <div class="pdash" id="parent-dashboard">
               <div class="pdash-head">
                 <div class="pdash-title">

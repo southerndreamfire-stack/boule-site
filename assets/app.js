@@ -790,173 +790,238 @@
         t.setAttribute('aria-selected', String(active));
       });
       document.querySelectorAll('.audience-panel').forEach(p => {
-        p.classList.toggle('is-active', p.id === 'aud-panel-' + aud);
+        const active = p.id === 'aud-panel-' + aud;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-hidden', String(!active));
+        if (active) p.removeAttribute('inert');
+        else p.setAttribute('inert', '');
       });
+      if (aud === 'learner' && typeof drawQuestMap === 'function') drawQuestMap();
     });
   });
 
-  /* ==================== 5a. STUDENT WORKSPACE UI BLUEPRINT ==================== */
-  const SDASH_COURSES = {
+  /* ==================== 5a. STUDENT QUEST MAP DASHBOARD ==================== */
+  const SQ_PROFILE = { au: 'Year 7', uk: 'Year 7', in: 'Class 7', pk: 'Grade 7' };
+  const SQ_COURSES = {
     bio: {
       titles: { au: 'Year 7 Biology · NSW', uk: 'Year 10 GCSE Biology · AQA', in: 'Class 10 Science · CBSE', pk: 'Grade 10 Biology · FBISE' },
-      comp: 'fern', compLabel: 'Fern · Lv. 7', xp: 1420,
-      questTitle: 'LO 4 · Cell Respiration',
-      questStep: 'Task 4: Compare aerobic & anaerobic energy yield',
-      checkTitle: 'LO 4 Checkpoint Quiz', checkScore: 92,
-      readiness: 84,
-      hints: {
-        quest: '“Track where oxygen enters: aerobic respiration releases far more ATP in mitochondria.”',
-        checkpoint: '“92% on LO 4! You nailed respiration equations — LO 5 is unlocked.”',
-        boss: '“84% ready for the 45-minute Boss Battle. One quick LO 5 pass locks it in.”'
-      }
+      comp: 'fern', compLabel: 'Fern · Lv. 7', hint: 'LO 4 is next',
+      nodes: [
+        { id: 'lo1', short: '1', cap: 'LO 1 ✓', title: 'LO 1 · Plant Cells', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.12, y: 0.70 },
+        { id: 'lo2', short: '2', cap: 'LO 2 ✓', title: 'LO 2 · Photosynthesis', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.28, y: 0.46 },
+        { id: 'lo3', short: '3', cap: 'LO 3 ✓', title: 'LO 3 · Ecosystems', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.44, y: 0.66 },
+        { id: 'lo4', short: '4', cap: 'LO 4 ● Current', title: 'LO 4 · Cell Respiration', sub: 'Checkpoint unlocks LO 5', state: 'current', x: 0.58, y: 0.38 },
+        { id: 'lo5', short: '5', cap: 'LO 5 🔒', title: 'LO 5 · Living Systems', sub: 'Unlocks after LO 4', state: 'locked', x: 0.74, y: 0.60 },
+        { id: 'boss', short: '★', cap: 'Boss Battle', title: 'Boss Battle · Final Exam', sub: 'Timed · Unlocks after LO 5', state: 'boss', x: 0.88, y: 0.30 }
+      ]
     },
     maths: {
       titles: { au: 'Year 7 Maths · NSW', uk: 'Year 10 GCSE Maths · AQA', in: 'Class 10 Maths · CBSE', pk: 'Grade 10 Maths · FBISE' },
-      comp: 'ember', compLabel: 'Ember · Lv. 8', xp: 1680,
-      questTitle: 'LO 4 · Linear Equations',
-      questStep: 'Task 4: Solve two-step equations with brackets',
-      checkTitle: 'LO 4 Checkpoint Quiz', checkScore: 95,
-      readiness: 88,
-      hints: {
-        quest: '“Keep both sides balanced — clear the constant before dividing by the coefficient.”',
-        checkpoint: '“95% mastery! Clean working on every step — LO 5 is open.”',
-        boss: '“88% ready. Timed Boss Battle builds exam-day pacing with zero guesswork.”'
-      }
+      comp: 'ember', compLabel: 'Ember · Lv. 8', hint: 'LO 4 is next',
+      nodes: [
+        { id: 'lo1', short: '1', cap: 'LO 1 ✓', title: 'LO 1 · Number Patterns', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.12, y: 0.70 },
+        { id: 'lo2', short: '2', cap: 'LO 2 ✓', title: 'LO 2 · Fractions', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.28, y: 0.46 },
+        { id: 'lo3', short: '3', cap: 'LO 3 ✓', title: 'LO 3 · Algebra Basics', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.44, y: 0.66 },
+        { id: 'lo4', short: '4', cap: 'LO 4 ● Current', title: 'LO 4 · Linear Equations', sub: 'Checkpoint unlocks LO 5', state: 'current', x: 0.58, y: 0.38 },
+        { id: 'lo5', short: '5', cap: 'LO 5 🔒', title: 'LO 5 · Inequalities', sub: 'Unlocks after LO 4', state: 'locked', x: 0.74, y: 0.60 },
+        { id: 'boss', short: '★', cap: 'Boss Battle', title: 'Boss Battle · Final Exam', sub: 'Timed · Unlocks after LO 5', state: 'boss', x: 0.88, y: 0.30 }
+      ]
     },
     eng: {
       titles: { au: 'Year 7 English · NSW', uk: 'Year 10 GCSE English · AQA', in: 'Class 10 English · CBSE', pk: 'Grade 10 English · FBISE' },
-      comp: 'luna', compLabel: 'Luna · Lv. 6', xp: 1290,
-      questTitle: 'LO 4 · Persuasive Structure',
-      questStep: 'Task 4: Pair evidence with a clear analytical claim',
-      checkTitle: 'LO 4 Checkpoint Quiz', checkScore: 89,
-      readiness: 81,
-      hints: {
-        quest: '“Lead with your claim, then weave in one short quote to prove why it works.”',
-        checkpoint: '“89% on LO 4! Strong paragraph flow — LO 5 is ready when you are.”',
-        boss: '“81% ready for the timed essay Boss Battle. Focus on tight topic sentences.”'
-      }
+      comp: 'luna', compLabel: 'Luna · Lv. 6', hint: 'LO 4 is next',
+      nodes: [
+        { id: 'lo1', short: '1', cap: 'LO 1 ✓', title: 'LO 1 · Reading for Detail', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.12, y: 0.70 },
+        { id: 'lo2', short: '2', cap: 'LO 2 ✓', title: 'LO 2 · Narrative Voice', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.28, y: 0.46 },
+        { id: 'lo3', short: '3', cap: 'LO 3 ✓', title: 'LO 3 · Paragraph Craft', sub: 'Cleared · Checkpoint passed', state: 'cleared', x: 0.44, y: 0.66 },
+        { id: 'lo4', short: '4', cap: 'LO 4 ● Current', title: 'LO 4 · Persuasive Structure', sub: 'Checkpoint unlocks LO 5', state: 'current', x: 0.58, y: 0.38 },
+        { id: 'lo5', short: '5', cap: 'LO 5 🔒', title: 'LO 5 · Essay Planning', sub: 'Unlocks after LO 4', state: 'locked', x: 0.74, y: 0.60 },
+        { id: 'boss', short: '★', cap: 'Boss Battle', title: 'Boss Battle · Final Exam', sub: 'Timed · Unlocks after LO 5', state: 'boss', x: 0.88, y: 0.30 }
+      ]
     }
   };
-  const SDASH_VIEWS = ['quest', 'checkpoint', 'boss'];
-  const SDASH_RING = 276.46;
-  let sdashCountry = selectedCountry || 'au';
-  let sdashCourse = 'bio';
-  let sdashView = 'quest';
-  let sdashManual = false;
-  let sdashTaskDone = 3;
-  let sdashBossMode = 'timed';
-  const sdashReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sqCountry = selectedCountry || 'au';
+  let sqCourse = 'bio';
+  let sqSelected = 'lo4';
+  const sqReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sqMapImg = new Image();
+  sqMapImg.src = '/assets/img/hero-16bit-cozy.webp';
+  const sqSprites = {};
+  ['fern', 'ember', 'luna'].forEach(n => {
+    const im = new Image();
+    im.src = '/assets/img/companion-' + n + '-16bit.webp';
+    sqSprites[n] = im;
+  });
+  let sqRaf = 0;
+
+  function sqCfg() { return SQ_COURSES[sqCourse] || SQ_COURSES.bio; }
+
+  function placeQuestNodes() {
+    const host = document.getElementById('sq-nodes');
+    if (!host) return;
+    const cfg = sqCfg();
+    host.innerHTML = '';
+    cfg.nodes.forEach(node => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sq-node-btn is-' + node.state + (sqSelected === node.id ? ' is-selected' : '');
+      btn.style.left = (node.x * 100) + '%';
+      btn.style.top = (node.y * 100) + '%';
+      btn.setAttribute('aria-label', node.title);
+      btn.disabled = node.state === 'locked';
+      btn.textContent = node.state === 'cleared' ? '✓' : (node.state === 'locked' ? '🔒' : node.short);
+      const cap = document.createElement('span');
+      cap.className = 'sq-node-cap';
+      cap.textContent = node.cap;
+      btn.appendChild(cap);
+      btn.addEventListener('click', () => {
+        if (node.state === 'locked') return;
+        sqSelected = node.id;
+        renderStudentDashboard();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function drawQuestMap(ts) {
+    const canvas = document.getElementById('sq-map-canvas');
+    const wrap = document.getElementById('sq-map-wrap');
+    if (!canvas || !wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, w, h);
+
+    if (sqMapImg.complete && sqMapImg.naturalWidth) {
+      const ir = sqMapImg.naturalWidth / sqMapImg.naturalHeight;
+      const wr = w / h;
+      let dw = w, dh = h, dx = 0, dy = 0;
+      if (ir > wr) { dh = h; dw = h * ir; dx = (w - dw) / 2; }
+      else { dw = w; dh = w / ir; dy = (h - dh) / 2; }
+      ctx.drawImage(sqMapImg, dx, dy, dw, dh);
+    } else {
+      ctx.fillStyle = '#20644F';
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.fillStyle = 'rgba(18, 62, 53, 0.18)';
+    ctx.fillRect(0, 0, w, h);
+
+    const t = sqReduce ? 0 : (ts || 0) / 1000;
+    const cfg = sqCfg();
+    const pts = cfg.nodes.map(n => ({ x: n.x * w, y: n.y * h }));
+
+    // Winding stepping-stone trail
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const steps = 7;
+      for (let s = 1; s < steps; s++) {
+        const p = s / steps;
+        const x = a.x + (b.x - a.x) * p;
+        const y = a.y + (b.y - a.y) * p + Math.sin(p * Math.PI) * (i % 2 === 0 ? -10 : 10);
+        ctx.fillStyle = '#E7D7A8';
+        ctx.fillRect(Math.round(x) - 4, Math.round(y) - 3, 9, 6);
+        ctx.fillStyle = '#CDB87A';
+        ctx.fillRect(Math.round(x) - 4, Math.round(y) + 2, 9, 2);
+      }
+    }
+
+    // Gentle swaying grass pixels
+    for (let i = 0; i < 18; i++) {
+      const gx = ((i * 97) % Math.max(1, w - 8)) + 4;
+      const gy = h - 16 - (i % 5) * 7;
+      const sway = sqReduce ? 0 : Math.round(Math.sin(t * 1.6 + i) * 2);
+      ctx.fillStyle = i % 2 ? '#D9F5BB' : '#7BC47A';
+      ctx.fillRect(gx + sway, gy, 3, 8);
+      ctx.fillRect(gx + 4 - sway, gy + 2, 3, 6);
+    }
+
+    // Pixel castle / sanctuary at the Boss Battle node
+    const boss = pts[pts.length - 1];
+    const cx = Math.round(boss.x - 8);
+    const cy = Math.round(boss.y - 78);
+    ctx.fillStyle = '#1B4A40';
+    ctx.fillRect(cx - 26, cy + 16, 52, 30);
+    ctx.fillRect(cx - 34, cy + 4, 16, 42);
+    ctx.fillRect(cx + 18, cy + 4, 16, 42);
+    ctx.fillStyle = '#F4C76B';
+    ctx.fillRect(cx - 32, cy - 6, 12, 10);
+    ctx.fillRect(cx + 20, cy - 6, 12, 10);
+    ctx.fillRect(cx - 6, cy + 4, 12, 10);
+    ctx.fillStyle = '#D9F5BB';
+    ctx.fillRect(cx - 7, cy + 28, 14, 18);
+    ctx.fillStyle = '#8ED8FF';
+    ctx.fillRect(cx - 28, cy + 16, 6, 8);
+    ctx.fillRect(cx + 22, cy + 16, 6, 8);
+
+    // Companion marker bobbing beside current LO 4
+    const current = cfg.nodes.find(n => n.state === 'current') || cfg.nodes[3];
+    const sprite = sqSprites[cfg.comp];
+    if (sprite && sprite.complete && sprite.naturalWidth) {
+      const bob = sqReduce ? 0 : Math.sin(t * 2.4) * 4;
+      const sx = current.x * w + 28;
+      const sy = current.y * h - 18 + bob;
+      ctx.drawImage(sprite, sx, sy, 42, 42);
+    }
+
+    if (!sqReduce) sqRaf = requestAnimationFrame(drawQuestMap);
+  }
 
   function renderStudentDashboard(code) {
-    if (code) sdashCountry = code;
+    if (code) sqCountry = code;
     if (!document.getElementById('student-dashboard')) return;
-    const cfg = SDASH_COURSES[sdashCourse] || SDASH_COURSES.bio;
-
+    const cfg = sqCfg();
     const titleEl = document.getElementById('sdash-course-title');
-    if (titleEl) titleEl.textContent = cfg.titles[sdashCountry] || cfg.titles.au;
+    if (titleEl) titleEl.textContent = cfg.titles[sqCountry] || cfg.titles.au;
+    const yearEl = document.getElementById('sq-profile-year');
+    if (yearEl) yearEl.textContent = SQ_PROFILE[sqCountry] || SQ_PROFILE.au;
 
-    const compImg = document.getElementById('sdash-comp-img');
-    const dockAv = document.getElementById('sdash-dock-avatar');
-    const compLbl = document.getElementById('sdash-comp-label');
-    const xpEl = document.getElementById('sdash-xp-badge');
-    const src = '/assets/img/companion-' + cfg.comp + '-16bit.webp';
-    if (compImg) compImg.src = src;
-    if (dockAv) dockAv.src = src;
-    if (compLbl) compLbl.textContent = cfg.compLabel;
-    if (xpEl) xpEl.textContent = (cfg.xp + (sdashTaskDone === 4 ? 40 : 0)).toLocaleString() + ' XP';
+    const img = document.getElementById('sq-comp-img');
+    const lbl = document.getElementById('sq-comp-label');
+    const hint = document.getElementById('sq-comp-hint');
+    if (img) img.src = '/assets/img/companion-' + cfg.comp + '-16bit.webp';
+    if (lbl) lbl.textContent = cfg.compLabel;
+    if (hint) hint.textContent = cfg.hint;
 
-    document.querySelectorAll('.sdash-cpill').forEach(b => {
-      const a = b.getAttribute('data-scourse') === sdashCourse;
+    document.querySelectorAll('.sq-course').forEach(b => {
+      const a = b.getAttribute('data-scourse') === sqCourse;
       b.classList.toggle('is-active', a);
       b.setAttribute('aria-selected', String(a));
     });
-    document.querySelectorAll('.sdash-mtab').forEach(b => {
-      const a = b.getAttribute('data-sview') === sdashView;
-      b.classList.toggle('is-active', a);
-      b.setAttribute('aria-selected', String(a));
-    });
-    document.querySelectorAll('.sdash-view').forEach(v => {
-      v.classList.toggle('is-active', v.id === 'sdash-view-' + sdashView);
-    });
 
-    const qTitle = document.getElementById('sdash-quest-title');
-    const qTasks = document.getElementById('sdash-quest-tasks');
-    const qFill = document.getElementById('sdash-quest-fill');
-    const qStep = document.getElementById('sdash-quest-step');
-    if (qTitle) qTitle.textContent = cfg.questTitle;
-    if (qTasks) qTasks.textContent = sdashTaskDone + ' of 4 tasks';
-    if (qFill) qFill.style.width = (sdashTaskDone * 25) + '%';
-    if (qStep) qStep.textContent = sdashTaskDone === 4 ? 'Quest complete · Ready for LO 4 Checkpoint' : cfg.questStep;
+    const node = cfg.nodes.find(n => n.id === sqSelected) || cfg.nodes[3];
+    const nt = document.getElementById('sq-node-title');
+    const ns = document.getElementById('sq-node-sub');
+    const btn = document.getElementById('sq-action-btn');
+    if (nt) nt.textContent = node.title;
+    if (ns) ns.textContent = node.sub;
+    if (btn) btn.textContent = node.id === 'boss' ? 'Preview Boss Battle' : 'Start quest →';
 
-    const cTitle = document.getElementById('sdash-check-title');
-    const cArc = document.getElementById('sdash-check-arc');
-    const cPct = document.getElementById('sdash-check-pct');
-    if (cTitle) cTitle.textContent = cfg.checkTitle;
-    if (cArc) cArc.setAttribute('stroke-dashoffset', String(SDASH_RING * (1 - cfg.checkScore / 100)));
-    if (cPct) cPct.textContent = cfg.checkScore + '%';
-
-    const bFill = document.getElementById('sdash-boss-fill');
-    const bPct = document.getElementById('sdash-boss-pct');
-    const bNote = document.getElementById('sdash-boss-note');
-    const bPill = document.getElementById('sdash-boss-mode-pill');
-    if (bFill) bFill.style.width = cfg.readiness + '%';
-    if (bPct) bPct.textContent = cfg.readiness + '%';
-    if (bNote) bNote.textContent = sdashBossMode === 'timed' ? 'Full past-paper timing · Unlocks after LO5' : 'Step-by-step practice with AI hints enabled';
-    if (bPill) bPill.textContent = sdashBossMode === 'timed' ? '45:00 Timer' : 'Untimed Mode';
-
-    const dockMsg = document.getElementById('sdash-dock-msg');
-    const dockTag = document.getElementById('sdash-dock-tag');
-    if (dockMsg) dockMsg.textContent = cfg.hints[sdashView] || cfg.hints.quest;
-    if (dockTag) dockTag.textContent = sdashView === 'boss' ? 'Exam coach' : (sdashView === 'checkpoint' ? 'Mastery check' : 'Live hint');
+    placeQuestNodes();
+    if (sqReduce) drawQuestMap(0);
   }
 
-  document.querySelectorAll('.sdash-cpill').forEach(btn => {
+  document.querySelectorAll('.sq-course').forEach(btn => {
     btn.addEventListener('click', () => {
-      sdashCourse = btn.getAttribute('data-scourse') || 'bio';
-      sdashTaskDone = 3;
-      sdashManual = true;
+      sqCourse = btn.getAttribute('data-scourse') || 'bio';
+      sqSelected = 'lo4';
       renderStudentDashboard();
     });
   });
-  document.querySelectorAll('.sdash-mtab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      sdashView = btn.getAttribute('data-sview') || 'quest';
-      sdashManual = true;
-      renderStudentDashboard();
-    });
-  });
-  document.querySelectorAll('.sdash-btog').forEach(btn => {
-    btn.addEventListener('click', () => {
-      sdashBossMode = btn.getAttribute('data-bmode') || 'timed';
-      sdashManual = true;
-      document.querySelectorAll('.sdash-btog').forEach(b => b.classList.toggle('is-active', b === btn));
-      renderStudentDashboard();
-    });
-  });
-  const sdashContinue = document.getElementById('sdash-continue-btn');
-  if (sdashContinue) {
-    sdashContinue.addEventListener('click', () => {
-      sdashManual = true;
-      if (sdashTaskDone < 4) {
-        sdashTaskDone = 4;
-        renderStudentDashboard();
-      } else {
-        sdashView = 'checkpoint';
-        renderStudentDashboard();
-      }
-    });
-  }
-  if (!sdashReduce) {
-    setInterval(() => {
-      if (sdashManual) return;
-      const panel = document.getElementById('aud-panel-learner');
-      if (panel && !panel.classList.contains('is-active')) return;
-      const idx = (SDASH_VIEWS.indexOf(sdashView) + 1) % SDASH_VIEWS.length;
-      sdashView = SDASH_VIEWS[idx];
-      renderStudentDashboard();
-    }, 4500);
-  }
+
+  sqMapImg.addEventListener('load', () => drawQuestMap(0));
+  window.addEventListener('resize', () => drawQuestMap(0));
   renderStudentDashboard(selectedCountry || 'au');
+  if (!sqReduce) requestAnimationFrame(drawQuestMap);
+  else drawQuestMap(0);
 
   /* ==================== 5b. MULTI-CHILD PARENT DASHBOARD ==================== */
   const PDASH_SYLLABUS = {
