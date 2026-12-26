@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/styles.css?v=10" />
+  <link rel="stylesheet" href="/assets/styles.css?v=11" />
   <link rel="stylesheet" href="/assets/curriculum-nav.css?v=3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai/","logo":"https://boule.ai/favicon.svg","slogan":"Learning is a game.","description":"Curriculum-aligned AI learning adventure built on 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan."},{"@type":"WebSite","@id":"https://boule.ai/#website","url":"https://boule.ai/","name":"Boule.ai","publisher":{"@id":"https://boule.ai/#organization"}},{"@type":"SoftwareApplication","name":"Boule","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://boule.ai/","description":"Learning is a game. Official curricula, sequential Learning Objective quests, LO Checkpoints, timed Final Exam Boss Battles, and a personal 16-bit AI tutor companion."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries and official curricula does Boule cover?","acceptedAnswer":{"@type":"Answer","text":"Boule covers 3,860 verified official courses across Australia (ACARA, NESA, VCAA, QCAA, SCSA, SACE, TASC, BSSS), the United Kingdom (AQA, Pearson Edexcel, OCR, WJEC, Eduqas, SQA, CCEA, Cambridge International, DfE), India (CBSE, CISCE, NCERT, NIOS, State Boards), and Pakistan (FBISE, Cambridge International, AKU-EB, NCC, provincial boards)."}},{"@type":"Question","name":"How do Story Mode and Focus Mode work?","acceptedAnswer":{"@type":"Answer","text":"Students can switch anytime between Story Mode (a cozy 16-bit quest adventure with their AI companion) and Focus Mode (a calm, distraction-free revision layout) covering the exact same official syllabus."}}]}]}</script>
 </head>
@@ -412,6 +412,58 @@
       </div>
     </section>
 
+    <!-- ==================== STORY MODE THEMED WORLDS SHOWCASE ==================== -->
+    <section class="section" id="story-worlds">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Every subject is a walkable world.</h2>
+          <p class="section-sub">Your avatar and companion explore themed worlds where each learning objective is a quest leading to the final exam boss.</p>
+        </div>
+
+        <div class="world-showcase reveal" id="world-showcase">
+          <div class="world-switcher-pills" role="tablist" aria-label="Explore themed Story Mode worlds">
+            <button type="button" class="world-pill is-active" data-world-key="biology" role="tab" aria-selected="true">Biology · Living Forest</button>
+            <button type="button" class="world-pill" data-world-key="physics" role="tab" aria-selected="false">Physics · Rocket Foundry</button>
+            <button type="button" class="world-pill" data-world-key="arabic" role="tab" aria-selected="false">Arabic · Desert Oasis</button>
+            <button type="button" class="world-pill" data-world-key="chinese" role="tab" aria-selected="false">Chinese · Wudang Mountains</button>
+          </div>
+
+          <div class="world-viewport" id="world-viewport">
+            <img
+              id="world-viewport-img"
+              src="/assets/worlds/world-biology.webp"
+              alt="Living Forest Sanctuary at playable 2D RPG scale: a girl avatar and Fern companion walking along a sunlit cobblestone path past a wooden bridge and botanical glasshouse toward the Great Tree sanctuary."
+              width="1280"
+              height="720"
+              decoding="async"
+            />
+
+            <div class="world-hud-top">
+              <div class="world-hud-badge">
+                <span class="world-hud-name" id="world-hud-name">Living Forest Sanctuary</span>
+                <span class="world-hud-meta" id="world-hud-meta">GCSE Biology · UK AQA</span>
+              </div>
+              <div class="world-hud-right">
+                <span class="world-hud-quests" id="world-hud-quests">Quests 2/6</span>
+                <span class="world-hud-mode" aria-label="Mode indicator">
+                  <span class="is-on">Story</span>
+                  <span>Focus</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="world-hud-bottom">
+              <div class="world-hud-quest-line">
+                <span class="world-hud-key">E</span>
+                <span id="world-hud-active"><strong>Active Quest · Cell specialisation (4.1.1.3)</strong> — Enter Botanical Glasshouse</span>
+              </div>
+              <span class="world-hud-boss" id="world-hud-boss">Final Boss · Great Tree Sanctuary</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== CLUSTER 4: YOUR PERSONAL AI COMPANION ==================== -->
     <section class="section" id="companions">
       <div class="container">
@@ -532,8 +584,8 @@
           <article class="mode-showcase-card">
             <div class="mode-thumb">
               <picture>
-                <source srcset="/assets/img/hero-16bit-cozy.webp" type="image/webp" />
-                <img src="/assets/img/hero-16bit-cozy.jpg" alt="Story Mode 16-bit pixel RPG overworld" class="pixel-art" width="640" height="360" loading="lazy" />
+                <source srcset="/assets/worlds/world-biology.webp" type="image/webp" />
+                <img src="/assets/worlds/world-biology.webp" alt="Story Mode playable 2D RPG world — Living Forest Sanctuary" width="640" height="360" loading="lazy" />
               </picture>
               <span class="mode-badge-float">16-Bit Adventure</span>
             </div>
@@ -627,7 +679,7 @@
     </div>
   </footer>
 
-  <script src="/assets/app.js?v=10" defer></script>
+  <script src="/assets/app.js?v=11" defer></script>
   <script src="/assets/curriculum-nav.js?v=3" defer></script>
 </body>
 </html>

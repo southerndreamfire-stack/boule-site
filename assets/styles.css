@@ -3689,3 +3689,188 @@ body { background: #FFFFFF; }
 @media (max-width: 380px) {
   #companions .ai-coach-card { min-height: 610px; }
 }
+
+
+/* ==================== STORY MODE THEMED WORLDS SHOWCASE ==================== */
+.world-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.world-switcher-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.world-pill {
+  appearance: none;
+  border: 1px solid rgba(18, 62, 53, 0.16);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.world-pill:hover {
+  border-color: var(--moss);
+  color: var(--forest);
+}
+.world-pill.is-active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--mint);
+}
+.world-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0D2F28;
+  border: 1px solid rgba(18, 62, 53, 0.16);
+  box-shadow: 0 18px 44px rgba(18, 62, 53, 0.12);
+}
+.world-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.world-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.world-hud-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(18, 62, 53, 0.92);
+  border: 1.5px solid #F4C76B;
+  color: #F6F1DE;
+}
+.world-hud-name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #F4C76B;
+  line-height: 1.2;
+}
+.world-hud-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #E8F3EE;
+  line-height: 1.25;
+}
+.world-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.world-hud-quests {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(18, 62, 53, 0.92);
+  border: 1.5px solid rgba(217, 245, 187, 0.55);
+  color: #D9F5BB;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.world-hud-mode {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(18, 62, 53, 0.92);
+  border: 1.5px solid rgba(244, 199, 107, 0.65);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #E8F3EE;
+}
+.world-hud-mode span {
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.world-hud-mode span.is-on {
+  background: #D9F5BB;
+  color: #123E35;
+}
+.world-hud-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(18, 62, 53, 0.92);
+  border: 1.5px solid #F4C76B;
+  color: #F6F1DE;
+  font-size: 13px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.world-hud-quest-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.world-hud-key {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: #F4C76B;
+  color: #123E35;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+}
+.world-hud-boss {
+  flex: 0 0 auto;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #D9F5BB;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .world-pill { font-size: 13px; padding: 8px 13px; }
+  .world-hud-top { top: 8px; left: 8px; right: 8px; }
+  .world-hud-badge { padding: 6px 10px; }
+  .world-hud-name { font-size: 12px; }
+  .world-hud-meta { font-size: 11px; }
+  .world-hud-mode { display: none; }
+  .world-hud-quests { font-size: 11px; padding: 5px 9px; }
+  .world-hud-bottom {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .world-hud-boss { font-size: 11px; }
+}
