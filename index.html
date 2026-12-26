@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Boule.ai — Learning is a game</title>
-  <meta name="description" content="Boule.ai — Learning is a game. Official curricula, a cozy 16-bit adventure, and an AI tutor companion for students in Australia, the UK, India, and Pakistan." />
+  <meta name="description" content="Boule.ai — Learning is a game. An AI study companion in a playable 16-bit world, built on the official school curriculum for the UK, Australia, Pakistan and India." />
   <link rel="canonical" href="https://boule.ai/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/styles.css?v=13" />
+  <link rel="stylesheet" href="/assets/styles.css?v=14" />
   <link rel="stylesheet" href="/assets/curriculum-nav.css?v=3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://boule.ai/#organization","name":"Boule","url":"https://boule.ai/","logo":"https://boule.ai/favicon.svg","slogan":"Learning is a game.","description":"Curriculum-aligned AI learning adventure built on 3,860 verified official courses across Australia, the United Kingdom, India, and Pakistan."},{"@type":"WebSite","@id":"https://boule.ai/#website","url":"https://boule.ai/","name":"Boule.ai","publisher":{"@id":"https://boule.ai/#organization"}},{"@type":"SoftwareApplication","name":"Boule","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://boule.ai/","description":"Learning is a game. Official curricula, sequential Learning Objective quests, LO Checkpoints, timed Final Exam Boss Battles, and a personal 16-bit AI tutor companion."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries and official curricula does Boule cover?","acceptedAnswer":{"@type":"Answer","text":"Boule covers 3,860 verified official courses across Australia (ACARA, NESA, VCAA, QCAA, SCSA, SACE, TASC, BSSS), the United Kingdom (AQA, Pearson Edexcel, OCR, WJEC, Eduqas, SQA, CCEA, Cambridge International, DfE), India (CBSE, CISCE, NCERT, NIOS, State Boards), and Pakistan (FBISE, Cambridge International, AKU-EB, NCC, provincial boards)."}},{"@type":"Question","name":"How do Story Mode and Focus Mode work?","acceptedAnswer":{"@type":"Answer","text":"Students can switch anytime between Story Mode (a cozy 16-bit quest adventure with their AI companion) and Focus Mode (a calm, distraction-free revision layout) covering the exact same official syllabus."}}]}]}</script>
 </head>
@@ -88,9 +88,16 @@
         <div class="hero-copy">
           <h1 class="hero-title">Learning is a <span class="accent">game.</span></h1>
           <p class="hero-sub">
-            Official curricula, a cozy 16-bit adventure, and an AI companion that learns with you.
+            An AI study companion — Fern, Ember or Luna — inside a calm, playable 16-bit world, built on your official school curriculum.
           </p>
+        </div>
 
+        <aside class="hero-summary" aria-label="What Boule is">
+          <ul class="hero-points">
+            <li>AI study companion for every student</li>
+            <li>Official curriculum: UK, Australia, Pakistan and India</li>
+            <li>Quests, Socratic hints and exam Boss Battles</li>
+          </ul>
           <!-- Hero Waitlist Form -->
           <form class="waitlist-card" data-waitlist-form data-source="hero" novalidate>
             <div class="waitlist-row">
@@ -110,7 +117,8 @@
             </div>
             <div class="waitlist-status" aria-live="polite"></div>
           </form>
-        </div>
+          <a class="hero-explore" href="/curriculum/">Explore curriculum →</a>
+        </aside>
       </div>
 
     <!-- 4-World Playable-Scale Story Mode Click-Through Slideshow -->
@@ -122,7 +130,7 @@
               <video class="hero-world-slide is-active" data-world-key="biology" poster="/assets/worlds/world-biology.webp" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="Living Forest Sanctuary at playable 2D RPG scale: a girl avatar walks a sunlit cobblestone path past a wooden bridge and botanical glasshouse, with Fern following behind her."><source src="/assets/worlds/world-biology.mp4" type="video/mp4" /></video>
               <video class="hero-world-slide" data-world-key="physics" poster="/assets/worlds/world-physics.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Rocket Foundry and Skyworks at playable 2D RPG scale: a boy avatar with goggles walks a cobblestone coastal plaza past a brick physics workshop toward a rocket launchpad, with Ember the fox trotting behind him."><source src="/assets/worlds/world-physics.mp4" type="video/mp4" /></video>
               <video class="hero-world-slide" data-world-key="arabic" poster="/assets/worlds/world-arabic.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Starlit Desert Oasis and Lantern Bazaar at playable 2D RPG scale: a girl avatar walks a warm sandstone road beside a turquoise oasis and glowing lantern bazaar toward a domed observatory palace, with Luna the owl flying behind her."><source src="/assets/worlds/world-arabic.mp4" type="video/mp4" /></video>
-              <video class="hero-world-slide" data-world-key="chinese" poster="/assets/worlds/world-chinese.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Misty Wudang Mountain Temples at playable 2D RPG scale: a boy avatar walks carved stone mountain steps past a vermilion pavilion and koi-pond bridge, with Fern following behind him."><source src="/assets/worlds/world-chinese.mp4" type="video/mp4" /></video>
+              <video class="hero-world-slide" data-world-key="chinese" poster="/assets/worlds/world-chinese.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Misty Wudang Mountain Temples at playable 2D RPG scale: a boy avatar stands on carved stone mountain steps past a vermilion pavilion and koi-pond bridge, with Fern facing forward beside him."><source src="/assets/worlds/world-chinese.mp4" type="video/mp4" /></video>
 
               <canvas class="hero-world-ambient" id="hero-world-ambient" aria-hidden="true"></canvas>
 
@@ -247,7 +255,7 @@
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title">An AI companion that learns with you.</h2>
-          <p class="section-sub">Adapts to your pace, guides with step-by-step hints, and evolves with mastery.</p>
+          <p class="section-sub">Fern, Ember and Luna give step-by-step hints on your official syllabus.</p>
         </div>
 
         <div class="loop-grid reveal">
@@ -355,7 +363,7 @@
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title">Story Mode or Focus Mode.</h2>
-          <p class="section-sub">Same official syllabus and AI companion — switch anytime.</p>
+          <p class="section-sub">Same official syllabus. Same AI companion. Switch anytime.</p>
         </div>
 
         <div class="two-modes-grid reveal">
@@ -370,7 +378,7 @@
             <div class="mode-showcase-body">
               <div>
                 <h3>Story Mode</h3>
-                
+                <p class="mode-line">Quest through a 16-bit world with your companion.</p>
               </div>
               <a href="#top" class="btn btn-primary btn-sm" data-jump-mode="story">Preview Story Mode ↑</a>
             </div>
@@ -397,7 +405,7 @@
             <div class="mode-showcase-body">
               <div>
                 <h3>Focus Mode</h3>
-                
+                <p class="mode-line">Calm, distraction-free revision of the same syllabus.</p>
               </div>
               <a href="#top" class="btn btn-primary btn-sm" data-jump-mode="focus">Preview Focus Mode ↑</a>
             </div>
@@ -411,8 +419,8 @@
       <div class="container">
         <div class="cta-banner reveal">
           <div class="cta-copy">
-            <h2>Ready to master your world?</h2>
-            <p>Join early access for Australia, the UK, India, and Pakistan.</p>
+            <h2>Give studying an AI companion.</h2>
+            <p>Join the waitlist for the UK, Australia, Pakistan and India.</p>
             <div class="waitlist-prefill-pill" id="waitlist-prefill-pill" hidden></div>
           </div>
 
